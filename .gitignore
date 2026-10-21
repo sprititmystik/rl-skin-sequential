@@ -1,0 +1,49 @@
+# Data and large assets
+data/
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.safetensors
+*.bin
+*.weights
+*.npz
+*.keras
+
+# Course / paper materials (do not commit)
+brief.pdf
+barata2023.pdf
+**/brief.pdf
+**/barata2023.pdf
+*paper*.pdf
+*draft*.tex
+*draft*.md
+*manuscript*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.env
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
