@@ -1,0 +1,9 @@
+run_id: phase1_extract_isic_test
+seed: 0
+image_dir: data/raw/ISIC2018_Task3_Test_Images
+weights_path: third_party/dermatoscopy_resnet34_nmed_2020/model_last_epoch_34_torchvision0_3_state.ptw
+params_path: third_party/dermatoscopy_resnet34_nmed_2020/params.json
+output_dir: features/isic2018_test
+batch_size: 32
+# Match Skin_RL HAM train feature scale (upstream divided by N_train=10015)
+feature_divisor: 10015
