@@ -1,0 +1,10 @@
+run_id: phase2_baselines
+split_seed: 111
+val_fraction: 0.2
+n_boot: 2000
+bootstrap_seed: 0
+isic_feature_scale: 2.003  # 10015/5000
+malignant_grid: [0.5, 1.0, 2.0, 4.0, 8.0]
+benign_grid: [0.5, 1.0, 2.0]
+probs_only_run: phase1_onestep_dqn_probs_only
+barata_run: phase1_onestep_dqn

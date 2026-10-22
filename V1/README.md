@@ -10,7 +10,7 @@
 
 - [x] Phase 0 — setup, data inventory, Skin_RL install test  
 - [x] Phase 1 — reproduce Barata one-step DQN  
-- [ ] Phase 2 — threshold / expected-cost baseline  
+- [x] Phase 2 — threshold / expected-cost baseline  
 - [ ] Phase 3 — one-step + uncertainty + refer  
 - [ ] Phase 4 — sequential agent  
 - [ ] Phase 5 — evaluation, ablations, figures  
