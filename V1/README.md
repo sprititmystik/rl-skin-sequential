@@ -32,13 +32,12 @@ Hardware used for Phase 0: Apple M5 Pro, 24 GB RAM, arm64, macOS. PyTorch MPS wo
 
 | Path | Contents |
 |------|----------|
-| `data/skin_rl/` | Precomputed Skin_RL SharePoint pack (features + probs for HAM10000; patient-level arrays) |
-| `data/raw/` | Small Harvard Dataverse tabs (HAM metadata + ISIC 2018 test GT with age/sex/site) |
+| `data/skin_rl/` | Precomputed Skin_RL features + probs for HAM10000 (and patient-level arrays) |
+| `data/raw/HAM10000_images/` | 10,015 training jpgs |
+| `data/raw/ISIC2018_Task3_Test_Images/` | 1,512 test jpgs (drop `ISIC_0035068` for the paper’s 1,511) |
+| `data/raw/*.tab` / `*.csv` | HAM metadata + ISIC test ground truth (includes age, sex, site) |
 
-**Still needed (manual download — do not commit):**
-
-1. HAM10000 images (Dataverse doi:10.7910/DVN/DBW86T) → `data/raw/HAM10000_images/` if we recompute CNN features  
-2. ISIC 2018 Task 3 test images → `data/raw/ISIC2018_Task3_Test_Images/` for external test feature extraction (`HAM10000_Test_Set/` in the Skin_RL pack was **empty**)
+Original zip archives may still sit under `data/raw/` after unpacking; safe to delete once the image folders look right. Nothing under `data/` is committed.
 
 ## Reproduce later
 
