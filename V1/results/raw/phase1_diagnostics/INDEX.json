@@ -1,0 +1,8 @@
+{
+  "feature_shift": "feature_shift.json",
+  "domain_classifier": "domain_classifier.json",
+  "extractor_vs_cache": "extractor_vs_cache.json",
+  "probs_only_summary": "phase1_onestep_dqn_probs_only_summary.json",
+  "budget_600ep_summary": "phase1_onestep_dqn_600ep_summary.json",
+  "baseline_full_state": "../phase1_onestep_dqn/summary.json"
+}

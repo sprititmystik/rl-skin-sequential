@@ -1,0 +1,4802 @@
+[
+  {
+    "episode": 0,
+    "train_episode_reward": -107.0,
+    "val_balanced_accuracy": 0.13085672545132004,
+    "val_mean_reward": -0.6497560975609756,
+    "val_mel_sensitivity": 0.0,
+    "epsilon": 0.1998999999999999
+  },
+  {
+    "episode": 1,
+    "train_episode_reward": -59.0,
+    "val_balanced_accuracy": 0.14285714285714285,
+    "val_mean_reward": -0.4814634146341463,
+    "val_mel_sensitivity": 0.0,
+    "epsilon": 0.1997999999999998
+  },
+  {
+    "episode": 2,
+    "train_episode_reward": -16.0,
+    "val_balanced_accuracy": 0.4039791107358675,
+    "val_mean_reward": -0.44926829268292684,
+    "val_mel_sensitivity": 0.0,
+    "epsilon": 0.1996999999999997
+  },
+  {
+    "episode": 3,
+    "train_episode_reward": -65.0,
+    "val_balanced_accuracy": 0.6002450141687594,
+    "val_mean_reward": 0.03804878048780488,
+    "val_mel_sensitivity": 0.0,
+    "epsilon": 0.1995999999999996
+  },
+  {
+    "episode": 4,
+    "train_episode_reward": -22.0,
+    "val_balanced_accuracy": 0.697405859797269,
+    "val_mean_reward": 0.5497560975609757,
+    "val_mel_sensitivity": 0.4125,
+    "epsilon": 0.1994999999999995
+  },
+  {
+    "episode": 5,
+    "train_episode_reward": 10.0,
+    "val_balanced_accuracy": 0.7145922156298604,
+    "val_mean_reward": 0.7312195121951219,
+    "val_mel_sensitivity": 0.5791666666666667,
+    "epsilon": 0.1993999999999994
+  },
+  {
+    "episode": 6,
+    "train_episode_reward": 19.0,
+    "val_balanced_accuracy": 0.7189095905312122,
+    "val_mean_reward": 0.7473170731707317,
+    "val_mel_sensitivity": 0.55,
+    "epsilon": 0.1992999999999993
+  },
+  {
+    "episode": 7,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.6906082249952906,
+    "val_mean_reward": 0.7990243902439025,
+    "val_mel_sensitivity": 0.55,
+    "epsilon": 0.1991999999999992
+  },
+  {
+    "episode": 8,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.5681263913527427,
+    "val_mean_reward": 0.8424390243902439,
+    "val_mel_sensitivity": 0.675,
+    "epsilon": 0.1990999999999991
+  },
+  {
+    "episode": 9,
+    "train_episode_reward": 21.0,
+    "val_balanced_accuracy": 0.6818498825255581,
+    "val_mean_reward": 0.8546341463414634,
+    "val_mel_sensitivity": 0.6375,
+    "epsilon": 0.198999999999999
+  },
+  {
+    "episode": 10,
+    "train_episode_reward": 27.0,
+    "val_balanced_accuracy": 0.7191916387379708,
+    "val_mean_reward": 0.853170731707317,
+    "val_mel_sensitivity": 0.65,
+    "epsilon": 0.1988999999999989
+  },
+  {
+    "episode": 11,
+    "train_episode_reward": 38.0,
+    "val_balanced_accuracy": 0.7282459725871888,
+    "val_mean_reward": 0.8760975609756098,
+    "val_mel_sensitivity": 0.6833333333333333,
+    "epsilon": 0.1987999999999988
+  },
+  {
+    "episode": 12,
+    "train_episode_reward": 20.0,
+    "val_balanced_accuracy": 0.7156603371974993,
+    "val_mean_reward": 0.9141463414634147,
+    "val_mel_sensitivity": 0.6666666666666666,
+    "epsilon": 0.1986999999999987
+  },
+  {
+    "episode": 13,
+    "train_episode_reward": 26.0,
+    "val_balanced_accuracy": 0.6925271610237826,
+    "val_mean_reward": 0.8970731707317073,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1985999999999986
+  },
+  {
+    "episode": 14,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.7209075256372554,
+    "val_mean_reward": 0.8760975609756098,
+    "val_mel_sensitivity": 0.6416666666666667,
+    "epsilon": 0.1984999999999985
+  },
+  {
+    "episode": 15,
+    "train_episode_reward": 58.0,
+    "val_balanced_accuracy": 0.7145491819478307,
+    "val_mean_reward": 0.9614634146341463,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1983999999999984
+  },
+  {
+    "episode": 16,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.7229677949272544,
+    "val_mean_reward": 0.9648780487804878,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1982999999999983
+  },
+  {
+    "episode": 17,
+    "train_episode_reward": 22.0,
+    "val_balanced_accuracy": 0.6913852198359921,
+    "val_mean_reward": 0.9073170731707317,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1981999999999982
+  },
+  {
+    "episode": 18,
+    "train_episode_reward": 71.0,
+    "val_balanced_accuracy": 0.7168760810652702,
+    "val_mean_reward": 0.9721951219512195,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1980999999999981
+  },
+  {
+    "episode": 19,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.835948967790184,
+    "val_mean_reward": 1.0058536585365854,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.197999999999998
+  },
+  {
+    "episode": 20,
+    "train_episode_reward": 11.0,
+    "val_balanced_accuracy": 0.8200571008003441,
+    "val_mean_reward": 1.0160975609756098,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1978999999999979
+  },
+  {
+    "episode": 21,
+    "train_episode_reward": 38.0,
+    "val_balanced_accuracy": 0.8499622290645457,
+    "val_mean_reward": 1.0195121951219512,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1977999999999978
+  },
+  {
+    "episode": 22,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.8477493189486432,
+    "val_mean_reward": 1.0263414634146342,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1976999999999977
+  },
+  {
+    "episode": 23,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8459055591656943,
+    "val_mean_reward": 1.0141463414634146,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1975999999999976
+  },
+  {
+    "episode": 24,
+    "train_episode_reward": 9.0,
+    "val_balanced_accuracy": 0.8664972931864824,
+    "val_mean_reward": 1.004390243902439,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1974999999999975
+  },
+  {
+    "episode": 25,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8654808179663392,
+    "val_mean_reward": 1.0253658536585366,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1973999999999974
+  },
+  {
+    "episode": 26,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8776563543938062,
+    "val_mean_reward": 1.028780487804878,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1972999999999973
+  },
+  {
+    "episode": 27,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.8674213174213176,
+    "val_mean_reward": 1.0248780487804878,
+    "val_mel_sensitivity": 0.8166666666666667,
+    "epsilon": 0.1971999999999972
+  },
+  {
+    "episode": 28,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8663871608972961,
+    "val_mean_reward": 1.0097560975609756,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1970999999999971
+  },
+  {
+    "episode": 29,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8304638504083485,
+    "val_mean_reward": 0.9604878048780487,
+    "val_mel_sensitivity": 0.6791666666666667,
+    "epsilon": 0.196999999999997
+  },
+  {
+    "episode": 30,
+    "train_episode_reward": 46.0,
+    "val_balanced_accuracy": 0.8577001125504987,
+    "val_mean_reward": 1.0321951219512195,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1968999999999969
+  },
+  {
+    "episode": 31,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.8686792394924634,
+    "val_mean_reward": 1.015609756097561,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1967999999999968
+  },
+  {
+    "episode": 32,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8760235265664803,
+    "val_mean_reward": 1.0341463414634147,
+    "val_mel_sensitivity": 0.8375,
+    "epsilon": 0.1966999999999967
+  },
+  {
+    "episode": 33,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.831418508119763,
+    "val_mean_reward": 0.9834146341463414,
+    "val_mel_sensitivity": 0.6958333333333333,
+    "epsilon": 0.1965999999999966
+  },
+  {
+    "episode": 34,
+    "train_episode_reward": 21.0,
+    "val_balanced_accuracy": 0.874448278381676,
+    "val_mean_reward": 1.006829268292683,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1964999999999965
+  },
+  {
+    "episode": 35,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8599380870616391,
+    "val_mean_reward": 1.0253658536585366,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1963999999999964
+  },
+  {
+    "episode": 36,
+    "train_episode_reward": 62.0,
+    "val_balanced_accuracy": 0.8587302090801125,
+    "val_mean_reward": 0.9897560975609756,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1962999999999963
+  },
+  {
+    "episode": 37,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.864862507357681,
+    "val_mean_reward": 1.0307317073170732,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1961999999999962
+  },
+  {
+    "episode": 38,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.845663798921521,
+    "val_mean_reward": 0.9848780487804878,
+    "val_mel_sensitivity": 0.6958333333333333,
+    "epsilon": 0.1960999999999961
+  },
+  {
+    "episode": 39,
+    "train_episode_reward": 11.0,
+    "val_balanced_accuracy": 0.8633977641458336,
+    "val_mean_reward": 1.0229268292682927,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.195999999999996
+  },
+  {
+    "episode": 40,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8534642876341717,
+    "val_mean_reward": 0.9985365853658537,
+    "val_mel_sensitivity": 0.8291666666666667,
+    "epsilon": 0.1958999999999959
+  },
+  {
+    "episode": 41,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.8813382117074201,
+    "val_mean_reward": 0.9873170731707317,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1957999999999958
+  },
+  {
+    "episode": 42,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8542350950772766,
+    "val_mean_reward": 1.0092682926829268,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1956999999999957
+  },
+  {
+    "episode": 43,
+    "train_episode_reward": 88.0,
+    "val_balanced_accuracy": 0.8578817930651909,
+    "val_mean_reward": 0.9858536585365854,
+    "val_mel_sensitivity": 0.6875,
+    "epsilon": 0.1955999999999956
+  },
+  {
+    "episode": 44,
+    "train_episode_reward": 25.0,
+    "val_balanced_accuracy": 0.8570313682282794,
+    "val_mean_reward": 0.9941463414634146,
+    "val_mel_sensitivity": 0.6833333333333333,
+    "epsilon": 0.1954999999999955
+  },
+  {
+    "episode": 45,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.8557463729399057,
+    "val_mean_reward": 1.0419512195121952,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1953999999999954
+  },
+  {
+    "episode": 46,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8435691241434486,
+    "val_mean_reward": 1.0404878048780488,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1952999999999953
+  },
+  {
+    "episode": 47,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.854511599612951,
+    "val_mean_reward": 1.0346341463414634,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1951999999999952
+  },
+  {
+    "episode": 48,
+    "train_episode_reward": 23.0,
+    "val_balanced_accuracy": 0.861101506975059,
+    "val_mean_reward": 1.0239024390243903,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1950999999999951
+  },
+  {
+    "episode": 49,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.839866008326433,
+    "val_mean_reward": 0.9751219512195122,
+    "val_mel_sensitivity": 0.675,
+    "epsilon": 0.194999999999995
+  },
+  {
+    "episode": 50,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.8626476307702177,
+    "val_mean_reward": 1.0458536585365854,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1948999999999949
+  },
+  {
+    "episode": 51,
+    "train_episode_reward": 35.0,
+    "val_balanced_accuracy": 0.8521400476154337,
+    "val_mean_reward": 1.0463414634146342,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1947999999999948
+  },
+  {
+    "episode": 52,
+    "train_episode_reward": 12.0,
+    "val_balanced_accuracy": 0.8660645367450387,
+    "val_mean_reward": 1.0541463414634147,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1946999999999947
+  },
+  {
+    "episode": 53,
+    "train_episode_reward": 11.0,
+    "val_balanced_accuracy": 0.844406037782003,
+    "val_mean_reward": 1.0336585365853659,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1945999999999946
+  },
+  {
+    "episode": 54,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8528358566847949,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1944999999999945
+  },
+  {
+    "episode": 55,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8533036792809959,
+    "val_mean_reward": 1.0414634146341464,
+    "val_mel_sensitivity": 0.8166666666666667,
+    "epsilon": 0.1943999999999944
+  },
+  {
+    "episode": 56,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.8513553901705447,
+    "val_mean_reward": 1.011219512195122,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1942999999999943
+  },
+  {
+    "episode": 57,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8565793366951668,
+    "val_mean_reward": 1.0160975609756098,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1941999999999942
+  },
+  {
+    "episode": 58,
+    "train_episode_reward": 34.0,
+    "val_balanced_accuracy": 0.8063051374344811,
+    "val_mean_reward": 0.9975609756097561,
+    "val_mel_sensitivity": 0.8291666666666667,
+    "epsilon": 0.1940999999999941
+  },
+  {
+    "episode": 59,
+    "train_episode_reward": 62.0,
+    "val_balanced_accuracy": 0.8597993894084628,
+    "val_mean_reward": 1.024390243902439,
+    "val_mel_sensitivity": 0.8375,
+    "epsilon": 0.193999999999994
+  },
+  {
+    "episode": 60,
+    "train_episode_reward": 22.0,
+    "val_balanced_accuracy": 0.8573078727639538,
+    "val_mean_reward": 1.046829268292683,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1938999999999939
+  },
+  {
+    "episode": 61,
+    "train_episode_reward": 85.0,
+    "val_balanced_accuracy": 0.8551780725405242,
+    "val_mean_reward": 1.0370731707317074,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1937999999999938
+  },
+  {
+    "episode": 62,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.850097239407085,
+    "val_mean_reward": 1.0126829268292683,
+    "val_mel_sensitivity": 0.7083333333333334,
+    "epsilon": 0.1936999999999937
+  },
+  {
+    "episode": 63,
+    "train_episode_reward": 54.0,
+    "val_balanced_accuracy": 0.8550970646409836,
+    "val_mean_reward": 1.048780487804878,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1935999999999936
+  },
+  {
+    "episode": 64,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8601778046034803,
+    "val_mean_reward": 1.0473170731707317,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1934999999999935
+  },
+  {
+    "episode": 65,
+    "train_episode_reward": 7.0,
+    "val_balanced_accuracy": 0.8623635991517266,
+    "val_mean_reward": 1.055609756097561,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1933999999999934
+  },
+  {
+    "episode": 66,
+    "train_episode_reward": 23.0,
+    "val_balanced_accuracy": 0.8427096970171295,
+    "val_mean_reward": 0.9502439024390243,
+    "val_mel_sensitivity": 0.8583333333333333,
+    "epsilon": 0.1932999999999933
+  },
+  {
+    "episode": 67,
+    "train_episode_reward": 83.0,
+    "val_balanced_accuracy": 0.8492259118103712,
+    "val_mean_reward": 1.0414634146341464,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1931999999999932
+  },
+  {
+    "episode": 68,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.8465740239750857,
+    "val_mean_reward": 0.9853658536585366,
+    "val_mel_sensitivity": 0.6708333333333333,
+    "epsilon": 0.1930999999999931
+  },
+  {
+    "episode": 69,
+    "train_episode_reward": 20.0,
+    "val_balanced_accuracy": 0.8536996148482636,
+    "val_mean_reward": 1.058048780487805,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.192999999999993
+  },
+  {
+    "episode": 70,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8493615658794231,
+    "val_mean_reward": 1.0082926829268293,
+    "val_mel_sensitivity": 0.8416666666666667,
+    "epsilon": 0.1928999999999929
+  },
+  {
+    "episode": 71,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8552673698305938,
+    "val_mean_reward": 1.0414634146341464,
+    "val_mel_sensitivity": 0.825,
+    "epsilon": 0.1927999999999928
+  },
+  {
+    "episode": 72,
+    "train_episode_reward": 67.0,
+    "val_balanced_accuracy": 0.865631670192481,
+    "val_mean_reward": 1.0765853658536586,
+    "val_mel_sensitivity": 0.825,
+    "epsilon": 0.1926999999999927
+  },
+  {
+    "episode": 73,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.8511218007357003,
+    "val_mean_reward": 1.04,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1925999999999926
+  },
+  {
+    "episode": 74,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8431748840049998,
+    "val_mean_reward": 1.0434146341463415,
+    "val_mel_sensitivity": 0.8208333333333333,
+    "epsilon": 0.1924999999999925
+  },
+  {
+    "episode": 75,
+    "train_episode_reward": -8.0,
+    "val_balanced_accuracy": 0.8359046452434483,
+    "val_mean_reward": 1.0282926829268293,
+    "val_mel_sensitivity": 0.8166666666666667,
+    "epsilon": 0.1923999999999924
+  },
+  {
+    "episode": 76,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.8584172563540324,
+    "val_mean_reward": 1.0673170731707318,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1922999999999923
+  },
+  {
+    "episode": 77,
+    "train_episode_reward": 74.0,
+    "val_balanced_accuracy": 0.8499231791461522,
+    "val_mean_reward": 1.0160975609756098,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1921999999999922
+  },
+  {
+    "episode": 78,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.8524491097488204,
+    "val_mean_reward": 1.0151219512195122,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1920999999999921
+  },
+  {
+    "episode": 79,
+    "train_episode_reward": 34.0,
+    "val_balanced_accuracy": 0.8670983714058039,
+    "val_mean_reward": 1.0234146341463415,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.191999999999992
+  },
+  {
+    "episode": 80,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8600369371966863,
+    "val_mean_reward": 1.0346341463414634,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1918999999999919
+  },
+  {
+    "episode": 81,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.8446418562610648,
+    "val_mean_reward": 1.0219512195121951,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1917999999999918
+  },
+  {
+    "episode": 82,
+    "train_episode_reward": 21.0,
+    "val_balanced_accuracy": 0.8413776419326613,
+    "val_mean_reward": 1.0439024390243903,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1916999999999917
+  },
+  {
+    "episode": 83,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.8387301444251251,
+    "val_mean_reward": 0.9726829268292683,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1915999999999916
+  },
+  {
+    "episode": 84,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.855879637033112,
+    "val_mean_reward": 1.068780487804878,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1914999999999915
+  },
+  {
+    "episode": 85,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.8510229929510817,
+    "val_mean_reward": 1.0546341463414635,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1913999999999914
+  },
+  {
+    "episode": 86,
+    "train_episode_reward": 26.0,
+    "val_balanced_accuracy": 0.8422587595367519,
+    "val_mean_reward": 1.0439024390243903,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1912999999999913
+  },
+  {
+    "episode": 87,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8571069340977643,
+    "val_mean_reward": 1.0595121951219513,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1911999999999912
+  },
+  {
+    "episode": 88,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8580538106237913,
+    "val_mean_reward": 1.0604878048780488,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1910999999999911
+  },
+  {
+    "episode": 89,
+    "train_episode_reward": 24.0,
+    "val_balanced_accuracy": 0.8528762293482371,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.190999999999991
+  },
+  {
+    "episode": 90,
+    "train_episode_reward": 84.0,
+    "val_balanced_accuracy": 0.8547838154619043,
+    "val_mean_reward": 1.0297560975609756,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1908999999999909
+  },
+  {
+    "episode": 91,
+    "train_episode_reward": 29.0,
+    "val_balanced_accuracy": 0.8628680393400471,
+    "val_mean_reward": 1.0653658536585366,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1907999999999908
+  },
+  {
+    "episode": 92,
+    "train_episode_reward": 34.0,
+    "val_balanced_accuracy": 0.8547046131022966,
+    "val_mean_reward": 1.0526829268292683,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1906999999999907
+  },
+  {
+    "episode": 93,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8509456977724353,
+    "val_mean_reward": 1.0463414634146342,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1905999999999906
+  },
+  {
+    "episode": 94,
+    "train_episode_reward": 25.0,
+    "val_balanced_accuracy": 0.8572691192985594,
+    "val_mean_reward": 1.0463414634146342,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1904999999999905
+  },
+  {
+    "episode": 95,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.8719745023316453,
+    "val_mean_reward": 1.0390243902439025,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1903999999999904
+  },
+  {
+    "episode": 96,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8494960426065639,
+    "val_mean_reward": 1.0136585365853659,
+    "val_mel_sensitivity": 0.6791666666666667,
+    "epsilon": 0.1902999999999903
+  },
+  {
+    "episode": 97,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.8716420204113255,
+    "val_mean_reward": 1.0590243902439025,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1901999999999902
+  },
+  {
+    "episode": 98,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8526695521989923,
+    "val_mean_reward": 1.0214634146341464,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1900999999999901
+  },
+  {
+    "episode": 99,
+    "train_episode_reward": 76.0,
+    "val_balanced_accuracy": 0.8604153947421321,
+    "val_mean_reward": 1.044390243902439,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.18999999999999
+  },
+  {
+    "episode": 100,
+    "train_episode_reward": 26.0,
+    "val_balanced_accuracy": 0.8510925408246836,
+    "val_mean_reward": 1.0639024390243903,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1898999999999899
+  },
+  {
+    "episode": 101,
+    "train_episode_reward": 15.0,
+    "val_balanced_accuracy": 0.8432365405821004,
+    "val_mean_reward": 1.0497560975609757,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1897999999999898
+  },
+  {
+    "episode": 102,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8563510537690074,
+    "val_mean_reward": 1.0458536585365854,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1896999999999897
+  },
+  {
+    "episode": 103,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8627269093605967,
+    "val_mean_reward": 1.0473170731707317,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1895999999999896
+  },
+  {
+    "episode": 104,
+    "train_episode_reward": -13.0,
+    "val_balanced_accuracy": 0.8644334212867032,
+    "val_mean_reward": 1.0482926829268293,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1894999999999895
+  },
+  {
+    "episode": 105,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8540049388504988,
+    "val_mean_reward": 1.0190243902439025,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1893999999999894
+  },
+  {
+    "episode": 106,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8684106770738046,
+    "val_mean_reward": 1.0658536585365854,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1892999999999893
+  },
+  {
+    "episode": 107,
+    "train_episode_reward": 46.0,
+    "val_balanced_accuracy": 0.8634711179112724,
+    "val_mean_reward": 1.0526829268292683,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1891999999999892
+  },
+  {
+    "episode": 108,
+    "train_episode_reward": 7.0,
+    "val_balanced_accuracy": 0.8526061239623016,
+    "val_mean_reward": 1.0414634146341464,
+    "val_mel_sensitivity": 0.8208333333333333,
+    "epsilon": 0.1890999999999891
+  },
+  {
+    "episode": 109,
+    "train_episode_reward": 29.0,
+    "val_balanced_accuracy": 0.8578279430837347,
+    "val_mean_reward": 1.0302439024390244,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.188999999999989
+  },
+  {
+    "episode": 110,
+    "train_episode_reward": 1.0,
+    "val_balanced_accuracy": 0.8571049083356034,
+    "val_mean_reward": 1.0190243902439025,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1888999999999889
+  },
+  {
+    "episode": 111,
+    "train_episode_reward": 25.0,
+    "val_balanced_accuracy": 0.8427360248668163,
+    "val_mean_reward": 1.062439024390244,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1887999999999888
+  },
+  {
+    "episode": 112,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8491560844239415,
+    "val_mean_reward": 1.0585365853658537,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1886999999999887
+  },
+  {
+    "episode": 113,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8491810979986656,
+    "val_mean_reward": 1.0209756097560976,
+    "val_mel_sensitivity": 0.6958333333333333,
+    "epsilon": 0.1885999999999886
+  },
+  {
+    "episode": 114,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.857870197517881,
+    "val_mean_reward": 1.0375609756097561,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1884999999999885
+  },
+  {
+    "episode": 115,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8685149946491645,
+    "val_mean_reward": 1.064390243902439,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1883999999999884
+  },
+  {
+    "episode": 116,
+    "train_episode_reward": 67.0,
+    "val_balanced_accuracy": 0.8556475820954584,
+    "val_mean_reward": 1.0351219512195122,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1882999999999883
+  },
+  {
+    "episode": 117,
+    "train_episode_reward": -6.0,
+    "val_balanced_accuracy": 0.8524049820140555,
+    "val_mean_reward": 1.0404878048780488,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1881999999999882
+  },
+  {
+    "episode": 118,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.8673515493254875,
+    "val_mean_reward": 1.0546341463414635,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1880999999999881
+  },
+  {
+    "episode": 119,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8591592189203193,
+    "val_mean_reward": 1.0234146341463415,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.187999999999988
+  },
+  {
+    "episode": 120,
+    "train_episode_reward": 75.0,
+    "val_balanced_accuracy": 0.8616196277634501,
+    "val_mean_reward": 1.051219512195122,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1878999999999879
+  },
+  {
+    "episode": 121,
+    "train_episode_reward": 54.0,
+    "val_balanced_accuracy": 0.8539065630402503,
+    "val_mean_reward": 1.0409756097560976,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1877999999999878
+  },
+  {
+    "episode": 122,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.8651694759682211,
+    "val_mean_reward": 1.0117073170731707,
+    "val_mel_sensitivity": 0.675,
+    "epsilon": 0.1876999999999877
+  },
+  {
+    "episode": 123,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.8501474190180753,
+    "val_mean_reward": 1.0195121951219512,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1875999999999876
+  },
+  {
+    "episode": 124,
+    "train_episode_reward": 71.0,
+    "val_balanced_accuracy": 0.8672665576623106,
+    "val_mean_reward": 1.0497560975609757,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1874999999999875
+  },
+  {
+    "episode": 125,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8573350645623812,
+    "val_mean_reward": 1.0551219512195122,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1873999999999874
+  },
+  {
+    "episode": 126,
+    "train_episode_reward": 22.0,
+    "val_balanced_accuracy": 0.8499656876828692,
+    "val_mean_reward": 1.0121951219512195,
+    "val_mel_sensitivity": 0.6875,
+    "epsilon": 0.1872999999999873
+  },
+  {
+    "episode": 127,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8685244882035423,
+    "val_mean_reward": 1.0629268292682927,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1871999999999872
+  },
+  {
+    "episode": 128,
+    "train_episode_reward": 25.0,
+    "val_balanced_accuracy": 0.8535372517756689,
+    "val_mean_reward": 1.0307317073170732,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1870999999999871
+  },
+  {
+    "episode": 129,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8415530503488997,
+    "val_mean_reward": 1.0229268292682927,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.186999999999987
+  },
+  {
+    "episode": 130,
+    "train_episode_reward": 22.0,
+    "val_balanced_accuracy": 0.856565774676296,
+    "val_mean_reward": 1.0502439024390244,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1868999999999869
+  },
+  {
+    "episode": 131,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8577793318502778,
+    "val_mean_reward": 1.0678048780487805,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1867999999999868
+  },
+  {
+    "episode": 132,
+    "train_episode_reward": 63.0,
+    "val_balanced_accuracy": 0.8631772369948046,
+    "val_mean_reward": 1.038048780487805,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1866999999999867
+  },
+  {
+    "episode": 133,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.8733985679569657,
+    "val_mean_reward": 1.0663414634146342,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1865999999999866
+  },
+  {
+    "episode": 134,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8617527732754567,
+    "val_mean_reward": 1.0141463414634146,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1864999999999865
+  },
+  {
+    "episode": 135,
+    "train_episode_reward": 60.0,
+    "val_balanced_accuracy": 0.8701075345139052,
+    "val_mean_reward": 1.0619512195121952,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1863999999999864
+  },
+  {
+    "episode": 136,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.8524200446497743,
+    "val_mean_reward": 1.0170731707317073,
+    "val_mel_sensitivity": 0.6791666666666667,
+    "epsilon": 0.1862999999999863
+  },
+  {
+    "episode": 137,
+    "train_episode_reward": 79.0,
+    "val_balanced_accuracy": 0.8638670365383686,
+    "val_mean_reward": 1.0629268292682927,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1861999999999862
+  },
+  {
+    "episode": 138,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8705325944708184,
+    "val_mean_reward": 1.0673170731707318,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1860999999999861
+  },
+  {
+    "episode": 139,
+    "train_episode_reward": 13.0,
+    "val_balanced_accuracy": 0.8468001286775417,
+    "val_mean_reward": 1.0258536585365854,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.185999999999986
+  },
+  {
+    "episode": 140,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8736307753561615,
+    "val_mean_reward": 1.0385365853658537,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1858999999999859
+  },
+  {
+    "episode": 141,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.8493975482151157,
+    "val_mean_reward": 1.0497560975609757,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1857999999999858
+  },
+  {
+    "episode": 142,
+    "train_episode_reward": 30.0,
+    "val_balanced_accuracy": 0.855440930356471,
+    "val_mean_reward": 1.068780487804878,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1856999999999857
+  },
+  {
+    "episode": 143,
+    "train_episode_reward": 8.0,
+    "val_balanced_accuracy": 0.8644642495752535,
+    "val_mean_reward": 1.073658536585366,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1855999999999856
+  },
+  {
+    "episode": 144,
+    "train_episode_reward": 70.0,
+    "val_balanced_accuracy": 0.8598588338815173,
+    "val_mean_reward": 1.0658536585365854,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1854999999999855
+  },
+  {
+    "episode": 145,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.8612096219721703,
+    "val_mean_reward": 1.0351219512195122,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1853999999999854
+  },
+  {
+    "episode": 146,
+    "train_episode_reward": 75.0,
+    "val_balanced_accuracy": 0.8523195668465939,
+    "val_mean_reward": 1.0234146341463415,
+    "val_mel_sensitivity": 0.7083333333333334,
+    "epsilon": 0.1852999999999853
+  },
+  {
+    "episode": 147,
+    "train_episode_reward": 58.0,
+    "val_balanced_accuracy": 0.8683720845400382,
+    "val_mean_reward": 1.0370731707317074,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1851999999999852
+  },
+  {
+    "episode": 148,
+    "train_episode_reward": 92.0,
+    "val_balanced_accuracy": 0.8635115498653143,
+    "val_mean_reward": 1.0453658536585366,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1850999999999851
+  },
+  {
+    "episode": 149,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8667235164701381,
+    "val_mean_reward": 1.064390243902439,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.184999999999985
+  },
+  {
+    "episode": 150,
+    "train_episode_reward": 22.0,
+    "val_balanced_accuracy": 0.8636737096558526,
+    "val_mean_reward": 1.0370731707317074,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1848999999999849
+  },
+  {
+    "episode": 151,
+    "train_episode_reward": 54.0,
+    "val_balanced_accuracy": 0.8691681342501807,
+    "val_mean_reward": 1.0639024390243903,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1847999999999848
+  },
+  {
+    "episode": 152,
+    "train_episode_reward": 73.0,
+    "val_balanced_accuracy": 0.8797396538467968,
+    "val_mean_reward": 1.0273170731707317,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1846999999999847
+  },
+  {
+    "episode": 153,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.8501088773048232,
+    "val_mean_reward": 1.0770731707317074,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1845999999999846
+  },
+  {
+    "episode": 154,
+    "train_episode_reward": 26.0,
+    "val_balanced_accuracy": 0.8529710025487053,
+    "val_mean_reward": 1.0473170731707317,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1844999999999845
+  },
+  {
+    "episode": 155,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.852306140349094,
+    "val_mean_reward": 1.0239024390243903,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1843999999999844
+  },
+  {
+    "episode": 156,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8522002543962003,
+    "val_mean_reward": 1.011219512195122,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1842999999999843
+  },
+  {
+    "episode": 157,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8571396695672757,
+    "val_mean_reward": 1.0531707317073171,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1841999999999842
+  },
+  {
+    "episode": 158,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.8436887161066698,
+    "val_mean_reward": 1.0346341463414634,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1840999999999841
+  },
+  {
+    "episode": 159,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8694425367929229,
+    "val_mean_reward": 1.0560975609756098,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.183999999999984
+  },
+  {
+    "episode": 160,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8515844354044162,
+    "val_mean_reward": 0.9239024390243903,
+    "val_mel_sensitivity": 0.8791666666666667,
+    "epsilon": 0.1838999999999839
+  },
+  {
+    "episode": 161,
+    "train_episode_reward": 79.0,
+    "val_balanced_accuracy": 0.8613721544464789,
+    "val_mean_reward": 1.0629268292682927,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1837999999999838
+  },
+  {
+    "episode": 162,
+    "train_episode_reward": 46.0,
+    "val_balanced_accuracy": 0.873137761313437,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1836999999999837
+  },
+  {
+    "episode": 163,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8641492202664983,
+    "val_mean_reward": 1.0741463414634147,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1835999999999836
+  },
+  {
+    "episode": 164,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.8566255748929494,
+    "val_mean_reward": 1.0570731707317074,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1834999999999835
+  },
+  {
+    "episode": 165,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.8641337256564091,
+    "val_mean_reward": 1.068780487804878,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1833999999999834
+  },
+  {
+    "episode": 166,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8729137247235703,
+    "val_mean_reward": 1.048780487804878,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1832999999999833
+  },
+  {
+    "episode": 167,
+    "train_episode_reward": 30.0,
+    "val_balanced_accuracy": 0.8674404908719582,
+    "val_mean_reward": 1.058048780487805,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1831999999999832
+  },
+  {
+    "episode": 168,
+    "train_episode_reward": 26.0,
+    "val_balanced_accuracy": 0.8534560321239858,
+    "val_mean_reward": 1.0453658536585366,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1830999999999831
+  },
+  {
+    "episode": 169,
+    "train_episode_reward": 76.0,
+    "val_balanced_accuracy": 0.8494250025861996,
+    "val_mean_reward": 1.0448780487804878,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.182999999999983
+  },
+  {
+    "episode": 170,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8733426329227488,
+    "val_mean_reward": 1.04,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1828999999999829
+  },
+  {
+    "episode": 171,
+    "train_episode_reward": 67.0,
+    "val_balanced_accuracy": 0.8470436944616482,
+    "val_mean_reward": 1.0346341463414634,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1827999999999828
+  },
+  {
+    "episode": 172,
+    "train_episode_reward": 80.0,
+    "val_balanced_accuracy": 0.8686675592442966,
+    "val_mean_reward": 1.013170731707317,
+    "val_mel_sensitivity": 0.7,
+    "epsilon": 0.1826999999999827
+  },
+  {
+    "episode": 173,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.853539404589115,
+    "val_mean_reward": 1.0502439024390244,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1825999999999826
+  },
+  {
+    "episode": 174,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.8700629663346844,
+    "val_mean_reward": 1.073658536585366,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1824999999999825
+  },
+  {
+    "episode": 175,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8378329985955469,
+    "val_mean_reward": 1.0063414634146342,
+    "val_mel_sensitivity": 0.6958333333333333,
+    "epsilon": 0.1823999999999824
+  },
+  {
+    "episode": 176,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8665670019917124,
+    "val_mean_reward": 1.022439024390244,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1822999999999823
+  },
+  {
+    "episode": 177,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8604252779204516,
+    "val_mean_reward": 1.0434146341463415,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1821999999999822
+  },
+  {
+    "episode": 178,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8517978519185083,
+    "val_mean_reward": 1.026829268292683,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1820999999999821
+  },
+  {
+    "episode": 179,
+    "train_episode_reward": 17.0,
+    "val_balanced_accuracy": 0.8507465307658357,
+    "val_mean_reward": 1.0639024390243903,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.181999999999982
+  },
+  {
+    "episode": 180,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8622010497372468,
+    "val_mean_reward": 1.0634146341463415,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1818999999999819
+  },
+  {
+    "episode": 181,
+    "train_episode_reward": 16.0,
+    "val_balanced_accuracy": 0.8342983400777803,
+    "val_mean_reward": 1.0560975609756098,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1817999999999818
+  },
+  {
+    "episode": 182,
+    "train_episode_reward": 85.0,
+    "val_balanced_accuracy": 0.8668896515542268,
+    "val_mean_reward": 1.048780487804878,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1816999999999817
+  },
+  {
+    "episode": 183,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.8748927066012008,
+    "val_mean_reward": 1.0507317073170732,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1815999999999816
+  },
+  {
+    "episode": 184,
+    "train_episode_reward": 77.0,
+    "val_balanced_accuracy": 0.861940437905689,
+    "val_mean_reward": 1.048780487804878,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1814999999999815
+  },
+  {
+    "episode": 185,
+    "train_episode_reward": 11.0,
+    "val_balanced_accuracy": 0.8575763335415845,
+    "val_mean_reward": 1.064390243902439,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1813999999999814
+  },
+  {
+    "episode": 186,
+    "train_episode_reward": 6.0,
+    "val_balanced_accuracy": 0.8539335515566211,
+    "val_mean_reward": 1.0541463414634147,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1812999999999813
+  },
+  {
+    "episode": 187,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8540130503692279,
+    "val_mean_reward": 1.0126829268292683,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1811999999999812
+  },
+  {
+    "episode": 188,
+    "train_episode_reward": 35.0,
+    "val_balanced_accuracy": 0.860543149044597,
+    "val_mean_reward": 1.0321951219512195,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1810999999999811
+  },
+  {
+    "episode": 189,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.872704767709594,
+    "val_mean_reward": 1.0639024390243903,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.180999999999981
+  },
+  {
+    "episode": 190,
+    "train_episode_reward": 84.0,
+    "val_balanced_accuracy": 0.8624601694220421,
+    "val_mean_reward": 1.0702439024390245,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1808999999999809
+  },
+  {
+    "episode": 191,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.8598802702567181,
+    "val_mean_reward": 1.0585365853658537,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1807999999999808
+  },
+  {
+    "episode": 192,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8645167683415752,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.8208333333333333,
+    "epsilon": 0.1806999999999807
+  },
+  {
+    "episode": 193,
+    "train_episode_reward": 28.0,
+    "val_balanced_accuracy": 0.8621645168459839,
+    "val_mean_reward": 1.0717073170731708,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1805999999999806
+  },
+  {
+    "episode": 194,
+    "train_episode_reward": 62.0,
+    "val_balanced_accuracy": 0.8560670221505163,
+    "val_mean_reward": 1.0351219512195122,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1804999999999805
+  },
+  {
+    "episode": 195,
+    "train_episode_reward": 97.0,
+    "val_balanced_accuracy": 0.8575630086851129,
+    "val_mean_reward": 1.0648780487804879,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1803999999999804
+  },
+  {
+    "episode": 196,
+    "train_episode_reward": 14.0,
+    "val_balanced_accuracy": 0.867326662802049,
+    "val_mean_reward": 1.0839024390243903,
+    "val_mel_sensitivity": 0.8333333333333334,
+    "epsilon": 0.1802999999999803
+  },
+  {
+    "episode": 197,
+    "train_episode_reward": 27.0,
+    "val_balanced_accuracy": 0.8561289413002734,
+    "val_mean_reward": 1.0731707317073171,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1801999999999802
+  },
+  {
+    "episode": 198,
+    "train_episode_reward": 97.0,
+    "val_balanced_accuracy": 0.8531027321447205,
+    "val_mean_reward": 1.0541463414634147,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1800999999999801
+  },
+  {
+    "episode": 199,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8586917012472032,
+    "val_mean_reward": 1.0463414634146342,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.17999999999998
+  },
+  {
+    "episode": 200,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8630940847519033,
+    "val_mean_reward": 1.078048780487805,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1798999999999799
+  },
+  {
+    "episode": 201,
+    "train_episode_reward": 19.0,
+    "val_balanced_accuracy": 0.852569015105212,
+    "val_mean_reward": 1.0282926829268293,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1797999999999798
+  },
+  {
+    "episode": 202,
+    "train_episode_reward": 62.0,
+    "val_balanced_accuracy": 0.8680453072224308,
+    "val_mean_reward": 1.066829268292683,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1796999999999797
+  },
+  {
+    "episode": 203,
+    "train_episode_reward": 113.0,
+    "val_balanced_accuracy": 0.8658247429724264,
+    "val_mean_reward": 1.0619512195121952,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1795999999999796
+  },
+  {
+    "episode": 204,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8732981748546421,
+    "val_mean_reward": 1.0609756097560976,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1794999999999795
+  },
+  {
+    "episode": 205,
+    "train_episode_reward": 71.0,
+    "val_balanced_accuracy": 0.8645783317477332,
+    "val_mean_reward": 1.0321951219512195,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1793999999999794
+  },
+  {
+    "episode": 206,
+    "train_episode_reward": 35.0,
+    "val_balanced_accuracy": 0.8716108956697759,
+    "val_mean_reward": 1.0731707317073171,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1792999999999793
+  },
+  {
+    "episode": 207,
+    "train_episode_reward": 26.0,
+    "val_balanced_accuracy": 0.868381662795273,
+    "val_mean_reward": 1.0702439024390245,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1791999999999792
+  },
+  {
+    "episode": 208,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.8646034554335713,
+    "val_mean_reward": 1.078048780487805,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1790999999999791
+  },
+  {
+    "episode": 209,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.860577834045498,
+    "val_mean_reward": 1.0614634146341464,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.178999999999979
+  },
+  {
+    "episode": 210,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.8513109744528664,
+    "val_mean_reward": 1.0629268292682927,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1788999999999789
+  },
+  {
+    "episode": 211,
+    "train_episode_reward": 34.0,
+    "val_balanced_accuracy": 0.8622804299686538,
+    "val_mean_reward": 1.0195121951219512,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1787999999999788
+  },
+  {
+    "episode": 212,
+    "train_episode_reward": 29.0,
+    "val_balanced_accuracy": 0.8658212504737602,
+    "val_mean_reward": 1.0482926829268293,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1786999999999787
+  },
+  {
+    "episode": 213,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.8605681964996637,
+    "val_mean_reward": 1.0697560975609757,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1785999999999786
+  },
+  {
+    "episode": 214,
+    "train_episode_reward": 14.0,
+    "val_balanced_accuracy": 0.8491658659612327,
+    "val_mean_reward": 1.0619512195121952,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1784999999999785
+  },
+  {
+    "episode": 215,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8532454389717904,
+    "val_mean_reward": 1.068780487804878,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1783999999999784
+  },
+  {
+    "episode": 216,
+    "train_episode_reward": 72.0,
+    "val_balanced_accuracy": 0.8510481251070054,
+    "val_mean_reward": 1.0648780487804879,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1782999999999783
+  },
+  {
+    "episode": 217,
+    "train_episode_reward": 23.0,
+    "val_balanced_accuracy": 0.8576865081811993,
+    "val_mean_reward": 1.0707317073170732,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1781999999999782
+  },
+  {
+    "episode": 218,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8595786759155485,
+    "val_mean_reward": 1.0458536585365854,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1780999999999781
+  },
+  {
+    "episode": 219,
+    "train_episode_reward": 34.0,
+    "val_balanced_accuracy": 0.8603770563109366,
+    "val_mean_reward": 1.0463414634146342,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.177999999999978
+  },
+  {
+    "episode": 220,
+    "train_episode_reward": 24.0,
+    "val_balanced_accuracy": 0.8602029198192325,
+    "val_mean_reward": 1.0731707317073171,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1778999999999779
+  },
+  {
+    "episode": 221,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.8631115288933823,
+    "val_mean_reward": 1.0609756097560976,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1777999999999778
+  },
+  {
+    "episode": 222,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.866611383829048,
+    "val_mean_reward": 1.0902439024390245,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1776999999999777
+  },
+  {
+    "episode": 223,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8647097140702352,
+    "val_mean_reward": 1.0804878048780489,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1775999999999776
+  },
+  {
+    "episode": 224,
+    "train_episode_reward": 54.0,
+    "val_balanced_accuracy": 0.8603189684632735,
+    "val_mean_reward": 1.0975609756097562,
+    "val_mel_sensitivity": 0.8416666666666667,
+    "epsilon": 0.1774999999999775
+  },
+  {
+    "episode": 225,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8535896011402768,
+    "val_mean_reward": 1.0702439024390245,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1773999999999774
+  },
+  {
+    "episode": 226,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8773854612899015,
+    "val_mean_reward": 1.0429268292682927,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1772999999999773
+  },
+  {
+    "episode": 227,
+    "train_episode_reward": 80.0,
+    "val_balanced_accuracy": 0.8612830604384659,
+    "val_mean_reward": 1.0663414634146342,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1771999999999772
+  },
+  {
+    "episode": 228,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.8444656008362571,
+    "val_mean_reward": 1.0673170731707318,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1770999999999771
+  },
+  {
+    "episode": 229,
+    "train_episode_reward": 75.0,
+    "val_balanced_accuracy": 0.8646326137035596,
+    "val_mean_reward": 1.0697560975609757,
+    "val_mel_sensitivity": 0.825,
+    "epsilon": 0.176999999999977
+  },
+  {
+    "episode": 230,
+    "train_episode_reward": 30.0,
+    "val_balanced_accuracy": 0.8647174020846801,
+    "val_mean_reward": 1.0341463414634147,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1768999999999769
+  },
+  {
+    "episode": 231,
+    "train_episode_reward": 17.0,
+    "val_balanced_accuracy": 0.8386894244881696,
+    "val_mean_reward": 1.0082926829268293,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1767999999999768
+  },
+  {
+    "episode": 232,
+    "train_episode_reward": 73.0,
+    "val_balanced_accuracy": 0.8697769851848037,
+    "val_mean_reward": 1.0390243902439025,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1766999999999767
+  },
+  {
+    "episode": 233,
+    "train_episode_reward": 32.0,
+    "val_balanced_accuracy": 0.7787250265170149,
+    "val_mean_reward": 1.0204878048780488,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1765999999999766
+  },
+  {
+    "episode": 234,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8663351588062014,
+    "val_mean_reward": 1.0502439024390244,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1764999999999765
+  },
+  {
+    "episode": 235,
+    "train_episode_reward": 27.0,
+    "val_balanced_accuracy": 0.8486343356155134,
+    "val_mean_reward": 1.06,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1763999999999764
+  },
+  {
+    "episode": 236,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.8630033546056711,
+    "val_mean_reward": 1.0634146341463415,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1762999999999763
+  },
+  {
+    "episode": 237,
+    "train_episode_reward": 46.0,
+    "val_balanced_accuracy": 0.7608911086348344,
+    "val_mean_reward": 1.0429268292682927,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1761999999999762
+  },
+  {
+    "episode": 238,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8509977676242154,
+    "val_mean_reward": 1.0419512195121952,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1760999999999761
+  },
+  {
+    "episode": 239,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.7973955277044079,
+    "val_mean_reward": 1.035609756097561,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.175999999999976
+  },
+  {
+    "episode": 240,
+    "train_episode_reward": 71.0,
+    "val_balanced_accuracy": 0.8636158843808458,
+    "val_mean_reward": 1.0658536585365854,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1758999999999759
+  },
+  {
+    "episode": 241,
+    "train_episode_reward": 116.0,
+    "val_balanced_accuracy": 0.8649723431938684,
+    "val_mean_reward": 1.0395121951219513,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1757999999999758
+  },
+  {
+    "episode": 242,
+    "train_episode_reward": 23.0,
+    "val_balanced_accuracy": 0.8277874063829662,
+    "val_mean_reward": 0.9980487804878049,
+    "val_mel_sensitivity": 0.6875,
+    "epsilon": 0.1756999999999757
+  },
+  {
+    "episode": 243,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8297663289699969,
+    "val_mean_reward": 1.0092682926829268,
+    "val_mel_sensitivity": 0.6958333333333333,
+    "epsilon": 0.1755999999999756
+  },
+  {
+    "episode": 244,
+    "train_episode_reward": 77.0,
+    "val_balanced_accuracy": 0.7844860978789551,
+    "val_mean_reward": 1.0502439024390244,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1754999999999755
+  },
+  {
+    "episode": 245,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.7370368472443763,
+    "val_mean_reward": 1.046829268292683,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1753999999999754
+  },
+  {
+    "episode": 246,
+    "train_episode_reward": 72.0,
+    "val_balanced_accuracy": 0.8530949763695903,
+    "val_mean_reward": 1.038048780487805,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1752999999999753
+  },
+  {
+    "episode": 247,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8714739442659327,
+    "val_mean_reward": 1.0141463414634146,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1751999999999752
+  },
+  {
+    "episode": 248,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8558218286982766,
+    "val_mean_reward": 1.0448780487804878,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1750999999999751
+  },
+  {
+    "episode": 249,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8638477445065283,
+    "val_mean_reward": 1.0541463414634147,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.174999999999975
+  },
+  {
+    "episode": 250,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8570315291599074,
+    "val_mean_reward": 1.046829268292683,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1748999999999749
+  },
+  {
+    "episode": 251,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8620235308579903,
+    "val_mean_reward": 1.0517073170731708,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1747999999999748
+  },
+  {
+    "episode": 252,
+    "train_episode_reward": 54.0,
+    "val_balanced_accuracy": 0.834555290008958,
+    "val_mean_reward": 1.0151219512195122,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1746999999999747
+  },
+  {
+    "episode": 253,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8555181916547747,
+    "val_mean_reward": 1.0595121951219513,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1745999999999746
+  },
+  {
+    "episode": 254,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8494748688040195,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1744999999999745
+  },
+  {
+    "episode": 255,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8531934961712954,
+    "val_mean_reward": 1.0663414634146342,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1743999999999744
+  },
+  {
+    "episode": 256,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8604618192817999,
+    "val_mean_reward": 1.0278048780487805,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1742999999999743
+  },
+  {
+    "episode": 257,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.8143402079936829,
+    "val_mean_reward": 0.9853658536585366,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1741999999999742
+  },
+  {
+    "episode": 258,
+    "train_episode_reward": 13.0,
+    "val_balanced_accuracy": 0.8620468320637239,
+    "val_mean_reward": 1.0770731707317074,
+    "val_mel_sensitivity": 0.8333333333333334,
+    "epsilon": 0.1740999999999741
+  },
+  {
+    "episode": 259,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8676434553003086,
+    "val_mean_reward": 1.0395121951219513,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.173999999999974
+  },
+  {
+    "episode": 260,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8622707754826481,
+    "val_mean_reward": 1.0707317073170732,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1738999999999739
+  },
+  {
+    "episode": 261,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8520743903345256,
+    "val_mean_reward": 1.0429268292682927,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1737999999999738
+  },
+  {
+    "episode": 262,
+    "train_episode_reward": 60.0,
+    "val_balanced_accuracy": 0.8539508093562149,
+    "val_mean_reward": 1.055609756097561,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1736999999999737
+  },
+  {
+    "episode": 263,
+    "train_episode_reward": 32.0,
+    "val_balanced_accuracy": 0.8454240729095942,
+    "val_mean_reward": 0.9965853658536585,
+    "val_mel_sensitivity": 0.6541666666666667,
+    "epsilon": 0.1735999999999736
+  },
+  {
+    "episode": 264,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.8590780754994076,
+    "val_mean_reward": 0.9960975609756098,
+    "val_mel_sensitivity": 0.6791666666666667,
+    "epsilon": 0.1734999999999735
+  },
+  {
+    "episode": 265,
+    "train_episode_reward": 73.0,
+    "val_balanced_accuracy": 0.854250471106166,
+    "val_mean_reward": 1.0707317073170732,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1733999999999734
+  },
+  {
+    "episode": 266,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.8221267874139496,
+    "val_mean_reward": 1.0395121951219513,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1732999999999733
+  },
+  {
+    "episode": 267,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8607229223783277,
+    "val_mean_reward": 1.0531707317073171,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1731999999999732
+  },
+  {
+    "episode": 268,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.852181047065217,
+    "val_mean_reward": 1.0726829268292684,
+    "val_mel_sensitivity": 0.8541666666666666,
+    "epsilon": 0.1730999999999731
+  },
+  {
+    "episode": 269,
+    "train_episode_reward": 38.0,
+    "val_balanced_accuracy": 0.8601585549220684,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.172999999999973
+  },
+  {
+    "episode": 270,
+    "train_episode_reward": 71.0,
+    "val_balanced_accuracy": 0.8286320165060512,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1728999999999729
+  },
+  {
+    "episode": 271,
+    "train_episode_reward": 35.0,
+    "val_balanced_accuracy": 0.8577369249545891,
+    "val_mean_reward": 1.0160975609756098,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1727999999999728
+  },
+  {
+    "episode": 272,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.8754144469395435,
+    "val_mean_reward": 1.064390243902439,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1726999999999727
+  },
+  {
+    "episode": 273,
+    "train_episode_reward": 73.0,
+    "val_balanced_accuracy": 0.8389383899519035,
+    "val_mean_reward": 1.0170731707317073,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1725999999999726
+  },
+  {
+    "episode": 274,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8573137128880373,
+    "val_mean_reward": 1.0126829268292683,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1724999999999725
+  },
+  {
+    "episode": 275,
+    "train_episode_reward": 101.0,
+    "val_balanced_accuracy": 0.8565637912645635,
+    "val_mean_reward": 1.0385365853658537,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1723999999999724
+  },
+  {
+    "episode": 276,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.8698406505838937,
+    "val_mean_reward": 1.022439024390244,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1722999999999723
+  },
+  {
+    "episode": 277,
+    "train_episode_reward": 15.0,
+    "val_balanced_accuracy": 0.8621858515801566,
+    "val_mean_reward": 1.0336585365853659,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1721999999999722
+  },
+  {
+    "episode": 278,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.8489359892472826,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1720999999999721
+  },
+  {
+    "episode": 279,
+    "train_episode_reward": 70.0,
+    "val_balanced_accuracy": 0.8511370751235617,
+    "val_mean_reward": 1.026829268292683,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.171999999999972
+  },
+  {
+    "episode": 280,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.8602973626863589,
+    "val_mean_reward": 1.028780487804878,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1718999999999719
+  },
+  {
+    "episode": 281,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8552264296714103,
+    "val_mean_reward": 1.0209756097560976,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1717999999999718
+  },
+  {
+    "episode": 282,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.8536784241055475,
+    "val_mean_reward": 1.0609756097560976,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1716999999999717
+  },
+  {
+    "episode": 283,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8495677348235263,
+    "val_mean_reward": 1.051219512195122,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1715999999999716
+  },
+  {
+    "episode": 284,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.8384169291263885,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1714999999999715
+  },
+  {
+    "episode": 285,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8544360930340661,
+    "val_mean_reward": 1.048780487804878,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1713999999999714
+  },
+  {
+    "episode": 286,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.849108286318711,
+    "val_mean_reward": 1.0434146341463415,
+    "val_mel_sensitivity": 0.8458333333333333,
+    "epsilon": 0.1712999999999713
+  },
+  {
+    "episode": 287,
+    "train_episode_reward": 75.0,
+    "val_balanced_accuracy": 0.8398973787004674,
+    "val_mean_reward": 1.0385365853658537,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1711999999999712
+  },
+  {
+    "episode": 288,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8371472082258763,
+    "val_mean_reward": 1.0185365853658537,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1710999999999711
+  },
+  {
+    "episode": 289,
+    "train_episode_reward": 35.0,
+    "val_balanced_accuracy": 0.8239029234444292,
+    "val_mean_reward": 1.0175609756097561,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.170999999999971
+  },
+  {
+    "episode": 290,
+    "train_episode_reward": 46.0,
+    "val_balanced_accuracy": 0.8567417167079331,
+    "val_mean_reward": 1.033170731707317,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1708999999999709
+  },
+  {
+    "episode": 291,
+    "train_episode_reward": 21.0,
+    "val_balanced_accuracy": 0.8473511628072439,
+    "val_mean_reward": 1.042439024390244,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1707999999999708
+  },
+  {
+    "episode": 292,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.856256670192481,
+    "val_mean_reward": 1.0175609756097561,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1706999999999707
+  },
+  {
+    "episode": 293,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.8703878703516734,
+    "val_mean_reward": 1.0639024390243903,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1705999999999706
+  },
+  {
+    "episode": 294,
+    "train_episode_reward": 95.0,
+    "val_balanced_accuracy": 0.8591421559326964,
+    "val_mean_reward": 1.02,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1704999999999705
+  },
+  {
+    "episode": 295,
+    "train_episode_reward": 72.0,
+    "val_balanced_accuracy": 0.8367932136995844,
+    "val_mean_reward": 1.0078048780487805,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1703999999999704
+  },
+  {
+    "episode": 296,
+    "train_episode_reward": 67.0,
+    "val_balanced_accuracy": 0.8601992748590239,
+    "val_mean_reward": 1.0282926829268293,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1702999999999703
+  },
+  {
+    "episode": 297,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.8684608143343663,
+    "val_mean_reward": 1.0531707317073171,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1701999999999702
+  },
+  {
+    "episode": 298,
+    "train_episode_reward": 88.0,
+    "val_balanced_accuracy": 0.8596636167582113,
+    "val_mean_reward": 1.022439024390244,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1700999999999701
+  },
+  {
+    "episode": 299,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.875677118413605,
+    "val_mean_reward": 1.0385365853658537,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.16999999999997
+  },
+  {
+    "episode": 300,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8693653771356474,
+    "val_mean_reward": 1.0297560975609756,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1698999999999699
+  },
+  {
+    "episode": 301,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8533672515091435,
+    "val_mean_reward": 1.0248780487804878,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1697999999999698
+  },
+  {
+    "episode": 302,
+    "train_episode_reward": 102.0,
+    "val_balanced_accuracy": 0.8538330652833548,
+    "val_mean_reward": 1.031219512195122,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1696999999999697
+  },
+  {
+    "episode": 303,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.8607190487258054,
+    "val_mean_reward": 1.06,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1695999999999696
+  },
+  {
+    "episode": 304,
+    "train_episode_reward": 38.0,
+    "val_balanced_accuracy": 0.8555648110064134,
+    "val_mean_reward": 1.0507317073170732,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1694999999999695
+  },
+  {
+    "episode": 305,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.8550486312793263,
+    "val_mean_reward": 1.031219512195122,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1693999999999694
+  },
+  {
+    "episode": 306,
+    "train_episode_reward": -22.0,
+    "val_balanced_accuracy": 0.8706909144891769,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1692999999999693
+  },
+  {
+    "episode": 307,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8401289254329795,
+    "val_mean_reward": 1.0004878048780488,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1691999999999692
+  },
+  {
+    "episode": 308,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8616776139700849,
+    "val_mean_reward": 1.0190243902439025,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1690999999999691
+  },
+  {
+    "episode": 309,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8450105576794765,
+    "val_mean_reward": 1.0034146341463415,
+    "val_mel_sensitivity": 0.7083333333333334,
+    "epsilon": 0.168999999999969
+  },
+  {
+    "episode": 310,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.8552786943351617,
+    "val_mean_reward": 1.024390243902439,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1688999999999689
+  },
+  {
+    "episode": 311,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8304214435126598,
+    "val_mean_reward": 0.9746341463414634,
+    "val_mel_sensitivity": 0.6875,
+    "epsilon": 0.1687999999999688
+  },
+  {
+    "episode": 312,
+    "train_episode_reward": 79.0,
+    "val_balanced_accuracy": 0.8653787887257964,
+    "val_mean_reward": 1.0141463414634146,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1686999999999687
+  },
+  {
+    "episode": 313,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8595789300181192,
+    "val_mean_reward": 1.0234146341463415,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1685999999999686
+  },
+  {
+    "episode": 314,
+    "train_episode_reward": 81.0,
+    "val_balanced_accuracy": 0.853348238990131,
+    "val_mean_reward": 1.0082926829268293,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1684999999999685
+  },
+  {
+    "episode": 315,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8718140718502687,
+    "val_mean_reward": 1.0092682926829268,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1683999999999684
+  },
+  {
+    "episode": 316,
+    "train_episode_reward": 92.0,
+    "val_balanced_accuracy": 0.852039603692596,
+    "val_mean_reward": 0.9995121951219512,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1682999999999683
+  },
+  {
+    "episode": 317,
+    "train_episode_reward": 38.0,
+    "val_balanced_accuracy": 0.8552556048815702,
+    "val_mean_reward": 1.0170731707317073,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1681999999999682
+  },
+  {
+    "episode": 318,
+    "train_episode_reward": 77.0,
+    "val_balanced_accuracy": 0.8612560803921807,
+    "val_mean_reward": 1.0248780487804878,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1680999999999681
+  },
+  {
+    "episode": 319,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8533362029983651,
+    "val_mean_reward": 0.9839024390243902,
+    "val_mel_sensitivity": 0.6541666666666667,
+    "epsilon": 0.167999999999968
+  },
+  {
+    "episode": 320,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8736345812479982,
+    "val_mean_reward": 1.0058536585365854,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1678999999999679
+  },
+  {
+    "episode": 321,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8713270842735129,
+    "val_mean_reward": 1.0414634146341464,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1677999999999678
+  },
+  {
+    "episode": 322,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8452349330727709,
+    "val_mean_reward": 0.9985365853658537,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1676999999999677
+  },
+  {
+    "episode": 323,
+    "train_episode_reward": 30.0,
+    "val_balanced_accuracy": 0.869046719806855,
+    "val_mean_reward": 1.0063414634146342,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1675999999999676
+  },
+  {
+    "episode": 324,
+    "train_episode_reward": 70.0,
+    "val_balanced_accuracy": 0.8210485285654204,
+    "val_mean_reward": 0.9980487804878049,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1674999999999675
+  },
+  {
+    "episode": 325,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.867422945089451,
+    "val_mean_reward": 1.051219512195122,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1673999999999674
+  },
+  {
+    "episode": 326,
+    "train_episode_reward": 27.0,
+    "val_balanced_accuracy": 0.8552282352113433,
+    "val_mean_reward": 1.0253658536585366,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1672999999999673
+  },
+  {
+    "episode": 327,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8509707452275019,
+    "val_mean_reward": 0.9702439024390244,
+    "val_mel_sensitivity": 0.6541666666666667,
+    "epsilon": 0.1671999999999672
+  },
+  {
+    "episode": 328,
+    "train_episode_reward": 73.0,
+    "val_balanced_accuracy": 0.8587823382224927,
+    "val_mean_reward": 1.0175609756097561,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1670999999999671
+  },
+  {
+    "episode": 329,
+    "train_episode_reward": 54.0,
+    "val_balanced_accuracy": 0.8555666165463462,
+    "val_mean_reward": 1.0234146341463415,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.166999999999967
+  },
+  {
+    "episode": 330,
+    "train_episode_reward": 30.0,
+    "val_balanced_accuracy": 0.8679662573243654,
+    "val_mean_reward": 1.0439024390243903,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1668999999999669
+  },
+  {
+    "episode": 331,
+    "train_episode_reward": 27.0,
+    "val_balanced_accuracy": 0.8598568843501274,
+    "val_mean_reward": 1.0292682926829269,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1667999999999668
+  },
+  {
+    "episode": 332,
+    "train_episode_reward": 93.0,
+    "val_balanced_accuracy": 0.8531971072511614,
+    "val_mean_reward": 1.0170731707317073,
+    "val_mel_sensitivity": 0.7,
+    "epsilon": 0.1666999999999667
+  },
+  {
+    "episode": 333,
+    "train_episode_reward": 58.0,
+    "val_balanced_accuracy": 0.8500527135782926,
+    "val_mean_reward": 0.9692682926829268,
+    "val_mel_sensitivity": 0.6583333333333333,
+    "epsilon": 0.1665999999999666
+  },
+  {
+    "episode": 334,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8528976403131808,
+    "val_mean_reward": 1.0209756097560976,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1664999999999665
+  },
+  {
+    "episode": 335,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8688009334486168,
+    "val_mean_reward": 1.0165853658536586,
+    "val_mel_sensitivity": 0.7,
+    "epsilon": 0.1663999999999664
+  },
+  {
+    "episode": 336,
+    "train_episode_reward": 71.0,
+    "val_balanced_accuracy": 0.865018852434393,
+    "val_mean_reward": 1.0326829268292683,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1662999999999663
+  },
+  {
+    "episode": 337,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8802576899343307,
+    "val_mean_reward": 1.0351219512195122,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1661999999999662
+  },
+  {
+    "episode": 338,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8447464279389955,
+    "val_mean_reward": 0.9985365853658537,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1660999999999661
+  },
+  {
+    "episode": 339,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.8677424155464696,
+    "val_mean_reward": 1.013170731707317,
+    "val_mel_sensitivity": 0.825,
+    "epsilon": 0.165999999999966
+  },
+  {
+    "episode": 340,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8594510571344548,
+    "val_mean_reward": 1.0395121951219513,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1658999999999659
+  },
+  {
+    "episode": 341,
+    "train_episode_reward": 92.0,
+    "val_balanced_accuracy": 0.8775827380557111,
+    "val_mean_reward": 1.0234146341463415,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1657999999999658
+  },
+  {
+    "episode": 342,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8621778586426271,
+    "val_mean_reward": 0.9970731707317073,
+    "val_mel_sensitivity": 0.6916666666666667,
+    "epsilon": 0.1656999999999657
+  },
+  {
+    "episode": 343,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.8619056512637594,
+    "val_mean_reward": 1.0434146341463415,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1655999999999656
+  },
+  {
+    "episode": 344,
+    "train_episode_reward": 95.0,
+    "val_balanced_accuracy": 0.8583649747501099,
+    "val_mean_reward": 1.0517073170731708,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1654999999999655
+  },
+  {
+    "episode": 345,
+    "train_episode_reward": 70.0,
+    "val_balanced_accuracy": 0.8652584429249488,
+    "val_mean_reward": 1.055609756097561,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1653999999999654
+  },
+  {
+    "episode": 346,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8821767021935941,
+    "val_mean_reward": 1.0370731707317074,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1652999999999653
+  },
+  {
+    "episode": 347,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8626494193699792,
+    "val_mean_reward": 1.035609756097561,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1651999999999652
+  },
+  {
+    "episode": 348,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8695741986282527,
+    "val_mean_reward": 1.035609756097561,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1650999999999651
+  },
+  {
+    "episode": 349,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.871087222740215,
+    "val_mean_reward": 1.0497560975609757,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.164999999999965
+  },
+  {
+    "episode": 350,
+    "train_episode_reward": 97.0,
+    "val_balanced_accuracy": 0.8628505613182255,
+    "val_mean_reward": 1.0497560975609757,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1648999999999649
+  },
+  {
+    "episode": 351,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8641438290569565,
+    "val_mean_reward": 1.0253658536585366,
+    "val_mel_sensitivity": 0.8208333333333333,
+    "epsilon": 0.1647999999999648
+  },
+  {
+    "episode": 352,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8616929137682032,
+    "val_mean_reward": 1.0585365853658537,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1646999999999647
+  },
+  {
+    "episode": 353,
+    "train_episode_reward": 22.0,
+    "val_balanced_accuracy": 0.8491968467113254,
+    "val_mean_reward": 1.0234146341463415,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1645999999999646
+  },
+  {
+    "episode": 354,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.8729601069128096,
+    "val_mean_reward": 1.0551219512195122,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1644999999999645
+  },
+  {
+    "episode": 355,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.8742510185560378,
+    "val_mean_reward": 1.0575609756097561,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1643999999999644
+  },
+  {
+    "episode": 356,
+    "train_episode_reward": 9.0,
+    "val_balanced_accuracy": 0.8708495987212203,
+    "val_mean_reward": 1.0526829268292683,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1642999999999643
+  },
+  {
+    "episode": 357,
+    "train_episode_reward": 79.0,
+    "val_balanced_accuracy": 0.8744074652737781,
+    "val_mean_reward": 1.0370731707317074,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1641999999999642
+  },
+  {
+    "episode": 358,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8589873114728327,
+    "val_mean_reward": 1.0590243902439025,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1640999999999641
+  },
+  {
+    "episode": 359,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8524916352257087,
+    "val_mean_reward": 1.0317073170731708,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.163999999999964
+  },
+  {
+    "episode": 360,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8619383697930996,
+    "val_mean_reward": 1.048780487804878,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1638999999999639
+  },
+  {
+    "episode": 361,
+    "train_episode_reward": 96.0,
+    "val_balanced_accuracy": 0.8684086936620721,
+    "val_mean_reward": 1.0478048780487805,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1637999999999638
+  },
+  {
+    "episode": 362,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8610958701330323,
+    "val_mean_reward": 1.0463414634146342,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1636999999999637
+  },
+  {
+    "episode": 363,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8701581969197799,
+    "val_mean_reward": 1.0126829268292683,
+    "val_mel_sensitivity": 0.8291666666666667,
+    "epsilon": 0.1635999999999636
+  },
+  {
+    "episode": 364,
+    "train_episode_reward": 72.0,
+    "val_balanced_accuracy": 0.8639502311316984,
+    "val_mean_reward": 1.0492682926829269,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1634999999999635
+  },
+  {
+    "episode": 365,
+    "train_episode_reward": 60.0,
+    "val_balanced_accuracy": 0.8734142658491114,
+    "val_mean_reward": 1.046829268292683,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1633999999999634
+  },
+  {
+    "episode": 366,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8592426337358771,
+    "val_mean_reward": 1.0297560975609756,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1632999999999633
+  },
+  {
+    "episode": 367,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8715899505595451,
+    "val_mean_reward": 1.0282926829268293,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1631999999999632
+  },
+  {
+    "episode": 368,
+    "train_episode_reward": 93.0,
+    "val_balanced_accuracy": 0.8369154836215646,
+    "val_mean_reward": 1.0034146341463415,
+    "val_mel_sensitivity": 0.8375,
+    "epsilon": 0.1630999999999631
+  },
+  {
+    "episode": 369,
+    "train_episode_reward": 83.0,
+    "val_balanced_accuracy": 0.8137124377109898,
+    "val_mean_reward": 1.0453658536585366,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.162999999999963
+  },
+  {
+    "episode": 370,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8661071215125269,
+    "val_mean_reward": 1.0429268292682927,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1628999999999629
+  },
+  {
+    "episode": 371,
+    "train_episode_reward": 71.0,
+    "val_balanced_accuracy": 0.8608039556881256,
+    "val_mean_reward": 1.0482926829268293,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1627999999999628
+  },
+  {
+    "episode": 372,
+    "train_episode_reward": 86.0,
+    "val_balanced_accuracy": 0.8201015419282793,
+    "val_mean_reward": 1.0439024390243903,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1626999999999627
+  },
+  {
+    "episode": 373,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.8608195434691572,
+    "val_mean_reward": 1.0317073170731708,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1625999999999626
+  },
+  {
+    "episode": 374,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8695682653332266,
+    "val_mean_reward": 1.055609756097561,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1624999999999625
+  },
+  {
+    "episode": 375,
+    "train_episode_reward": 91.0,
+    "val_balanced_accuracy": 0.8260234672758804,
+    "val_mean_reward": 0.9921951219512195,
+    "val_mel_sensitivity": 0.8208333333333333,
+    "epsilon": 0.1623999999999624
+  },
+  {
+    "episode": 376,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.852890011589336,
+    "val_mean_reward": 1.038048780487805,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1622999999999623
+  },
+  {
+    "episode": 377,
+    "train_episode_reward": 72.0,
+    "val_balanced_accuracy": 0.8658538843022434,
+    "val_mean_reward": 1.0478048780487805,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1621999999999622
+  },
+  {
+    "episode": 378,
+    "train_episode_reward": 87.0,
+    "val_balanced_accuracy": 0.8603769716100798,
+    "val_mean_reward": 1.0078048780487805,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1620999999999621
+  },
+  {
+    "episode": 379,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.8669381780868267,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.161999999999962
+  },
+  {
+    "episode": 380,
+    "train_episode_reward": 35.0,
+    "val_balanced_accuracy": 0.8409276446317951,
+    "val_mean_reward": 1.015609756097561,
+    "val_mel_sensitivity": 0.8291666666666667,
+    "epsilon": 0.1618999999999619
+  },
+  {
+    "episode": 381,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8629510306513203,
+    "val_mean_reward": 1.0078048780487805,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1617999999999618
+  },
+  {
+    "episode": 382,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.8576402361030739,
+    "val_mean_reward": 1.0317073170731708,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1616999999999617
+  },
+  {
+    "episode": 383,
+    "train_episode_reward": 32.0,
+    "val_balanced_accuracy": 0.8662964222809783,
+    "val_mean_reward": 1.0526829268292683,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1615999999999616
+  },
+  {
+    "episode": 384,
+    "train_episode_reward": 85.0,
+    "val_balanced_accuracy": 0.8650812289687773,
+    "val_mean_reward": 1.024390243902439,
+    "val_mel_sensitivity": 0.825,
+    "epsilon": 0.1614999999999615
+  },
+  {
+    "episode": 385,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8715628434619748,
+    "val_mean_reward": 1.0526829268292683,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1613999999999614
+  },
+  {
+    "episode": 386,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8628526209607291,
+    "val_mean_reward": 1.0497560975609757,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1612999999999613
+  },
+  {
+    "episode": 387,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8720074749635561,
+    "val_mean_reward": 1.0595121951219513,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1611999999999612
+  },
+  {
+    "episode": 388,
+    "train_episode_reward": 79.0,
+    "val_balanced_accuracy": 0.8737893579471765,
+    "val_mean_reward": 1.0409756097560976,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1610999999999611
+  },
+  {
+    "episode": 389,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.8523452495580874,
+    "val_mean_reward": 1.0341463414634147,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.160999999999961
+  },
+  {
+    "episode": 390,
+    "train_episode_reward": 58.0,
+    "val_balanced_accuracy": 0.8673343084660653,
+    "val_mean_reward": 1.0473170731707317,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1608999999999609
+  },
+  {
+    "episode": 391,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8708168632517088,
+    "val_mean_reward": 1.0609756097560976,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1607999999999608
+  },
+  {
+    "episode": 392,
+    "train_episode_reward": 62.0,
+    "val_balanced_accuracy": 0.8653956569014484,
+    "val_mean_reward": 1.031219512195122,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1606999999999607
+  },
+  {
+    "episode": 393,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.854381963539782,
+    "val_mean_reward": 1.0560975609756098,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1605999999999606
+  },
+  {
+    "episode": 394,
+    "train_episode_reward": 51.0,
+    "val_balanced_accuracy": 0.8537364272523539,
+    "val_mean_reward": 1.0478048780487805,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1604999999999605
+  },
+  {
+    "episode": 395,
+    "train_episode_reward": 63.0,
+    "val_balanced_accuracy": 0.8630111442611443,
+    "val_mean_reward": 1.0453658536585366,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1603999999999604
+  },
+  {
+    "episode": 396,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8573774883982413,
+    "val_mean_reward": 1.0775609756097562,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1602999999999603
+  },
+  {
+    "episode": 397,
+    "train_episode_reward": 12.0,
+    "val_balanced_accuracy": 0.8559860566014041,
+    "val_mean_reward": 1.0497560975609757,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1601999999999602
+  },
+  {
+    "episode": 398,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8671180615316716,
+    "val_mean_reward": 1.0297560975609756,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1600999999999601
+  },
+  {
+    "episode": 399,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8663409735200276,
+    "val_mean_reward": 1.0629268292682927,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.15999999999996
+  },
+  {
+    "episode": 400,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.8670385965994074,
+    "val_mean_reward": 1.0385365853658537,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1598999999999599
+  },
+  {
+    "episode": 401,
+    "train_episode_reward": 27.0,
+    "val_balanced_accuracy": 0.8681999568703238,
+    "val_mean_reward": 1.0678048780487805,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1597999999999598
+  },
+  {
+    "episode": 402,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8508124590894861,
+    "val_mean_reward": 1.0434146341463415,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1596999999999597
+  },
+  {
+    "episode": 403,
+    "train_episode_reward": 32.0,
+    "val_balanced_accuracy": 0.8493613117768524,
+    "val_mean_reward": 0.9995121951219512,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1595999999999596
+  },
+  {
+    "episode": 404,
+    "train_episode_reward": 20.0,
+    "val_balanced_accuracy": 0.8755422774727794,
+    "val_mean_reward": 1.0248780487804878,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1594999999999595
+  },
+  {
+    "episode": 405,
+    "train_episode_reward": 29.0,
+    "val_balanced_accuracy": 0.8573718430861288,
+    "val_mean_reward": 1.018048780487805,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1593999999999594
+  },
+  {
+    "episode": 406,
+    "train_episode_reward": 88.0,
+    "val_balanced_accuracy": 0.8616620685394817,
+    "val_mean_reward": 1.0502439024390244,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1592999999999593
+  },
+  {
+    "episode": 407,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8652352518303292,
+    "val_mean_reward": 1.071219512195122,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1591999999999592
+  },
+  {
+    "episode": 408,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8654324693055387,
+    "val_mean_reward": 1.0473170731707317,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1590999999999591
+  },
+  {
+    "episode": 409,
+    "train_episode_reward": 100.0,
+    "val_balanced_accuracy": 0.8661976483767024,
+    "val_mean_reward": 1.0263414634146342,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.158999999999959
+  },
+  {
+    "episode": 410,
+    "train_episode_reward": 26.0,
+    "val_balanced_accuracy": 0.877828338072064,
+    "val_mean_reward": 1.068780487804878,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1588999999999589
+  },
+  {
+    "episode": 411,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.8533576817239944,
+    "val_mean_reward": 1.0434146341463415,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1587999999999588
+  },
+  {
+    "episode": 412,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8585197090988597,
+    "val_mean_reward": 1.0551219512195122,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1586999999999587
+  },
+  {
+    "episode": 413,
+    "train_episode_reward": 38.0,
+    "val_balanced_accuracy": 0.8638498549695461,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1585999999999586
+  },
+  {
+    "episode": 414,
+    "train_episode_reward": 60.0,
+    "val_balanced_accuracy": 0.823371520149995,
+    "val_mean_reward": 1.0478048780487805,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1584999999999585
+  },
+  {
+    "episode": 415,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8621009700280935,
+    "val_mean_reward": 1.044390243902439,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1583999999999584
+  },
+  {
+    "episode": 416,
+    "train_episode_reward": 95.0,
+    "val_balanced_accuracy": 0.84646603602926,
+    "val_mean_reward": 1.0663414634146342,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1582999999999583
+  },
+  {
+    "episode": 417,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8637298903225544,
+    "val_mean_reward": 1.0102439024390244,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1581999999999582
+  },
+  {
+    "episode": 418,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8641841254896274,
+    "val_mean_reward": 1.0541463414634147,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1580999999999581
+  },
+  {
+    "episode": 419,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.8699316771831251,
+    "val_mean_reward": 1.0517073170731708,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.157999999999958
+  },
+  {
+    "episode": 420,
+    "train_episode_reward": 78.0,
+    "val_balanced_accuracy": 0.8668876850826658,
+    "val_mean_reward": 1.0370731707317074,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1578999999999579
+  },
+  {
+    "episode": 421,
+    "train_episode_reward": 85.0,
+    "val_balanced_accuracy": 0.8157433962694581,
+    "val_mean_reward": 0.9960975609756098,
+    "val_mel_sensitivity": 0.6666666666666666,
+    "epsilon": 0.1577999999999578
+  },
+  {
+    "episode": 422,
+    "train_episode_reward": 87.0,
+    "val_balanced_accuracy": 0.8774436423085072,
+    "val_mean_reward": 1.0746341463414635,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1576999999999577
+  },
+  {
+    "episode": 423,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8606666061902549,
+    "val_mean_reward": 1.0473170731707317,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1575999999999576
+  },
+  {
+    "episode": 424,
+    "train_episode_reward": 78.0,
+    "val_balanced_accuracy": 0.8620273621600842,
+    "val_mean_reward": 1.0609756097560976,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1574999999999575
+  },
+  {
+    "episode": 425,
+    "train_episode_reward": 70.0,
+    "val_balanced_accuracy": 0.8505573739888411,
+    "val_mean_reward": 1.04,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1573999999999574
+  },
+  {
+    "episode": 426,
+    "train_episode_reward": 86.0,
+    "val_balanced_accuracy": 0.8587999009451712,
+    "val_mean_reward": 1.0492682926829269,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1572999999999573
+  },
+  {
+    "episode": 427,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8498788820096735,
+    "val_mean_reward": 1.0517073170731708,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1571999999999572
+  },
+  {
+    "episode": 428,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8547163357008916,
+    "val_mean_reward": 1.0678048780487805,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1570999999999571
+  },
+  {
+    "episode": 429,
+    "train_episode_reward": 85.0,
+    "val_balanced_accuracy": 0.8488528708847243,
+    "val_mean_reward": 1.0258536585365854,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.156999999999957
+  },
+  {
+    "episode": 430,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8632137698860671,
+    "val_mean_reward": 1.048780487804878,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1568999999999569
+  },
+  {
+    "episode": 431,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8609409917928258,
+    "val_mean_reward": 1.0429268292682927,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1567999999999568
+  },
+  {
+    "episode": 432,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8622435243936211,
+    "val_mean_reward": 1.048780487804878,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1566999999999567
+  },
+  {
+    "episode": 433,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.863005194025947,
+    "val_mean_reward": 1.0653658536585366,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1565999999999566
+  },
+  {
+    "episode": 434,
+    "train_episode_reward": 73.0,
+    "val_balanced_accuracy": 0.8473087135611267,
+    "val_mean_reward": 1.04,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1564999999999565
+  },
+  {
+    "episode": 435,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8467132637137463,
+    "val_mean_reward": 1.0351219512195122,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1563999999999564
+  },
+  {
+    "episode": 436,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8511621903393138,
+    "val_mean_reward": 1.0409756097560976,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1562999999999563
+  },
+  {
+    "episode": 437,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8726082059093642,
+    "val_mean_reward": 1.0619512195121952,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1561999999999562
+  },
+  {
+    "episode": 438,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8653629129618512,
+    "val_mean_reward": 1.038048780487805,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1560999999999561
+  },
+  {
+    "episode": 439,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.8744811832529015,
+    "val_mean_reward": 1.038048780487805,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.155999999999956
+  },
+  {
+    "episode": 440,
+    "train_episode_reward": 36.0,
+    "val_balanced_accuracy": 0.8545619401555695,
+    "val_mean_reward": 1.0204878048780488,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1558999999999559
+  },
+  {
+    "episode": 441,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.862141173289822,
+    "val_mean_reward": 1.0560975609756098,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1557999999999558
+  },
+  {
+    "episode": 442,
+    "train_episode_reward": 35.0,
+    "val_balanced_accuracy": 0.8651447842567535,
+    "val_mean_reward": 1.0258536585365854,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1556999999999557
+  },
+  {
+    "episode": 443,
+    "train_episode_reward": 29.0,
+    "val_balanced_accuracy": 0.8355681710894066,
+    "val_mean_reward": 1.0302439024390244,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1555999999999556
+  },
+  {
+    "episode": 444,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.8543199427489967,
+    "val_mean_reward": 1.051219512195122,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1554999999999555
+  },
+  {
+    "episode": 445,
+    "train_episode_reward": 34.0,
+    "val_balanced_accuracy": 0.8503774397234822,
+    "val_mean_reward": 1.0458536585365854,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1553999999999554
+  },
+  {
+    "episode": 446,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.85487849549143,
+    "val_mean_reward": 1.062439024390244,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1552999999999553
+  },
+  {
+    "episode": 447,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8655099169457278,
+    "val_mean_reward": 1.0648780487804879,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1551999999999552
+  },
+  {
+    "episode": 448,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8570121016066962,
+    "val_mean_reward": 1.0136585365853659,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1550999999999551
+  },
+  {
+    "episode": 449,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8564361724834698,
+    "val_mean_reward": 1.0721951219512196,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.154999999999955
+  },
+  {
+    "episode": 450,
+    "train_episode_reward": 30.0,
+    "val_balanced_accuracy": 0.8476896711935323,
+    "val_mean_reward": 1.0209756097560976,
+    "val_mel_sensitivity": 0.825,
+    "epsilon": 0.1548999999999549
+  },
+  {
+    "episode": 451,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8507485734681681,
+    "val_mean_reward": 1.0370731707317074,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1547999999999548
+  },
+  {
+    "episode": 452,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8739011179044963,
+    "val_mean_reward": 1.0565853658536586,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1546999999999547
+  },
+  {
+    "episode": 453,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.852192117467214,
+    "val_mean_reward": 1.028780487804878,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1545999999999546
+  },
+  {
+    "episode": 454,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8536958597769411,
+    "val_mean_reward": 1.0434146341463415,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1544999999999545
+  },
+  {
+    "episode": 455,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8761313535806778,
+    "val_mean_reward": 1.0619512195121952,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1543999999999544
+  },
+  {
+    "episode": 456,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8705654146411869,
+    "val_mean_reward": 1.0282926829268293,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1542999999999543
+  },
+  {
+    "episode": 457,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.868586466643899,
+    "val_mean_reward": 1.068780487804878,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1541999999999542
+  },
+  {
+    "episode": 458,
+    "train_episode_reward": 32.0,
+    "val_balanced_accuracy": 0.8713773824657031,
+    "val_mean_reward": 1.0375609756097561,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1540999999999541
+  },
+  {
+    "episode": 459,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8433354245974902,
+    "val_mean_reward": 1.0209756097560976,
+    "val_mel_sensitivity": 0.8208333333333333,
+    "epsilon": 0.153999999999954
+  },
+  {
+    "episode": 460,
+    "train_episode_reward": 77.0,
+    "val_balanced_accuracy": 0.856422661285113,
+    "val_mean_reward": 1.069268292682927,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1538999999999539
+  },
+  {
+    "episode": 461,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8749951508759423,
+    "val_mean_reward": 1.0326829268292683,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1537999999999538
+  },
+  {
+    "episode": 462,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.8708223645723646,
+    "val_mean_reward": 1.0609756097560976,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1536999999999537
+  },
+  {
+    "episode": 463,
+    "train_episode_reward": 28.0,
+    "val_balanced_accuracy": 0.8634458332938063,
+    "val_mean_reward": 1.0282926829268293,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1535999999999536
+  },
+  {
+    "episode": 464,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.8691916641482278,
+    "val_mean_reward": 1.0473170731707317,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1534999999999535
+  },
+  {
+    "episode": 465,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8589080074721966,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1533999999999534
+  },
+  {
+    "episode": 466,
+    "train_episode_reward": 12.0,
+    "val_balanced_accuracy": 0.866499327418729,
+    "val_mean_reward": 1.0404878048780488,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1532999999999533
+  },
+  {
+    "episode": 467,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8662943711085603,
+    "val_mean_reward": 1.0136585365853659,
+    "val_mel_sensitivity": 0.6916666666666667,
+    "epsilon": 0.1531999999999532
+  },
+  {
+    "episode": 468,
+    "train_episode_reward": 60.0,
+    "val_balanced_accuracy": 0.8670367487090461,
+    "val_mean_reward": 0.9965853658536585,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1530999999999531
+  },
+  {
+    "episode": 469,
+    "train_episode_reward": 60.0,
+    "val_balanced_accuracy": 0.86552904804594,
+    "val_mean_reward": 1.0326829268292683,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.152999999999953
+  },
+  {
+    "episode": 470,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8643637802421588,
+    "val_mean_reward": 1.0619512195121952,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1528999999999529
+  },
+  {
+    "episode": 471,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8673941256228901,
+    "val_mean_reward": 1.0551219512195122,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1527999999999528
+  },
+  {
+    "episode": 472,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8522383980154251,
+    "val_mean_reward": 1.0492682926829269,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1526999999999527
+  },
+  {
+    "episode": 473,
+    "train_episode_reward": 19.0,
+    "val_balanced_accuracy": 0.8767420862860053,
+    "val_mean_reward": 1.0726829268292684,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1525999999999526
+  },
+  {
+    "episode": 474,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8593680997035246,
+    "val_mean_reward": 1.0439024390243903,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1524999999999525
+  },
+  {
+    "episode": 475,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.8712691488873922,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1523999999999524
+  },
+  {
+    "episode": 476,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.8650808308747499,
+    "val_mean_reward": 1.022439024390244,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1522999999999523
+  },
+  {
+    "episode": 477,
+    "train_episode_reward": 63.0,
+    "val_balanced_accuracy": 0.8617837201452067,
+    "val_mean_reward": 1.066829268292683,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1521999999999522
+  },
+  {
+    "episode": 478,
+    "train_episode_reward": 86.0,
+    "val_balanced_accuracy": 0.8709056862169796,
+    "val_mean_reward": 1.06,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1520999999999521
+  },
+  {
+    "episode": 479,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8669689724950344,
+    "val_mean_reward": 1.0439024390243903,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.151999999999952
+  },
+  {
+    "episode": 480,
+    "train_episode_reward": 42.0,
+    "val_balanced_accuracy": 0.8693362527460018,
+    "val_mean_reward": 1.0341463414634147,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1518999999999519
+  },
+  {
+    "episode": 481,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8721618874490497,
+    "val_mean_reward": 1.0648780487804879,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1517999999999518
+  },
+  {
+    "episode": 482,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8569424351518947,
+    "val_mean_reward": 1.0517073170731708,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1516999999999517
+  },
+  {
+    "episode": 483,
+    "train_episode_reward": 73.0,
+    "val_balanced_accuracy": 0.8733212388979764,
+    "val_mean_reward": 1.0390243902439025,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1515999999999516
+  },
+  {
+    "episode": 484,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8856571888666483,
+    "val_mean_reward": 1.0746341463414635,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1514999999999515
+  },
+  {
+    "episode": 485,
+    "train_episode_reward": 47.0,
+    "val_balanced_accuracy": 0.8648973787004675,
+    "val_mean_reward": 1.0195121951219512,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1513999999999514
+  },
+  {
+    "episode": 486,
+    "train_episode_reward": 79.0,
+    "val_balanced_accuracy": 0.8754084035334034,
+    "val_mean_reward": 1.0604878048780488,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1512999999999513
+  },
+  {
+    "episode": 487,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8532804204256906,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1511999999999512
+  },
+  {
+    "episode": 488,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.8576538235322019,
+    "val_mean_reward": 1.0614634146341464,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1510999999999511
+  },
+  {
+    "episode": 489,
+    "train_episode_reward": 67.0,
+    "val_balanced_accuracy": 0.8694309327755274,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.150999999999951
+  },
+  {
+    "episode": 490,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.8518325792698381,
+    "val_mean_reward": 1.0253658536585366,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1508999999999509
+  },
+  {
+    "episode": 491,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8619305631974551,
+    "val_mean_reward": 1.0346341463414634,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1507999999999508
+  },
+  {
+    "episode": 492,
+    "train_episode_reward": 87.0,
+    "val_balanced_accuracy": 0.806615911936858,
+    "val_mean_reward": 1.0307317073170732,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1506999999999507
+  },
+  {
+    "episode": 493,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8660258764505869,
+    "val_mean_reward": 1.046829268292683,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1505999999999506
+  },
+  {
+    "episode": 494,
+    "train_episode_reward": 88.0,
+    "val_balanced_accuracy": 0.8641146538467969,
+    "val_mean_reward": 1.0531707317073171,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1504999999999505
+  },
+  {
+    "episode": 495,
+    "train_episode_reward": 30.0,
+    "val_balanced_accuracy": 0.8383878555572571,
+    "val_mean_reward": 1.0560975609756098,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1503999999999504
+  },
+  {
+    "episode": 496,
+    "train_episode_reward": 113.0,
+    "val_balanced_accuracy": 0.7930664386745467,
+    "val_mean_reward": 1.0185365853658537,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1502999999999503
+  },
+  {
+    "episode": 497,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.7651947775258587,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1501999999999502
+  },
+  {
+    "episode": 498,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.7379589050076502,
+    "val_mean_reward": 1.022439024390244,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1500999999999501
+  },
+  {
+    "episode": 499,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8599051821904139,
+    "val_mean_reward": 1.0507317073170732,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.14999999999995
+  },
+  {
+    "episode": 500,
+    "train_episode_reward": 69.0,
+    "val_balanced_accuracy": 0.8642420862860052,
+    "val_mean_reward": 1.0629268292682927,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1498999999999499
+  },
+  {
+    "episode": 501,
+    "train_episode_reward": 83.0,
+    "val_balanced_accuracy": 0.8647096547796355,
+    "val_mean_reward": 1.0502439024390244,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1497999999999498
+  },
+  {
+    "episode": 502,
+    "train_episode_reward": 62.0,
+    "val_balanced_accuracy": 0.8714081260533965,
+    "val_mean_reward": 1.064390243902439,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1496999999999497
+  },
+  {
+    "episode": 503,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.870443517402977,
+    "val_mean_reward": 1.0346341463414634,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.1495999999999496
+  },
+  {
+    "episode": 504,
+    "train_episode_reward": 27.0,
+    "val_balanced_accuracy": 0.8660372009551546,
+    "val_mean_reward": 1.0195121951219512,
+    "val_mel_sensitivity": 0.6833333333333333,
+    "epsilon": 0.1494999999999495
+  },
+  {
+    "episode": 505,
+    "train_episode_reward": 83.0,
+    "val_balanced_accuracy": 0.8649396331346139,
+    "val_mean_reward": 1.0482926829268293,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1493999999999494
+  },
+  {
+    "episode": 506,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.8652395320469646,
+    "val_mean_reward": 1.0531707317073171,
+    "val_mel_sensitivity": 0.825,
+    "epsilon": 0.1492999999999493
+  },
+  {
+    "episode": 507,
+    "train_episode_reward": 84.0,
+    "val_balanced_accuracy": 0.8791441785891593,
+    "val_mean_reward": 1.0653658536585366,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1491999999999492
+  },
+  {
+    "episode": 508,
+    "train_episode_reward": 100.0,
+    "val_balanced_accuracy": 0.8820256720956527,
+    "val_mean_reward": 1.0717073170731708,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1490999999999491
+  },
+  {
+    "episode": 509,
+    "train_episode_reward": 60.0,
+    "val_balanced_accuracy": 0.8711818011287125,
+    "val_mean_reward": 1.0278048780487805,
+    "val_mel_sensitivity": 0.7041666666666667,
+    "epsilon": 0.148999999999949
+  },
+  {
+    "episode": 510,
+    "train_episode_reward": 11.0,
+    "val_balanced_accuracy": 0.8654595425227666,
+    "val_mean_reward": 1.0751219512195123,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1488999999999489
+  },
+  {
+    "episode": 511,
+    "train_episode_reward": 78.0,
+    "val_balanced_accuracy": 0.877739294884565,
+    "val_mean_reward": 1.0731707317073171,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1487999999999488
+  },
+  {
+    "episode": 512,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8703897182420348,
+    "val_mean_reward": 1.0634146341463415,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1486999999999487
+  },
+  {
+    "episode": 513,
+    "train_episode_reward": 80.0,
+    "val_balanced_accuracy": 0.8798962106756508,
+    "val_mean_reward": 1.075609756097561,
+    "val_mel_sensitivity": 0.8333333333333334,
+    "epsilon": 0.1485999999999486
+  },
+  {
+    "episode": 514,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8633374133736104,
+    "val_mean_reward": 1.004390243902439,
+    "val_mel_sensitivity": 0.6791666666666667,
+    "epsilon": 0.1484999999999485
+  },
+  {
+    "episode": 515,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8746104805226428,
+    "val_mean_reward": 1.0185365853658537,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1483999999999484
+  },
+  {
+    "episode": 516,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8777915087278022,
+    "val_mean_reward": 1.044390243902439,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1482999999999483
+  },
+  {
+    "episode": 517,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8625682335986389,
+    "val_mean_reward": 1.0448780487804878,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1481999999999482
+  },
+  {
+    "episode": 518,
+    "train_episode_reward": 48.0,
+    "val_balanced_accuracy": 0.8653106144177573,
+    "val_mean_reward": 1.0151219512195122,
+    "val_mel_sensitivity": 0.6916666666666667,
+    "epsilon": 0.1480999999999481
+  },
+  {
+    "episode": 519,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8600887529458958,
+    "val_mean_reward": 0.9965853658536585,
+    "val_mel_sensitivity": 0.6666666666666666,
+    "epsilon": 0.147999999999948
+  },
+  {
+    "episode": 520,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.8844395971085159,
+    "val_mean_reward": 1.0775609756097562,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1478999999999479
+  },
+  {
+    "episode": 521,
+    "train_episode_reward": 87.0,
+    "val_balanced_accuracy": 0.8715664884221833,
+    "val_mean_reward": 1.0619512195121952,
+    "val_mel_sensitivity": 0.7458333333333333,
+    "epsilon": 0.1477999999999478
+  },
+  {
+    "episode": 522,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.879192654301245,
+    "val_mean_reward": 1.0195121951219512,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1476999999999477
+  },
+  {
+    "episode": 523,
+    "train_episode_reward": 80.0,
+    "val_balanced_accuracy": 0.8750646055786018,
+    "val_mean_reward": 1.068780487804878,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1475999999999476
+  },
+  {
+    "episode": 524,
+    "train_episode_reward": 95.0,
+    "val_balanced_accuracy": 0.874364872036204,
+    "val_mean_reward": 1.093658536585366,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1474999999999475
+  },
+  {
+    "episode": 525,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8797490881105746,
+    "val_mean_reward": 1.0697560975609757,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1473999999999474
+  },
+  {
+    "episode": 526,
+    "train_episode_reward": 91.0,
+    "val_balanced_accuracy": 0.8717734450842559,
+    "val_mean_reward": 1.0404878048780488,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1472999999999473
+  },
+  {
+    "episode": 527,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8795696620503569,
+    "val_mean_reward": 1.044390243902439,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1471999999999472
+  },
+  {
+    "episode": 528,
+    "train_episode_reward": 58.0,
+    "val_balanced_accuracy": 0.8618571247311595,
+    "val_mean_reward": 1.0521951219512196,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1470999999999471
+  },
+  {
+    "episode": 529,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.8727164818381035,
+    "val_mean_reward": 1.0360975609756098,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.146999999999947
+  },
+  {
+    "episode": 530,
+    "train_episode_reward": 64.0,
+    "val_balanced_accuracy": 0.8708126931461874,
+    "val_mean_reward": 1.0214634146341464,
+    "val_mel_sensitivity": 0.6875,
+    "epsilon": 0.1468999999999469
+  },
+  {
+    "episode": 531,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8658401359414872,
+    "val_mean_reward": 1.0760975609756098,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1467999999999468
+  },
+  {
+    "episode": 532,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8644120950226163,
+    "val_mean_reward": 1.0887804878048781,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1466999999999467
+  },
+  {
+    "episode": 533,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.8783037809220243,
+    "val_mean_reward": 1.0785365853658537,
+    "val_mel_sensitivity": 0.8166666666666667,
+    "epsilon": 0.1465999999999466
+  },
+  {
+    "episode": 534,
+    "train_episode_reward": 32.0,
+    "val_balanced_accuracy": 0.8638939742342251,
+    "val_mean_reward": 1.0390243902439025,
+    "val_mel_sensitivity": 0.7166666666666667,
+    "epsilon": 0.1464999999999465
+  },
+  {
+    "episode": 535,
+    "train_episode_reward": 46.0,
+    "val_balanced_accuracy": 0.8778977673644662,
+    "val_mean_reward": 1.1014634146341464,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1463999999999464
+  },
+  {
+    "episode": 536,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8610473436004324,
+    "val_mean_reward": 1.0341463414634147,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1462999999999463
+  },
+  {
+    "episode": 537,
+    "train_episode_reward": 65.0,
+    "val_balanced_accuracy": 0.8691449770359038,
+    "val_mean_reward": 1.08,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.1461999999999462
+  },
+  {
+    "episode": 538,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.8775303971611887,
+    "val_mean_reward": 1.0502439024390244,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1460999999999461
+  },
+  {
+    "episode": 539,
+    "train_episode_reward": 78.0,
+    "val_balanced_accuracy": 0.8810633856603933,
+    "val_mean_reward": 1.0326829268292683,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.145999999999946
+  },
+  {
+    "episode": 540,
+    "train_episode_reward": 127.0,
+    "val_balanced_accuracy": 0.8671119418947603,
+    "val_mean_reward": 1.0775609756097562,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1458999999999459
+  },
+  {
+    "episode": 541,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8788949759630261,
+    "val_mean_reward": 1.0951219512195123,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1457999999999458
+  },
+  {
+    "episode": 542,
+    "train_episode_reward": 53.0,
+    "val_balanced_accuracy": 0.8777645117413458,
+    "val_mean_reward": 1.078048780487805,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1456999999999457
+  },
+  {
+    "episode": 543,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8897273191433425,
+    "val_mean_reward": 1.0721951219512196,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1455999999999456
+  },
+  {
+    "episode": 544,
+    "train_episode_reward": 58.0,
+    "val_balanced_accuracy": 0.8616947277782219,
+    "val_mean_reward": 1.0829268292682928,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1454999999999455
+  },
+  {
+    "episode": 545,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.862968423972285,
+    "val_mean_reward": 1.0731707317073171,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1453999999999454
+  },
+  {
+    "episode": 546,
+    "train_episode_reward": 57.0,
+    "val_balanced_accuracy": 0.8710562843405507,
+    "val_mean_reward": 1.0434146341463415,
+    "val_mel_sensitivity": 0.725,
+    "epsilon": 0.1452999999999453
+  },
+  {
+    "episode": 547,
+    "train_episode_reward": 20.0,
+    "val_balanced_accuracy": 0.8782959827964654,
+    "val_mean_reward": 1.0751219512195123,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1451999999999452
+  },
+  {
+    "episode": 548,
+    "train_episode_reward": 79.0,
+    "val_balanced_accuracy": 0.8672394166843972,
+    "val_mean_reward": 1.0785365853658537,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1450999999999451
+  },
+  {
+    "episode": 549,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.856399563361436,
+    "val_mean_reward": 1.069268292682927,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.144999999999945
+  },
+  {
+    "episode": 550,
+    "train_episode_reward": 106.0,
+    "val_balanced_accuracy": 0.877785583902862,
+    "val_mean_reward": 1.0717073170731708,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1448999999999449
+  },
+  {
+    "episode": 551,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8785490251947782,
+    "val_mean_reward": 1.0673170731707318,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1447999999999448
+  },
+  {
+    "episode": 552,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8628562405106807,
+    "val_mean_reward": 1.0136585365853659,
+    "val_mel_sensitivity": 0.6875,
+    "epsilon": 0.1446999999999447
+  },
+  {
+    "episode": 553,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.8872302757679206,
+    "val_mean_reward": 1.0707317073170732,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1445999999999446
+  },
+  {
+    "episode": 554,
+    "train_episode_reward": 62.0,
+    "val_balanced_accuracy": 0.8525943590132778,
+    "val_mean_reward": 1.0765853658536586,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1444999999999445
+  },
+  {
+    "episode": 555,
+    "train_episode_reward": 43.0,
+    "val_balanced_accuracy": 0.8323927458459313,
+    "val_mean_reward": 1.0717073170731708,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1443999999999444
+  },
+  {
+    "episode": 556,
+    "train_episode_reward": 70.0,
+    "val_balanced_accuracy": 0.881697207819312,
+    "val_mean_reward": 1.0863414634146342,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1442999999999443
+  },
+  {
+    "episode": 557,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8700128883647225,
+    "val_mean_reward": 1.0751219512195123,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1441999999999442
+  },
+  {
+    "episode": 558,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.87699906162744,
+    "val_mean_reward": 1.0819512195121952,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.1440999999999441
+  },
+  {
+    "episode": 559,
+    "train_episode_reward": 38.0,
+    "val_balanced_accuracy": 0.8821050777373172,
+    "val_mean_reward": 1.0560975609756098,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.143999999999944
+  },
+  {
+    "episode": 560,
+    "train_episode_reward": 59.0,
+    "val_balanced_accuracy": 0.8871819355772058,
+    "val_mean_reward": 1.062439024390244,
+    "val_mel_sensitivity": 0.7791666666666667,
+    "epsilon": 0.1438999999999439
+  },
+  {
+    "episode": 561,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8626650156210965,
+    "val_mean_reward": 1.0731707317073171,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1437999999999438
+  },
+  {
+    "episode": 562,
+    "train_episode_reward": 45.0,
+    "val_balanced_accuracy": 0.8499003607353027,
+    "val_mean_reward": 1.0453658536585366,
+    "val_mel_sensitivity": 0.8125,
+    "epsilon": 0.1436999999999437
+  },
+  {
+    "episode": 563,
+    "train_episode_reward": 38.0,
+    "val_balanced_accuracy": 0.8623864853232613,
+    "val_mean_reward": 1.026829268292683,
+    "val_mel_sensitivity": 0.6875,
+    "epsilon": 0.1435999999999436
+  },
+  {
+    "episode": 564,
+    "train_episode_reward": 67.0,
+    "val_balanced_accuracy": 0.8747437954363632,
+    "val_mean_reward": 1.0292682926829269,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1434999999999435
+  },
+  {
+    "episode": 565,
+    "train_episode_reward": 93.0,
+    "val_balanced_accuracy": 0.8740961402158314,
+    "val_mean_reward": 1.0770731707317074,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1433999999999434
+  },
+  {
+    "episode": 566,
+    "train_episode_reward": 85.0,
+    "val_balanced_accuracy": 0.8750162315075443,
+    "val_mean_reward": 1.0458536585365854,
+    "val_mel_sensitivity": 0.7333333333333333,
+    "epsilon": 0.1432999999999433
+  },
+  {
+    "episode": 567,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8795520230969073,
+    "val_mean_reward": 1.062439024390244,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1431999999999432
+  },
+  {
+    "episode": 568,
+    "train_episode_reward": 81.0,
+    "val_balanced_accuracy": 0.8523236776615154,
+    "val_mean_reward": 1.0570731707317074,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1430999999999431
+  },
+  {
+    "episode": 569,
+    "train_episode_reward": 44.0,
+    "val_balanced_accuracy": 0.8800758146076679,
+    "val_mean_reward": 1.053658536585366,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.142999999999943
+  },
+  {
+    "episode": 570,
+    "train_episode_reward": 78.0,
+    "val_balanced_accuracy": 0.8684666375182786,
+    "val_mean_reward": 1.044390243902439,
+    "val_mel_sensitivity": 0.7375,
+    "epsilon": 0.1428999999999429
+  },
+  {
+    "episode": 571,
+    "train_episode_reward": 88.0,
+    "val_balanced_accuracy": 0.8848590964541737,
+    "val_mean_reward": 1.0751219512195123,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1427999999999428
+  },
+  {
+    "episode": 572,
+    "train_episode_reward": 41.0,
+    "val_balanced_accuracy": 0.8535914575007238,
+    "val_mean_reward": 1.0921951219512196,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1426999999999427
+  },
+  {
+    "episode": 573,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.7975829297619837,
+    "val_mean_reward": 1.0429268292682927,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1425999999999426
+  },
+  {
+    "episode": 574,
+    "train_episode_reward": 82.0,
+    "val_balanced_accuracy": 0.855241966631928,
+    "val_mean_reward": 1.0775609756097562,
+    "val_mel_sensitivity": 0.7875,
+    "epsilon": 0.1424999999999425
+  },
+  {
+    "episode": 575,
+    "train_episode_reward": 87.0,
+    "val_balanced_accuracy": 0.8707683790695374,
+    "val_mean_reward": 1.093658536585366,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.1423999999999424
+  },
+  {
+    "episode": 576,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8413251655167677,
+    "val_mean_reward": 1.0609756097560976,
+    "val_mel_sensitivity": 0.7625,
+    "epsilon": 0.1422999999999423
+  },
+  {
+    "episode": 577,
+    "train_episode_reward": 70.0,
+    "val_balanced_accuracy": 0.8609951466973669,
+    "val_mean_reward": 1.066829268292683,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1421999999999422
+  },
+  {
+    "episode": 578,
+    "train_episode_reward": 88.0,
+    "val_balanced_accuracy": 0.8703277143914211,
+    "val_mean_reward": 1.0726829268292684,
+    "val_mel_sensitivity": 0.775,
+    "epsilon": 0.1420999999999421
+  },
+  {
+    "episode": 579,
+    "train_episode_reward": 78.0,
+    "val_balanced_accuracy": 0.8827813830226957,
+    "val_mean_reward": 1.0897560975609757,
+    "val_mel_sensitivity": 0.7916666666666666,
+    "epsilon": 0.141999999999942
+  },
+  {
+    "episode": 580,
+    "train_episode_reward": 86.0,
+    "val_balanced_accuracy": 0.8292908607097795,
+    "val_mean_reward": 1.0204878048780488,
+    "val_mel_sensitivity": 0.7125,
+    "epsilon": 0.1418999999999419
+  },
+  {
+    "episode": 581,
+    "train_episode_reward": 55.0,
+    "val_balanced_accuracy": 0.8662962189989217,
+    "val_mean_reward": 1.0682926829268293,
+    "val_mel_sensitivity": 0.75,
+    "epsilon": 0.1417999999999418
+  },
+  {
+    "episode": 582,
+    "train_episode_reward": 84.0,
+    "val_balanced_accuracy": 0.8668837097891152,
+    "val_mean_reward": 1.0517073170731708,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1416999999999417
+  },
+  {
+    "episode": 583,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8717772001555787,
+    "val_mean_reward": 1.08,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1415999999999416
+  },
+  {
+    "episode": 584,
+    "train_episode_reward": 28.0,
+    "val_balanced_accuracy": 0.878033006399319,
+    "val_mean_reward": 1.0531707317073171,
+    "val_mel_sensitivity": 0.7416666666666667,
+    "epsilon": 0.1414999999999415
+  },
+  {
+    "episode": 585,
+    "train_episode_reward": 56.0,
+    "val_balanced_accuracy": 0.8800835619127125,
+    "val_mean_reward": 1.095609756097561,
+    "val_mel_sensitivity": 0.7958333333333333,
+    "epsilon": 0.1413999999999414
+  },
+  {
+    "episode": 586,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.8619749873852192,
+    "val_mean_reward": 1.058048780487805,
+    "val_mel_sensitivity": 0.7291666666666666,
+    "epsilon": 0.1412999999999413
+  },
+  {
+    "episode": 587,
+    "train_episode_reward": 37.0,
+    "val_balanced_accuracy": 0.8514310068605434,
+    "val_mean_reward": 1.0741463414634147,
+    "val_mel_sensitivity": 0.8333333333333334,
+    "epsilon": 0.1411999999999412
+  },
+  {
+    "episode": 588,
+    "train_episode_reward": 68.0,
+    "val_balanced_accuracy": 0.8347177716627522,
+    "val_mean_reward": 1.064390243902439,
+    "val_mel_sensitivity": 0.7708333333333334,
+    "epsilon": 0.1410999999999411
+  },
+  {
+    "episode": 589,
+    "train_episode_reward": 29.0,
+    "val_balanced_accuracy": 0.8660353784750505,
+    "val_mean_reward": 1.0741463414634147,
+    "val_mel_sensitivity": 0.7666666666666667,
+    "epsilon": 0.140999999999941
+  },
+  {
+    "episode": 590,
+    "train_episode_reward": 39.0,
+    "val_balanced_accuracy": 0.8751806118722142,
+    "val_mean_reward": 1.073658536585366,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1408999999999409
+  },
+  {
+    "episode": 591,
+    "train_episode_reward": 52.0,
+    "val_balanced_accuracy": 0.8573425831751121,
+    "val_mean_reward": 1.0907317073170733,
+    "val_mel_sensitivity": 0.8041666666666667,
+    "epsilon": 0.1407999999999408
+  },
+  {
+    "episode": 592,
+    "train_episode_reward": 60.0,
+    "val_balanced_accuracy": 0.866514855909161,
+    "val_mean_reward": 1.0785365853658537,
+    "val_mel_sensitivity": 0.8083333333333333,
+    "epsilon": 0.1406999999999407
+  },
+  {
+    "episode": 593,
+    "train_episode_reward": 67.0,
+    "val_balanced_accuracy": 0.8444814935403738,
+    "val_mean_reward": 1.0775609756097562,
+    "val_mel_sensitivity": 0.8333333333333334,
+    "epsilon": 0.1405999999999406
+  },
+  {
+    "episode": 594,
+    "train_episode_reward": 61.0,
+    "val_balanced_accuracy": 0.8807329718526631,
+    "val_mean_reward": 1.0702439024390245,
+    "val_mel_sensitivity": 0.7833333333333333,
+    "epsilon": 0.1404999999999405
+  },
+  {
+    "episode": 595,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.8646883623958915,
+    "val_mean_reward": 1.0458536585365854,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1403999999999404
+  },
+  {
+    "episode": 596,
+    "train_episode_reward": 62.0,
+    "val_balanced_accuracy": 0.8674733110423265,
+    "val_mean_reward": 1.0634146341463415,
+    "val_mel_sensitivity": 0.7541666666666667,
+    "epsilon": 0.1402999999999403
+  },
+  {
+    "episode": 597,
+    "train_episode_reward": 66.0,
+    "val_balanced_accuracy": 0.8617450259704122,
+    "val_mean_reward": 1.0390243902439025,
+    "val_mel_sensitivity": 0.7208333333333333,
+    "epsilon": 0.1401999999999402
+  },
+  {
+    "episode": 598,
+    "train_episode_reward": 50.0,
+    "val_balanced_accuracy": 0.874405498802217,
+    "val_mean_reward": 1.0717073170731708,
+    "val_mel_sensitivity": 0.7583333333333333,
+    "epsilon": 0.1400999999999401
+  },
+  {
+    "episode": 599,
+    "train_episode_reward": 79.0,
+    "val_balanced_accuracy": 0.868010774683072,
+    "val_mean_reward": 1.0658536585365854,
+    "val_mel_sensitivity": 0.8,
+    "epsilon": 0.13999999999994
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "n": 500,
+  "seed": 0,
+  "device": "mps",
+  "feature_divisor": 10015.0,
+  "feat_corr_mean": 0.6864464108151428,
+  "feat_corr_median": 0.7762880978441291,
+  "feat_corr_std": 0.2633737243067891,
+  "norm_ratio_ours_over_cached_mean": 0.5204159483909607,
+  "norm_ratio_ours_over_cached_median": 0.5088396370410919,
+  "norm_ratio_std": 0.06890565610587242,
+  "feat_mae": 0.0004022977373097092,
+  "prob_mae": 0.055526599287986755,
+  "argmax_agree": 0.818,
+  "cached_feat_absmax": 0.00692723086103797,
+  "ours_feat_absmax": 0.004487387370318174
+}

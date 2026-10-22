@@ -143,22 +143,38 @@ def train_one_seed(cfg: dict, seed: int, train_states, train_labels, val_states,
     if best_state is not None:
         q_net.load_state_dict(best_state)
     elapsed = time.time() - t0
-    return q_net, history, elapsed
+    return q_net, history, elapsed, float(epsilon)
+
+
+def build_states(bundle, mode: str) -> np.ndarray:
+    mode = mode.lower()
+    if mode in ("full", "features_probs"):
+        return bundle.states
+    if mode in ("probs", "probs_only"):
+        return bundle.probs.astype(np.float32)
+    raise ValueError(f"Unknown state_mode={mode}")
 
 
 def main(config_path: str) -> None:
     cfg = yaml.safe_load(Path(config_path).read_text())
     device = resolve_device(cfg.get("device", "mps"))
-    print(f"device={device} platform={platform.platform()}")
+    state_mode = cfg.get("state_mode", "full")
+    print(f"device={device} platform={platform.platform()} state_mode={state_mode}")
+
+    # Architecture from state mode (probs-only: 7-d state, no concat branch)
+    if state_mode in ("probs", "probs_only"):
+        cfg = {**cfg, "n_features": 7, "n_classes": 0}
 
     ham = load_ham_skin_rl_bundle()
     train_idx, val_idx = lesion_level_split(
         ham.lesion_ids, ham.labels, val_fraction=cfg["val_fraction"], seed=cfg["split_seed"]
     )
-    train_states, train_labels = ham.states[train_idx], ham.labels[train_idx]
-    val_states, val_labels = ham.states[val_idx], ham.labels[val_idx]
+    ham_states = build_states(ham, state_mode)
+    train_states, train_labels = ham_states[train_idx], ham.labels[train_idx]
+    val_states, val_labels = ham_states[val_idx], ham.labels[val_idx]
 
     test = load_isic_test_bundle()
+    test_states = build_states(test, state_mode)
     cnn_val = evaluate_classifier(ham.probs[val_idx], val_labels)
     cnn_test = evaluate_classifier(test.probs, test.labels)
 
@@ -182,7 +198,7 @@ def main(config_path: str) -> None:
     seed_rows = []
     for seed in cfg["seeds"]:
         print(f"\n=== training seed {seed} ===")
-        q_net, history, elapsed = train_one_seed(
+        q_net, history, elapsed, final_eps = train_one_seed(
             cfg, seed, train_states, train_labels, val_states, val_labels, device
         )
         seed_dir = run_root / f"seed_{seed}"
@@ -191,12 +207,13 @@ def main(config_path: str) -> None:
         (seed_dir / "history.json").write_text(json.dumps(history, indent=2))
 
         val_pred = predict_greedy(q_net, val_states, device)
-        test_pred = predict_greedy(q_net, test.states, device)
+        test_pred = predict_greedy(q_net, test_states, device)
         val_m = evaluate_predictions(val_labels, val_pred)
         test_m = evaluate_predictions(test.labels, test_pred)
         row = {
             "seed": seed,
             "wall_clock_sec": elapsed,
+            "final_epsilon": final_eps,
             "val": val_m,
             "test": test_m,
         }
@@ -219,11 +236,13 @@ def main(config_path: str) -> None:
         "cnn_test": cnn_test,
         "rl_test_summary": summarize_metrics([r["test"] for r in seed_rows]),
         "rl_val_summary": summarize_metrics([r["val"] for r in seed_rows]),
+        "state_mode": state_mode,
+        "n_episodes": cfg["n_episodes"],
         "paper_reference": {
-            "cnn_acc": 0.778,
+            "cnn_balanced_accuracy": 0.778,
             "cnn_mel_sens": 0.614,
             "cnn_bcc_sens": 0.796,
-            "rl_acc": 0.792,
+            "rl_balanced_accuracy": 0.792,
             "rl_mel_sens": 0.795,
             "rl_bcc_sens": 0.871,
         },

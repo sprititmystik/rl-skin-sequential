@@ -1,0 +1,35 @@
+{
+  "ham_val": {
+    "name": "ham_val",
+    "n": 2050,
+    "feat_l2_norm_mean": 0.021836165338754654,
+    "feat_l2_norm_std": 0.0037772413343191147,
+    "feat_dim_mean_mean": 0.0007455028826370835,
+    "feat_dim_mean_std": 0.00031966500682756305,
+    "feat_dim_std_mean": 0.0005310862325131893,
+    "feat_dim_std_std": 0.0001383432827424258,
+    "max_prob_mean": 0.8647794723510742,
+    "max_prob_std": 0.16223041713237762,
+    "entropy_bits_mean": 0.5197705626487732,
+    "entropy_bits_std": 0.4867092967033386
+  },
+  "isic_test": {
+    "name": "isic_test",
+    "n": 1511,
+    "feat_l2_norm_mean": 0.011560698971152306,
+    "feat_l2_norm_std": 0.002548383316025138,
+    "feat_dim_mean_mean": 0.00040332242497242987,
+    "feat_dim_mean_std": 6.560314795933664e-05,
+    "feat_dim_std_mean": 0.00031825219048187137,
+    "feat_dim_std_std": 7.390240352833644e-05,
+    "max_prob_mean": 0.8621312975883484,
+    "max_prob_std": 0.17713220417499542,
+    "entropy_bits_mean": 0.5201708674430847,
+    "entropy_bits_std": 0.5549872517585754
+  },
+  "deltas": {
+    "feat_l2_norm_mean": -0.010275466367602348,
+    "max_prob_mean": -0.00264817476272583,
+    "entropy_bits_mean": 0.00040030479431152344
+  }
+}

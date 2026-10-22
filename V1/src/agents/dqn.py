@@ -12,7 +12,10 @@ import torch.nn.functional as F
 
 
 class QNetwork(nn.Module):
-    """Dense(256)+ReLU on features, concat class probs, linear Q-heads."""
+    """Dense(256)+ReLU on features, concat class probs, linear Q-heads.
+
+    If n_classes==0 the whole state is treated as the feature vector (probs-only ablation).
+    """
 
     def __init__(self, n_features: int = 512, n_classes: int = 7, n_actions: int = 7, dropout: float = 0.05):
         super().__init__()
@@ -24,6 +27,11 @@ class QNetwork(nn.Module):
         self.head = nn.Linear(256 + n_classes, n_actions)
 
     def forward(self, state: torch.Tensor) -> torch.Tensor:
+        if self.n_classes == 0:
+            x = self.feat_drop1(state)
+            x = F.relu(self.fc(x))
+            x = self.feat_drop2(x)
+            return self.head(x)
         feat = state[..., : self.n_features]
         prob = state[..., self.n_features : self.n_features + self.n_classes]
         x = self.feat_drop1(feat)

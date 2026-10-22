@@ -17,36 +17,42 @@ Date: 2026-10-22. Hardware: Apple M5 Pro, 24 GB, MPS. Env: `rl-skin`.
 
 Raw logs: `results/raw/phase1_onestep_dqn/` (and a first buggy run kept as `phase1_onestep_dqn_buggy_evalmode/` where dropout stayed off after val — not used below).
 
+Val→test collapse diagnostics (feature shift, probs-only ablation, extractor check, 4× budget): see `notes/03_phase1_diagnostics.md` and `results/raw/phase1_diagnostics/`.
+
 ## Results (logged numbers only)
 
 ### Supervised CNN on ISIC test (our extraction)
 
 | Metric | Ours | Paper |
 |--------|------|-------|
-| Accuracy | **0.802** | 0.778 |
+| Balanced accuracy | **0.778** | **0.778** (“average accuracy” in the paper) |
+| Overall accuracy | 0.802 | — |
 | MEL sensitivity | **0.614** | 0.614 |
 | BCC sensitivity | **0.796** | 0.796 |
-| Balanced accuracy | 0.778 | — |
 
-MEL/BCC sensitivity match the paper to three decimals. Overall accuracy is a bit higher (80.2% vs 77.8%).
+The paper’s “77.8% average accuracy” is **balanced accuracy** (mean per-class recall). Our CNN bacc on ISIC test is **0.778** exactly; MEL/BCC sensitivity also match to three decimals. Overall (micro) accuracy is higher (0.802).
 
-### One-step DQN on ISIC test (5 seeds, mean ± std)
+CNN val→test: bacc 0.813 → 0.778 (small drop).
 
-| Metric | RL (ours) | CNN (ours) | Paper RL |
-|--------|-----------|------------|----------|
-| Accuracy | 0.721 ± 0.036 | 0.802 | 0.792 |
-| Balanced accuracy | 0.647 ± 0.046 | 0.778 | — |
-| MEL sensitivity | **0.883 ± 0.044** | 0.614 | 0.795 |
-| BCC sensitivity | 0.714 ± 0.074 | 0.796 | 0.871 |
-| Mean table reward | 0.472 ± 0.121 | — | — |
+### One-step DQN (5 seeds, mean ± std)
+
+| Metric | RL val | RL test | CNN test | Paper RL |
+|--------|--------|---------|----------|----------|
+| Balanced accuracy | 0.859 ± 0.012 | **0.647 ± 0.046** | 0.778 | **0.792** |
+| Overall accuracy | 0.895 ± 0.003 | 0.721 ± 0.036 | 0.802 | — |
+| MEL sensitivity | 0.803 ± 0.015 | **0.883 ± 0.044** | 0.614 | 0.795 |
+| BCC sensitivity | 0.935 ± 0.012 | 0.714 ± 0.074 | 0.796 | 0.871 |
+| Mean table reward | 1.070 ± 0.014 | 0.472 ± 0.121 | — | — |
 
 Per-seed test MEL sens: 0.848, 0.924, 0.906, 0.912, 0.825.
+
+**Collapse:** RL val bacc ≈ 0.86 vs test bacc ≈ 0.65, while CNN only moves 0.81 → 0.78. Fair paper comparison for RL is **bacc 0.647 vs paper 0.792**, not overall accuracy vs 0.792.
 
 ## What matches / what doesn’t
 
 - **Matches qualitatively:** RL raises melanoma sensitivity a lot vs the CNN (0.61 → ~0.88), which is the main story in Barata diagnosis.
-- **Does not match paper RL numbers:** our accuracy and BCC sensitivity are lower than theirs; MEL sensitivity is higher. Not claiming an exact reproduction.
-- **Likely reasons (honest):** PyTorch port vs TF 2.8; lesion-level split vs their image-level 80/20; checkpoint rule; short 150-episode budget; possible remaining feature-scale / torchvision version quirks on the state vector (CNN probs alone already match paper MEL/BCC).
+- **Does not match paper RL:** our test balanced accuracy (0.647) is well below theirs (0.792); BCC sensitivity is also lower; MEL sensitivity is higher. Not claiming an exact reproduction.
+- **Open question before Phase 2:** whether the val→test collapse is feature distribution shift, the Skin_RL feature-scale quirk, or under-training — addressed in `notes/03_phase1_diagnostics.md`.
 
 ## Differences from inherited Skin_RL code
 
@@ -58,9 +64,10 @@ Per-seed test MEL sens: 0.848, 0.924, 0.906, 0.912, 0.825.
 | Loss / optim | Huber, Adam 0.025, clipnorm 1 | same |
 | Updates | paper 4 / 8000; demo 10 / \|train\| | paper 4 / 8000 |
 | Reward table | diagnosis table | same (class order akiec…vasc) |
+| Done / TD target | when `done`, target forced to **−1** (`(r+γmaxQ')(1−d) − d`) | **same quirk** (inherited) |
 
 ## Phase 1 status
 
 Baseline **works** and shows the expected MEL-sensitivity lift. Numbers are not a line-match to Nat Med; that gap is documented rather than smoothed over.
 
-**Next (Phase 2):** expected-cost / threshold baseline on the same reward table and same eval set.
+**Next:** finish diagnostics, then Phase 2 (expected-cost / threshold baseline) on the same reward table and eval set.
