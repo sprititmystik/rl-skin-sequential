@@ -1,7 +1,9 @@
 # Data and large assets
 data/
+*.npy
 *.pt
 *.pth
+*.ptw
 *.ckpt
 *.h5
 *.onnx
@@ -13,6 +15,11 @@ data/
 *.weights
 *.npz
 *.keras
+features/
+
+# Upstream clones (keep attribution file only)
+**/third_party/*/
+!**/third_party/SOURCES.md
 
 # Course / paper materials (do not commit)
 brief.pdf
@@ -33,7 +40,6 @@ __pycache__/
 .env
 .venv/
 venv/
-env/
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
