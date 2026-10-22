@@ -32,11 +32,11 @@ def weighted_prob_predict(probs: np.ndarray, weights: np.ndarray) -> np.ndarray:
 def tune_class_weights(
     probs_val: np.ndarray,
     labels_val: np.ndarray,
-    malignant_grid: tuple[float, ...] = (0.5, 1.0, 2.0, 4.0, 8.0),
+    malignant_grid: tuple[float, ...] = (0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0),
     benign_grid: tuple[float, ...] = (0.5, 1.0, 2.0),
     table: np.ndarray = DIAGNOSIS_REWARD_TABLE,
 ) -> dict[str, Any]:
-    """Grid-search per-class weights on val; objective = mean table reward.
+    """Exhaustive grid search of per-class weights on val; objective = mean table reward.
 
     Malignant classes (akiec, bcc, mel) use `malignant_grid`;
     benign classes (bkl, df, nv, vasc) use `benign_grid`.
@@ -46,12 +46,12 @@ def tune_class_weights(
 
     best_w = np.ones(7, dtype=np.float64)
     best_reward = -np.inf
-    n_sweeps = 0
+    n_configurations = 0
     history = []
 
     for mal_ws in itertools.product(malignant_grid, repeat=3):
         for ben_ws in itertools.product(benign_grid, repeat=4):
-            n_sweeps += 1
+            n_configurations += 1
             w = np.ones(7, dtype=np.float64)
             for i, wi in zip(mal_idx, mal_ws):
                 w[i] = wi
@@ -68,7 +68,7 @@ def tune_class_weights(
         "weights": best_w.tolist(),
         "weight_by_class": {CLASS_NAMES[i]: float(best_w[i]) for i in range(7)},
         "val_mean_reward": float(best_reward),
-        "n_sweeps": n_sweeps,
+        "n_configurations": n_configurations,
         "malignant_grid": list(malignant_grid),
         "benign_grid": list(benign_grid),
         "n_improvements_logged": len(history),
