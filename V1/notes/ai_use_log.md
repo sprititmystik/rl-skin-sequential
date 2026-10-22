@@ -1,0 +1,8 @@
+# Generative AI use log
+
+For paper Acknowledgements and README. Update after each substantial session.
+
+| Date | Tool | What it helped with | What I did myself |
+|------|------|---------------------|-------------------|
+| 2026-10-22 | Cursor (Composer agent) | Extracted and summarised BIOE70077 brief + Barata et al. 2023 into `notes/00_brief_and_paper_summary.md`; checked Skin_RL README/requirements and Data_Download redirect (no large downloads). | Read/approved summary; will own all experimental design choices and every logged result. |
+| 2026-10-22 | Cursor (Composer agent) | Phase 0: moved Skin_RL SharePoint data into `data/skin_rl/`; inspected npy/csv; cloned third_party at recorded commits; created `rl-skin` conda env; tested MPS; attempted Skin_RL TF demo (failed on Keras 3 / read-only labels); downloaded small Dataverse metadata tabs; wrote `01_phase0_report.md`. | Confirmed move; will download large image zips; will approve Phase 1 PyTorch port before coding agents. |
