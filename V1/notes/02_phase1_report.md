@@ -42,7 +42,9 @@ Without rescaling, the same checkpoints only reach test bacc **0.647 ± 0.046** 
 | MEL sensitivity | 0.614 | 0.813 ± 0.017 |
 | BCC sensitivity | 0.796 | 0.720 ± 0.026 |
 | Mean table reward | 0.630 | 0.606 ± 0.022 |
-| Malignant mismanagement | 0.303 | 0.212 ± 0.012 |
+| Malignant mismanagement | 0.218 | 0.116 ± 0.005 |
+
+Malignant mismanagement = true {mel,bcc,akiec} predicted **benign** only (malignant↔malignant OK). Same definition as Phase 2 / `metrics.py`.
 
 ## Differences explained
 
