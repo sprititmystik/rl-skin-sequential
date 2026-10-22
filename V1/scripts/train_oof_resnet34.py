@@ -167,15 +167,25 @@ def main(config_path: str) -> None:
 
     device = pick_device()
     print("device:", device)
+    resume = bool(cfg.get("resume", True))
     summaries = []
     for fr in fold_rows:
         fold = fr["fold"]
+        fold_dir = out / f"fold_{fold}"
+        hist_path = fold_dir / "history.json"
+        ckpt_path = fold_dir / "best.pt"
+        if resume and hist_path.exists() and ckpt_path.exists():
+            meta = json.loads(hist_path.read_text())
+            print(f"fold {fold}: skip (resume) best_val_bacc={meta.get('best_val_bacc')}")
+            summaries.append(meta)
+            continue
+        # Incomplete fold (e.g. killed mid-run): retrain from scratch
+        if fold_dir.exists() and not hist_path.exists():
+            print(f"fold {fold}: incomplete checkpoint — retraining")
         train_idx = np.array(fr["train_idx"], dtype=np.int64)
         val_idx = np.array(fr["val_idx"], dtype=np.int64)
         summaries.append(
-            train_fold(
-                fold, train_idx, val_idx, image_ids, labels, cfg, device, out / f"fold_{fold}"
-            )
+            train_fold(fold, train_idx, val_idx, image_ids, labels, cfg, device, fold_dir)
         )
 
     summary = {

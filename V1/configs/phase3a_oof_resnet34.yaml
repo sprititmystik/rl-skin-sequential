@@ -1,5 +1,6 @@
 run_id: phase3a_oof_resnet34
 seed: 42
+resume: true  # skip folds that already have history.json + best.pt
 n_folds: 5
 image_size: 224
 dropout: 0.2
