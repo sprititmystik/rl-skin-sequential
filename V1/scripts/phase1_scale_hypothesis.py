@@ -22,7 +22,6 @@ from src.agents.dqn import QNetwork
 from src.data.ham_features import lesion_level_split, load_ham_skin_rl_bundle, load_isic_test_bundle
 from src.evaluation.metrics import evaluate_predictions
 from src.features.extract_resnet34 import extract_folder, pick_device
-from src.rewards import DIAGNOSIS_REWARD_TABLE, diagnosis_reward
 
 PART1_STEMS = set(
     (ROOT / "results/raw/phase1_diagnostics/ham_part1_image_ids.txt").read_text().splitlines()
@@ -64,18 +63,6 @@ def predict(q_net, states, device):
         s = torch.tensor(states[i : i + 256], dtype=torch.float32, device=device)
         preds.append(torch.argmax(q_net(s), dim=1).cpu().numpy())
     return np.concatenate(preds)
-
-
-def malignant_mismanagement(y_true: np.ndarray, y_pred: np.ndarray) -> float:
-    """Fraction of MEL/BCC/AKIEC not predicted as themselves (strict class match).
-
-    For diagnosis setting: mismanaged malignant = true mel/bcc/akiec with wrong label.
-    """
-    mal = {0, 1, 4}  # akiec, bcc, mel in CLASS_NAMES order
-    mask = np.isin(y_true, list(mal))
-    if mask.sum() == 0:
-        return float("nan")
-    return float(np.mean(y_true[mask] != y_pred[mask]))
 
 
 def main() -> None:
@@ -189,7 +176,6 @@ def main() -> None:
         q.load_state_dict(torch.load(ckpt_root / f"seed_{seed}" / "q_network.pt", map_location=device_t, weights_only=True))
         pred = predict(q, test_states_rescaled, device_t)
         m = evaluate_predictions(test.labels, pred)
-        m["malignant_mismanagement"] = malignant_mismanagement(test.labels, pred)
         # also original-scale for reference
         pred0 = predict(q, test.states, device_t)
         m0 = evaluate_predictions(test.labels, pred0)
