@@ -1,0 +1,29 @@
+{
+  "scale_factor": 2.003,
+  "formula": "isic_features_rescaled = isic_features_div10015 * (10015/5000)",
+  "feat_l2_ham_val_mean": 0.021836165338754654,
+  "feat_l2_isic_orig_mean": 0.011560698971152306,
+  "feat_l2_isic_rescaled_mean": 0.02315608039498329,
+  "domain_auroc_orig": {
+    "fold_aurocs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "auroc_mean": 1.0,
+    "auroc_std": 0.0
+  },
+  "domain_auroc_rescaled": {
+    "fold_aurocs": [
+      0.9995572728004507,
+      0.9994669681796156,
+      0.999135842351801,
+      0.9977467291229203,
+      0.9993539008237765
+    ],
+    "auroc_mean": 0.9990521426557128,
+    "auroc_std": 0.0007465595758411357
+  }
+}

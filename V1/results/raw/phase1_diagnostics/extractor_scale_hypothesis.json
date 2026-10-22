@@ -1,0 +1,18 @@
+{
+  "n": 500,
+  "n_part_1": 227,
+  "n_part_2": 273,
+  "norm_ratio_divisor_10015_mean": 0.5204159483909607,
+  "norm_ratio_divisor_10015_median": 0.5088396370410919,
+  "norm_ratio_per_part_divisor_mean": 1.0407036494016648,
+  "norm_ratio_per_part_divisor_median": 1.0165066123008728,
+  "norm_ratio_per_part_by_part": {
+    "part_1": 1.0518500702496667,
+    "part_2": 1.031435380051861
+  },
+  "feat_corr_per_part_divisor_mean": 0.6864464109123624,
+  "feat_corr_per_part_divisor_median": 0.7762880990574472,
+  "prob_mae": 0.055526599287986755,
+  "argmax_agree": 0.818,
+  "part_membership_note": "part_1 = ISIC_0024306..0029305 (5000); part_2 = rest (5015)"
+}

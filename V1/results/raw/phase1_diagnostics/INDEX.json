@@ -4,5 +4,12 @@
   "extractor_vs_cache": "extractor_vs_cache.json",
   "probs_only_summary": "phase1_onestep_dqn_probs_only_summary.json",
   "budget_600ep_summary": "phase1_onestep_dqn_600ep_summary.json",
-  "baseline_full_state": "../phase1_onestep_dqn/summary.json"
+  "baseline_full_state": "../phase1_onestep_dqn/summary.json",
+  "extractor_scale_hypothesis": "extractor_scale_hypothesis.json",
+  "domain_classifier_rescaled": "domain_classifier_rescaled.json",
+  "checkpoints_on_rescaled_test": "checkpoints_on_rescaled_test.json",
+  "probs_only_extended_metrics": "probs_only_extended_metrics.json",
+  "ham_part1_ids": "ham_part1_image_ids.txt",
+  "ham_part2_ids": "ham_part2_image_ids.txt",
+  "decision_note": "../../notes/04_phase1_scale_and_decision.md"
 }
