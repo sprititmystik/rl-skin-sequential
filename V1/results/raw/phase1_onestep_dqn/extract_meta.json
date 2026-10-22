@@ -1,0 +1,15 @@
+{
+  "run_id": "phase1_extract_isic_test",
+  "n": 1512,
+  "feature_shape": [
+    1512,
+    512
+  ],
+  "prob_shape": [
+    1512,
+    7
+  ],
+  "device": "mps",
+  "wall_clock_sec": 27.110658168792725,
+  "weights_path": "/Users/saad/Desktop/Imperial/Reinforcement Learning/RL Project/V1/third_party/dermatoscopy_resnet34_nmed_2020/model_last_epoch_34_torchvision0_3_state.ptw"
+}

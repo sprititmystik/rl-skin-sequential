@@ -1,0 +1,32 @@
+run_id: phase1_onestep_dqn
+description: >-
+  One-step diagnosis DQN (Barata/Skin_RL style) on lesion-level HAM split;
+  eval on ISIC 2018 test. Checkpoint = best validation mean reward.
+
+# Matching paper Methods unless noted
+n_features: 512
+n_classes: 7
+n_actions: 7
+dropout: 0.05
+gamma: 0.99
+epsilon_start: 0.2
+epsilon_min: 0.1
+epsilon_decay_frames: 100000
+learning_rate: 0.025
+replay_capacity: 10000
+batch_size: 100
+# Paper: Q update every 4; target every 8000. Demo used 10 and |train|.
+update_every: 4
+target_update_every: 8000
+warmup_random_frames: 20
+min_replay_before_train: 100
+n_patients_per_episode: 100
+n_episodes: 150
+val_fraction: 0.2
+# Lesion-level GroupShuffleSplit seed (not the image-level sklearn split in the demo)
+split_seed: 111
+
+# Five training seeds
+seeds: [0, 1, 2, 3, 4]
+
+device: mps  # mps | cpu
