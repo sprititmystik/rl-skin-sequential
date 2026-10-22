@@ -1,0 +1,22 @@
+name: rl-skin
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=1.26,<2.5
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - tqdm
+  - jupyter
+  - pillow
+  - pyyaml
+  - pip:
+      - torch==2.14.1
+      - torchvision==0.29.1
+      - gymnasium==1.4.0
+# Recorded working stack on Apple M5 Pro / macOS arm64 (2026-10-22):
+#   torch 2.14.1 (MPS available), torchvision 0.29.1, gymnasium 1.4.0
+# TensorFlow was probed for Skin_RL demos (see notes/01_phase0_report.md) but is
+# NOT required for our PyTorch port; do not pin TF in this env by default.
