@@ -1,5 +1,7 @@
 run_id: phase1_onestep_dqn
-description: One-step diagnosis DQN (Barata/Skin_RL style) on lesion-level HAM split; eval on ISIC 2018 test.
+description: >-
+  One-step diagnosis DQN (Barata/Skin_RL style) on lesion-level HAM split;
+  eval on ISIC 2018 test. Checkpoint = best validation mean reward.
 
 # Matching paper Methods unless noted
 n_features: 512

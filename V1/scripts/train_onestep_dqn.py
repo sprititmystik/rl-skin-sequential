@@ -77,7 +77,7 @@ def train_one_seed(cfg: dict, seed: int, train_states, train_labels, val_states,
     eps_decay = float(cfg["epsilon_decay_frames"])
     frame = 0
     history = []
-    best_bacc = -1.0
+    best_bacc = None  # stores (mean_reward, balanced_accuracy) for checkpointing
     best_state = None
 
     t0 = time.time()
@@ -112,25 +112,31 @@ def train_one_seed(cfg: dict, seed: int, train_states, train_labels, val_states,
             if frame % cfg["target_update_every"] == 0:
                 target_net.load_state_dict(q_net.state_dict())
 
-        # validation
+        # validation (eval mode); restore train mode so dropout stays on
         val_pred = predict_greedy(q_net, val_states, device)
         val_metrics = evaluate_predictions(val_labels, val_pred)
+        q_net.train()
         history.append(
             {
                 "episode": episode,
                 "train_episode_reward": ep_reward,
                 "val_balanced_accuracy": val_metrics["balanced_accuracy"],
+                "val_mean_reward": val_metrics["mean_reward"],
                 "val_mel_sensitivity": val_metrics["mel_sensitivity"],
                 "epsilon": epsilon,
             }
         )
-        if val_metrics["balanced_accuracy"] > best_bacc:
-            best_bacc = val_metrics["balanced_accuracy"]
+        # Skin_RL keeps both best-bacc and best-reward checkpoints; we keep best val reward
+        # (closer to the RL objective) and break ties with balanced accuracy.
+        score = (val_metrics["mean_reward"], val_metrics["balanced_accuracy"])
+        if best_state is None or score > best_bacc:
+            best_bacc = score
             best_state = deepcopy(q_net.state_dict())
         if (episode + 1) % 25 == 0:
             print(
                 f"seed={seed} ep={episode+1}/{cfg['n_episodes']} "
                 f"val_bacc={val_metrics['balanced_accuracy']:.3f} "
+                f"val_R={val_metrics['mean_reward']:.3f} "
                 f"mel={val_metrics['mel_sensitivity']:.3f} eps={epsilon:.3f}"
             )
 
