@@ -1,5 +1,6 @@
-# Data and large assets
-data/
+# Dataset caches and large assets (not Python packages under src/)
+V1/data/
+V1/features/
 *.npy
 *.pt
 *.pth
@@ -15,7 +16,6 @@ data/
 *.weights
 *.npz
 *.keras
-features/
 
 # Upstream clones (keep attribution file only)
 **/third_party/*/
