@@ -54,10 +54,18 @@ def benign_false_alarm_rate(y_true: np.ndarray, y_pred: np.ndarray) -> float:
 def mean_table_reward(
     y_true: np.ndarray,
     y_pred: np.ndarray,
-    table: np.ndarray = DIAGNOSIS_REWARD_TABLE,
+    table: np.ndarray | None = None,
 ) -> float:
+    from src.rewards import DIAGNOSIS_REWARD_TABLE_WITH_REFER, REFER_ACTION
+
     y_true = np.asarray(y_true, dtype=np.int64)
     y_pred = np.asarray(y_pred, dtype=np.int64)
+    if table is None:
+        table = (
+            DIAGNOSIS_REWARD_TABLE_WITH_REFER
+            if int(y_pred.max(initial=0)) >= REFER_ACTION
+            else DIAGNOSIS_REWARD_TABLE
+        )
     return float(np.mean(table[y_true, y_pred]))
 
 

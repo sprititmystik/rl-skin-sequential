@@ -1,0 +1,16 @@
+{
+  "split": "lesion_level_GroupShuffleSplit",
+  "split_seed": 111,
+  "n_train": 7965,
+  "n_val": 2050,
+  "n_test": 1511,
+  "class_names": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ]
+}

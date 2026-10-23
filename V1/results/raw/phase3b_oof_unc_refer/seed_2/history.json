@@ -1,0 +1,1352 @@
+[
+  {
+    "episode": 0,
+    "train_episode_reward": -179.0,
+    "val_balanced_accuracy": 0.04636285485706335,
+    "val_mean_reward": -1.9224389791488647,
+    "val_mel_sensitivity": 0.0,
+    "val_refer_rate": 0.10585365853658536,
+    "epsilon": 0.1998999999999999
+  },
+  {
+    "episode": 1,
+    "train_episode_reward": -90.0,
+    "val_balanced_accuracy": 0.12950015652718355,
+    "val_mean_reward": -0.050731707364320755,
+    "val_mel_sensitivity": 0.0,
+    "val_refer_rate": 0.3126829268292683,
+    "epsilon": 0.1997999999999998
+  },
+  {
+    "episode": 2,
+    "train_episode_reward": -79.0,
+    "val_balanced_accuracy": 0.11948241677971408,
+    "val_mean_reward": -0.028292682021856308,
+    "val_mel_sensitivity": 0.0,
+    "val_refer_rate": 0.3858536585365854,
+    "epsilon": 0.1996999999999997
+  },
+  {
+    "episode": 3,
+    "train_episode_reward": -7.0,
+    "val_balanced_accuracy": 0.21308175936554313,
+    "val_mean_reward": 0.20829267799854279,
+    "val_mel_sensitivity": 0.6625,
+    "val_refer_rate": 0.204390243902439,
+    "epsilon": 0.1995999999999996
+  },
+  {
+    "episode": 4,
+    "train_episode_reward": -29.0,
+    "val_balanced_accuracy": 0.19184145535496885,
+    "val_mean_reward": 0.20000000298023224,
+    "val_mel_sensitivity": 0.4166666666666667,
+    "val_refer_rate": 0.2121951219512195,
+    "epsilon": 0.1994999999999995
+  },
+  {
+    "episode": 5,
+    "train_episode_reward": -42.0,
+    "val_balanced_accuracy": 0.19200015652718358,
+    "val_mean_reward": 0.235121950507164,
+    "val_mel_sensitivity": 0.4375,
+    "val_refer_rate": 0.2395121951219512,
+    "epsilon": 0.1993999999999994
+  },
+  {
+    "episode": 6,
+    "train_episode_reward": -18.0,
+    "val_balanced_accuracy": 0.1930128004452329,
+    "val_mean_reward": 0.22731707990169525,
+    "val_mel_sensitivity": 0.44166666666666665,
+    "val_refer_rate": 0.22439024390243903,
+    "epsilon": 0.1992999999999993
+  },
+  {
+    "episode": 7,
+    "train_episode_reward": -47.0,
+    "val_balanced_accuracy": 0.1962050853942746,
+    "val_mean_reward": 0.2190243899822235,
+    "val_mel_sensitivity": 0.43333333333333335,
+    "val_refer_rate": 0.17609756097560975,
+    "epsilon": 0.1991999999999992
+  },
+  {
+    "episode": 8,
+    "train_episode_reward": -37.0,
+    "val_balanced_accuracy": 0.20523061671710321,
+    "val_mean_reward": 0.2648780345916748,
+    "val_mel_sensitivity": 0.525,
+    "val_refer_rate": 0.19121951219512195,
+    "epsilon": 0.1990999999999991
+  },
+  {
+    "episode": 9,
+    "train_episode_reward": -7.0,
+    "val_balanced_accuracy": 0.21436049949563465,
+    "val_mean_reward": 0.2673170864582062,
+    "val_mel_sensitivity": 0.6166666666666667,
+    "val_refer_rate": 0.18048780487804877,
+    "epsilon": 0.198999999999999
+  },
+  {
+    "episode": 10,
+    "train_episode_reward": -15.0,
+    "val_balanced_accuracy": 0.2029657553306202,
+    "val_mean_reward": 0.25756096839904785,
+    "val_mel_sensitivity": 0.5208333333333334,
+    "val_refer_rate": 0.21121951219512194,
+    "epsilon": 0.1988999999999989
+  },
+  {
+    "episode": 11,
+    "train_episode_reward": -26.0,
+    "val_balanced_accuracy": 0.18832437650005218,
+    "val_mean_reward": 0.24195121228694916,
+    "val_mel_sensitivity": 0.4125,
+    "val_refer_rate": 0.2575609756097561,
+    "epsilon": 0.1987999999999988
+  },
+  {
+    "episode": 12,
+    "train_episode_reward": -14.0,
+    "val_balanced_accuracy": 0.18949137361299523,
+    "val_mean_reward": 0.2370731681585312,
+    "val_mel_sensitivity": 0.3958333333333333,
+    "val_refer_rate": 0.22634146341463415,
+    "epsilon": 0.1986999999999987
+  },
+  {
+    "episode": 13,
+    "train_episode_reward": -22.0,
+    "val_balanced_accuracy": 0.1882662378318749,
+    "val_mean_reward": 0.23170731961727142,
+    "val_mel_sensitivity": 0.37916666666666665,
+    "val_refer_rate": 0.2424390243902439,
+    "epsilon": 0.1985999999999986
+  },
+  {
+    "episode": 14,
+    "train_episode_reward": -21.0,
+    "val_balanced_accuracy": 0.2731493822710039,
+    "val_mean_reward": 0.18341463804244995,
+    "val_mel_sensitivity": 0.3875,
+    "val_refer_rate": 0.09560975609756098,
+    "epsilon": 0.1984999999999985
+  },
+  {
+    "episode": 15,
+    "train_episode_reward": -30.0,
+    "val_balanced_accuracy": 0.1884862398375912,
+    "val_mean_reward": 0.17170731723308563,
+    "val_mel_sensitivity": 0.35,
+    "val_refer_rate": 0.19219512195121952,
+    "epsilon": 0.1983999999999984
+  },
+  {
+    "episode": 16,
+    "train_episode_reward": -12.0,
+    "val_balanced_accuracy": 0.2779615259344989,
+    "val_mean_reward": 0.2795121967792511,
+    "val_mel_sensitivity": 0.375,
+    "val_refer_rate": 0.1224390243902439,
+    "epsilon": 0.1982999999999983
+  },
+  {
+    "episode": 17,
+    "train_episode_reward": -2.0,
+    "val_balanced_accuracy": 0.2930361270612236,
+    "val_mean_reward": 0.20048780739307404,
+    "val_mel_sensitivity": 0.37083333333333335,
+    "val_refer_rate": 0.1,
+    "epsilon": 0.1981999999999982
+  },
+  {
+    "episode": 18,
+    "train_episode_reward": -14.0,
+    "val_balanced_accuracy": 0.2884790684983735,
+    "val_mean_reward": 0.2639024257659912,
+    "val_mel_sensitivity": 0.375,
+    "val_refer_rate": 0.13414634146341464,
+    "epsilon": 0.1980999999999981
+  },
+  {
+    "episode": 19,
+    "train_episode_reward": -59.0,
+    "val_balanced_accuracy": 0.2701191808817291,
+    "val_mean_reward": 0.22536584734916687,
+    "val_mel_sensitivity": 0.29583333333333334,
+    "val_refer_rate": 0.14536585365853658,
+    "epsilon": 0.197999999999998
+  },
+  {
+    "episode": 20,
+    "train_episode_reward": -50.0,
+    "val_balanced_accuracy": 0.24820337624391678,
+    "val_mean_reward": 0.18341463804244995,
+    "val_mel_sensitivity": 0.2875,
+    "val_refer_rate": 0.13658536585365855,
+    "epsilon": 0.1978999999999979
+  },
+  {
+    "episode": 21,
+    "train_episode_reward": -28.0,
+    "val_balanced_accuracy": 0.19092893349650106,
+    "val_mean_reward": 0.09317073225975037,
+    "val_mel_sensitivity": 0.35833333333333334,
+    "val_refer_rate": 0.1151219512195122,
+    "epsilon": 0.1977999999999978
+  },
+  {
+    "episode": 22,
+    "train_episode_reward": -40.0,
+    "val_balanced_accuracy": 0.2376900122556493,
+    "val_mean_reward": 0.19951219856739044,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.13658536585365855,
+    "epsilon": 0.1976999999999977
+  },
+  {
+    "episode": 23,
+    "train_episode_reward": 12.0,
+    "val_balanced_accuracy": 0.3427998850778774,
+    "val_mean_reward": 0.267804890871048,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.11317073170731708,
+    "epsilon": 0.1975999999999976
+  },
+  {
+    "episode": 24,
+    "train_episode_reward": -45.0,
+    "val_balanced_accuracy": 0.3637994636064134,
+    "val_mean_reward": 0.2219512164592743,
+    "val_mel_sensitivity": 0.3,
+    "val_refer_rate": 0.07804878048780488,
+    "epsilon": 0.1974999999999975
+  },
+  {
+    "episode": 25,
+    "train_episode_reward": -13.0,
+    "val_balanced_accuracy": 0.28521668512016,
+    "val_mean_reward": 0.26097559928894043,
+    "val_mel_sensitivity": 0.24166666666666667,
+    "val_refer_rate": 0.1648780487804878,
+    "epsilon": 0.1973999999999974
+  },
+  {
+    "episode": 26,
+    "train_episode_reward": -38.0,
+    "val_balanced_accuracy": 0.30143867793481693,
+    "val_mean_reward": 0.24634146690368652,
+    "val_mel_sensitivity": 0.25416666666666665,
+    "val_refer_rate": 0.1273170731707317,
+    "epsilon": 0.1972999999999973
+  },
+  {
+    "episode": 27,
+    "train_episode_reward": -12.0,
+    "val_balanced_accuracy": 0.24168656007459097,
+    "val_mean_reward": 0.205365851521492,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.1302439024390244,
+    "epsilon": 0.1971999999999972
+  },
+  {
+    "episode": 28,
+    "train_episode_reward": -16.0,
+    "val_balanced_accuracy": 0.2592423542230492,
+    "val_mean_reward": 0.21414634585380554,
+    "val_mel_sensitivity": 0.2833333333333333,
+    "val_refer_rate": 0.144390243902439,
+    "epsilon": 0.1970999999999971
+  },
+  {
+    "episode": 29,
+    "train_episode_reward": -23.0,
+    "val_balanced_accuracy": 0.27145249095056045,
+    "val_mean_reward": 0.2673170864582062,
+    "val_mel_sensitivity": 0.3333333333333333,
+    "val_refer_rate": 0.13560975609756099,
+    "epsilon": 0.196999999999997
+  },
+  {
+    "episode": 30,
+    "train_episode_reward": -23.0,
+    "val_balanced_accuracy": 0.29125783821729767,
+    "val_mean_reward": 0.31365853548049927,
+    "val_mel_sensitivity": 0.37083333333333335,
+    "val_refer_rate": 0.13073170731707318,
+    "epsilon": 0.1968999999999969
+  },
+  {
+    "episode": 31,
+    "train_episode_reward": -29.0,
+    "val_balanced_accuracy": 0.26063006482890655,
+    "val_mean_reward": 0.3126829266548157,
+    "val_mel_sensitivity": 0.37916666666666665,
+    "val_refer_rate": 0.15951219512195122,
+    "epsilon": 0.1967999999999968
+  },
+  {
+    "episode": 32,
+    "train_episode_reward": 17.0,
+    "val_balanced_accuracy": 0.24008654394754783,
+    "val_mean_reward": 0.28926828503608704,
+    "val_mel_sensitivity": 0.38333333333333336,
+    "val_refer_rate": 0.17317073170731706,
+    "epsilon": 0.1966999999999967
+  },
+  {
+    "episode": 33,
+    "train_episode_reward": 9.0,
+    "val_balanced_accuracy": 0.26043281347335395,
+    "val_mean_reward": 0.21170732378959656,
+    "val_mel_sensitivity": 0.29583333333333334,
+    "val_refer_rate": 0.12975609756097561,
+    "epsilon": 0.1965999999999966
+  },
+  {
+    "episode": 34,
+    "train_episode_reward": -18.0,
+    "val_balanced_accuracy": 0.3029770374847595,
+    "val_mean_reward": 0.3248780369758606,
+    "val_mel_sensitivity": 0.3458333333333333,
+    "val_refer_rate": 0.1278048780487805,
+    "epsilon": 0.1964999999999965
+  },
+  {
+    "episode": 35,
+    "train_episode_reward": -23.0,
+    "val_balanced_accuracy": 0.4060500692740075,
+    "val_mean_reward": 0.46195122599601746,
+    "val_mel_sensitivity": 0.39166666666666666,
+    "val_refer_rate": 0.07414634146341463,
+    "epsilon": 0.1963999999999964
+  },
+  {
+    "episode": 36,
+    "train_episode_reward": -11.0,
+    "val_balanced_accuracy": 0.2760519733492707,
+    "val_mean_reward": 0.29804879426956177,
+    "val_mel_sensitivity": 0.4166666666666667,
+    "val_refer_rate": 0.11073170731707317,
+    "epsilon": 0.1962999999999963
+  },
+  {
+    "episode": 37,
+    "train_episode_reward": -44.0,
+    "val_balanced_accuracy": 0.3171408884126065,
+    "val_mean_reward": 0.3541463315486908,
+    "val_mel_sensitivity": 0.39166666666666666,
+    "val_refer_rate": 0.12146341463414634,
+    "epsilon": 0.1961999999999962
+  },
+  {
+    "episode": 38,
+    "train_episode_reward": -20.0,
+    "val_balanced_accuracy": 0.3692841490138787,
+    "val_mean_reward": 0.3209756016731262,
+    "val_mel_sensitivity": 0.26666666666666666,
+    "val_refer_rate": 0.07609756097560975,
+    "epsilon": 0.1960999999999961
+  },
+  {
+    "episode": 39,
+    "train_episode_reward": -24.0,
+    "val_balanced_accuracy": 0.3615421293027471,
+    "val_mean_reward": 0.353658527135849,
+    "val_mel_sensitivity": 0.3,
+    "val_refer_rate": 0.08682926829268292,
+    "epsilon": 0.195999999999996
+  },
+  {
+    "episode": 40,
+    "train_episode_reward": -54.0,
+    "val_balanced_accuracy": 0.2616348767410544,
+    "val_mean_reward": 0.2531707286834717,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.14146341463414633,
+    "epsilon": 0.1958999999999959
+  },
+  {
+    "episode": 41,
+    "train_episode_reward": -21.0,
+    "val_balanced_accuracy": 0.2572399864388281,
+    "val_mean_reward": 0.19463413953781128,
+    "val_mel_sensitivity": 0.2875,
+    "val_refer_rate": 0.11658536585365854,
+    "epsilon": 0.1957999999999958
+  },
+  {
+    "episode": 42,
+    "train_episode_reward": 7.0,
+    "val_balanced_accuracy": 0.3379181088399235,
+    "val_mean_reward": 0.2756097614765167,
+    "val_mel_sensitivity": 0.29583333333333334,
+    "val_refer_rate": 0.0975609756097561,
+    "epsilon": 0.1956999999999957
+  },
+  {
+    "episode": 43,
+    "train_episode_reward": 7.0,
+    "val_balanced_accuracy": 0.3621779518135696,
+    "val_mean_reward": 0.3356097638607025,
+    "val_mel_sensitivity": 0.2875,
+    "val_refer_rate": 0.09024390243902439,
+    "epsilon": 0.1955999999999956
+  },
+  {
+    "episode": 44,
+    "train_episode_reward": -39.0,
+    "val_balanced_accuracy": 0.4115829085303024,
+    "val_mean_reward": 0.37414634227752686,
+    "val_mel_sensitivity": 0.30416666666666664,
+    "val_refer_rate": 0.08390243902439025,
+    "epsilon": 0.1954999999999955
+  },
+  {
+    "episode": 45,
+    "train_episode_reward": -29.0,
+    "val_balanced_accuracy": 0.3994846588113963,
+    "val_mean_reward": 0.3921951353549957,
+    "val_mel_sensitivity": 0.3541666666666667,
+    "val_refer_rate": 0.06829268292682927,
+    "epsilon": 0.1953999999999954
+  },
+  {
+    "episode": 46,
+    "train_episode_reward": 7.0,
+    "val_balanced_accuracy": 0.4219067515278905,
+    "val_mean_reward": 0.47707316279411316,
+    "val_mel_sensitivity": 0.38333333333333336,
+    "val_refer_rate": 0.07707317073170732,
+    "epsilon": 0.1952999999999953
+  },
+  {
+    "episode": 47,
+    "train_episode_reward": -11.0,
+    "val_balanced_accuracy": 0.37185652956647164,
+    "val_mean_reward": 0.3921951353549957,
+    "val_mel_sensitivity": 0.325,
+    "val_refer_rate": 0.09560975609756098,
+    "epsilon": 0.1951999999999952
+  },
+  {
+    "episode": 48,
+    "train_episode_reward": -21.0,
+    "val_balanced_accuracy": 0.5592984671290655,
+    "val_mean_reward": 0.37317073345184326,
+    "val_mel_sensitivity": 0.24166666666666667,
+    "val_refer_rate": 0.054146341463414634,
+    "epsilon": 0.1950999999999951
+  },
+  {
+    "episode": 49,
+    "train_episode_reward": 7.0,
+    "val_balanced_accuracy": 0.3974477500177307,
+    "val_mean_reward": 0.36243903636932373,
+    "val_mel_sensitivity": 0.2916666666666667,
+    "val_refer_rate": 0.06292682926829268,
+    "epsilon": 0.194999999999995
+  },
+  {
+    "episode": 50,
+    "train_episode_reward": -21.0,
+    "val_balanced_accuracy": 0.41949092780415176,
+    "val_mean_reward": 0.4092682898044586,
+    "val_mel_sensitivity": 0.3333333333333333,
+    "val_refer_rate": 0.06097560975609756,
+    "epsilon": 0.1948999999999949
+  },
+  {
+    "episode": 51,
+    "train_episode_reward": -32.0,
+    "val_balanced_accuracy": 0.5427728457409924,
+    "val_mean_reward": 0.415609747171402,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.06146341463414634,
+    "epsilon": 0.1947999999999948
+  },
+  {
+    "episode": 52,
+    "train_episode_reward": 4.0,
+    "val_balanced_accuracy": 0.5709094836387308,
+    "val_mean_reward": 0.5102438926696777,
+    "val_mel_sensitivity": 0.3958333333333333,
+    "val_refer_rate": 0.05853658536585366,
+    "epsilon": 0.1946999999999947
+  },
+  {
+    "episode": 53,
+    "train_episode_reward": 19.0,
+    "val_balanced_accuracy": 0.571887467966136,
+    "val_mean_reward": 0.49024391174316406,
+    "val_mel_sensitivity": 0.4083333333333333,
+    "val_refer_rate": 0.054146341463414634,
+    "epsilon": 0.1945999999999946
+  },
+  {
+    "episode": 54,
+    "train_episode_reward": -18.0,
+    "val_balanced_accuracy": 0.5556034289504367,
+    "val_mean_reward": 0.48975610733032227,
+    "val_mel_sensitivity": 0.39166666666666666,
+    "val_refer_rate": 0.06829268292682927,
+    "epsilon": 0.1944999999999945
+  },
+  {
+    "episode": 55,
+    "train_episode_reward": -18.0,
+    "val_balanced_accuracy": 0.5778012055642365,
+    "val_mean_reward": 0.5146341323852539,
+    "val_mel_sensitivity": 0.4083333333333333,
+    "val_refer_rate": 0.05268292682926829,
+    "epsilon": 0.1943999999999944
+  },
+  {
+    "episode": 56,
+    "train_episode_reward": 12.0,
+    "val_balanced_accuracy": 0.5589720032046287,
+    "val_mean_reward": 0.4243902564048767,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.05317073170731707,
+    "epsilon": 0.1942999999999943
+  },
+  {
+    "episode": 57,
+    "train_episode_reward": -20.0,
+    "val_balanced_accuracy": 0.5793741908244804,
+    "val_mean_reward": 0.4960975646972656,
+    "val_mel_sensitivity": 0.37083333333333335,
+    "val_refer_rate": 0.04975609756097561,
+    "epsilon": 0.1941999999999942
+  },
+  {
+    "episode": 58,
+    "train_episode_reward": -3.0,
+    "val_balanced_accuracy": 0.3942955836295604,
+    "val_mean_reward": 0.3712195158004761,
+    "val_mel_sensitivity": 0.3,
+    "val_refer_rate": 0.07121951219512195,
+    "epsilon": 0.1940999999999941
+  },
+  {
+    "episode": 59,
+    "train_episode_reward": 11.0,
+    "val_balanced_accuracy": 0.5079591729446942,
+    "val_mean_reward": 0.46097561717033386,
+    "val_mel_sensitivity": 0.3875,
+    "val_refer_rate": 0.08,
+    "epsilon": 0.193999999999994
+  },
+  {
+    "episode": 60,
+    "train_episode_reward": 22.0,
+    "val_balanced_accuracy": 0.515898071327608,
+    "val_mean_reward": 0.41804876923561096,
+    "val_mel_sensitivity": 0.38333333333333336,
+    "val_refer_rate": 0.06536585365853659,
+    "epsilon": 0.1938999999999939
+  },
+  {
+    "episode": 61,
+    "train_episode_reward": -29.0,
+    "val_balanced_accuracy": 0.6163136546703148,
+    "val_mean_reward": 0.4570731818675995,
+    "val_mel_sensitivity": 0.37083333333333335,
+    "val_refer_rate": 0.01902439024390244,
+    "epsilon": 0.1937999999999938
+  },
+  {
+    "episode": 62,
+    "train_episode_reward": -25.0,
+    "val_balanced_accuracy": 0.4052746936313539,
+    "val_mean_reward": 0.4141463339328766,
+    "val_mel_sensitivity": 0.3375,
+    "val_refer_rate": 0.06731707317073171,
+    "epsilon": 0.1936999999999937
+  },
+  {
+    "episode": 63,
+    "train_episode_reward": -8.0,
+    "val_balanced_accuracy": 0.5032357844857845,
+    "val_mean_reward": 0.37463414669036865,
+    "val_mel_sensitivity": 0.30833333333333335,
+    "val_refer_rate": 0.06731707317073171,
+    "epsilon": 0.1935999999999936
+  },
+  {
+    "episode": 64,
+    "train_episode_reward": -9.0,
+    "val_balanced_accuracy": 0.5614726322496593,
+    "val_mean_reward": 0.43560975790023804,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.0575609756097561,
+    "epsilon": 0.1934999999999935
+  },
+  {
+    "episode": 65,
+    "train_episode_reward": -26.0,
+    "val_balanced_accuracy": 0.5177960368356122,
+    "val_mean_reward": 0.4253658652305603,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.08780487804878048,
+    "epsilon": 0.1933999999999934
+  },
+  {
+    "episode": 66,
+    "train_episode_reward": -21.0,
+    "val_balanced_accuracy": 0.516599652760367,
+    "val_mean_reward": 0.4399999976158142,
+    "val_mel_sensitivity": 0.37083333333333335,
+    "val_refer_rate": 0.06,
+    "epsilon": 0.1932999999999933
+  },
+  {
+    "episode": 67,
+    "train_episode_reward": 10.0,
+    "val_balanced_accuracy": 0.5617334304231022,
+    "val_mean_reward": 0.4736585319042206,
+    "val_mel_sensitivity": 0.3958333333333333,
+    "val_refer_rate": 0.04,
+    "epsilon": 0.1931999999999932
+  },
+  {
+    "episode": 68,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.5292542515877459,
+    "val_mean_reward": 0.38780486583709717,
+    "val_mel_sensitivity": 0.30416666666666664,
+    "val_refer_rate": 0.055121951219512196,
+    "epsilon": 0.1930999999999931
+  },
+  {
+    "episode": 69,
+    "train_episode_reward": -27.0,
+    "val_balanced_accuracy": 0.5226950624030741,
+    "val_mean_reward": 0.40146341919898987,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.05853658536585366,
+    "epsilon": 0.192999999999993
+  },
+  {
+    "episode": 70,
+    "train_episode_reward": -1.0,
+    "val_balanced_accuracy": 0.5013649260753509,
+    "val_mean_reward": 0.32878050208091736,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.03951219512195122,
+    "epsilon": 0.1928999999999929
+  },
+  {
+    "episode": 71,
+    "train_episode_reward": 49.0,
+    "val_balanced_accuracy": 0.49981886157079203,
+    "val_mean_reward": 0.3492682874202728,
+    "val_mel_sensitivity": 0.2625,
+    "val_refer_rate": 0.06731707317073171,
+    "epsilon": 0.1927999999999928
+  },
+  {
+    "episode": 72,
+    "train_episode_reward": 6.0,
+    "val_balanced_accuracy": 0.5225268930867386,
+    "val_mean_reward": 0.41951218247413635,
+    "val_mel_sensitivity": 0.30833333333333335,
+    "val_refer_rate": 0.06975609756097562,
+    "epsilon": 0.1926999999999927
+  },
+  {
+    "episode": 73,
+    "train_episode_reward": 40.0,
+    "val_balanced_accuracy": 0.5072227540494915,
+    "val_mean_reward": 0.4263414740562439,
+    "val_mel_sensitivity": 0.3458333333333333,
+    "val_refer_rate": 0.08829268292682926,
+    "epsilon": 0.1925999999999926
+  },
+  {
+    "episode": 74,
+    "train_episode_reward": -4.0,
+    "val_balanced_accuracy": 0.5162266457150627,
+    "val_mean_reward": 0.3921951353549957,
+    "val_mel_sensitivity": 0.3458333333333333,
+    "val_refer_rate": 0.05609756097560976,
+    "epsilon": 0.1924999999999925
+  },
+  {
+    "episode": 75,
+    "train_episode_reward": -12.0,
+    "val_balanced_accuracy": 0.515414940463203,
+    "val_mean_reward": 0.4121951162815094,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.06829268292682927,
+    "epsilon": 0.1923999999999924
+  },
+  {
+    "episode": 76,
+    "train_episode_reward": -21.0,
+    "val_balanced_accuracy": 0.5202579462955911,
+    "val_mean_reward": 0.3712195158004761,
+    "val_mel_sensitivity": 0.3333333333333333,
+    "val_refer_rate": 0.04048780487804878,
+    "epsilon": 0.1922999999999923
+  },
+  {
+    "episode": 77,
+    "train_episode_reward": 22.0,
+    "val_balanced_accuracy": 0.5495523249142941,
+    "val_mean_reward": 0.4741463363170624,
+    "val_mel_sensitivity": 0.38333333333333336,
+    "val_refer_rate": 0.055121951219512196,
+    "epsilon": 0.1921999999999922
+  },
+  {
+    "episode": 78,
+    "train_episode_reward": 5.0,
+    "val_balanced_accuracy": 0.526975853592649,
+    "val_mean_reward": 0.4570731818675995,
+    "val_mel_sensitivity": 0.3625,
+    "val_refer_rate": 0.07170731707317073,
+    "epsilon": 0.1920999999999921
+  },
+  {
+    "episode": 79,
+    "train_episode_reward": 24.0,
+    "val_balanced_accuracy": 0.5229134028603141,
+    "val_mean_reward": 0.40146341919898987,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.045365853658536584,
+    "epsilon": 0.191999999999992
+  },
+  {
+    "episode": 80,
+    "train_episode_reward": -42.0,
+    "val_balanced_accuracy": 0.5166865431344195,
+    "val_mean_reward": 0.3951219618320465,
+    "val_mel_sensitivity": 0.3958333333333333,
+    "val_refer_rate": 0.026829268292682926,
+    "epsilon": 0.1918999999999919
+  },
+  {
+    "episode": 81,
+    "train_episode_reward": -34.0,
+    "val_balanced_accuracy": 0.5049752859839732,
+    "val_mean_reward": 0.4717073142528534,
+    "val_mel_sensitivity": 0.4083333333333333,
+    "val_refer_rate": 0.09121951219512195,
+    "epsilon": 0.1917999999999918
+  },
+  {
+    "episode": 82,
+    "train_episode_reward": -15.0,
+    "val_balanced_accuracy": 0.5067162796289244,
+    "val_mean_reward": 0.3951219618320465,
+    "val_mel_sensitivity": 0.3625,
+    "val_refer_rate": 0.042926829268292686,
+    "epsilon": 0.1916999999999917
+  },
+  {
+    "episode": 83,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.49308003457376043,
+    "val_mean_reward": 0.43609756231307983,
+    "val_mel_sensitivity": 0.35,
+    "val_refer_rate": 0.08097560975609756,
+    "epsilon": 0.1915999999999916
+  },
+  {
+    "episode": 84,
+    "train_episode_reward": -10.0,
+    "val_balanced_accuracy": 0.49592086743389835,
+    "val_mean_reward": 0.3985365927219391,
+    "val_mel_sensitivity": 0.35833333333333334,
+    "val_refer_rate": 0.054146341463414634,
+    "epsilon": 0.1914999999999915
+  },
+  {
+    "episode": 85,
+    "train_episode_reward": 5.0,
+    "val_balanced_accuracy": 0.5248384839359742,
+    "val_mean_reward": 0.4536585509777069,
+    "val_mel_sensitivity": 0.3625,
+    "val_refer_rate": 0.08,
+    "epsilon": 0.1913999999999914
+  },
+  {
+    "episode": 86,
+    "train_episode_reward": -14.0,
+    "val_balanced_accuracy": 0.5343912738579728,
+    "val_mean_reward": 0.4258536696434021,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.05951219512195122,
+    "epsilon": 0.1912999999999913
+  },
+  {
+    "episode": 87,
+    "train_episode_reward": 15.0,
+    "val_balanced_accuracy": 0.516445282625302,
+    "val_mean_reward": 0.4448780417442322,
+    "val_mel_sensitivity": 0.35,
+    "val_refer_rate": 0.08487804878048781,
+    "epsilon": 0.1911999999999912
+  },
+  {
+    "episode": 88,
+    "train_episode_reward": -67.0,
+    "val_balanced_accuracy": 0.5249794021632824,
+    "val_mean_reward": 0.4141463339328766,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.05609756097560976,
+    "epsilon": 0.1910999999999911
+  },
+  {
+    "episode": 89,
+    "train_episode_reward": -12.0,
+    "val_balanced_accuracy": 0.5245657683519652,
+    "val_mean_reward": 0.40146341919898987,
+    "val_mel_sensitivity": 0.3375,
+    "val_refer_rate": 0.03073170731707317,
+    "epsilon": 0.190999999999991
+  },
+  {
+    "episode": 90,
+    "train_episode_reward": -8.0,
+    "val_balanced_accuracy": 0.5226602672910589,
+    "val_mean_reward": 0.41756096482276917,
+    "val_mel_sensitivity": 0.325,
+    "val_refer_rate": 0.06585365853658537,
+    "epsilon": 0.1908999999999909
+  },
+  {
+    "episode": 91,
+    "train_episode_reward": -18.0,
+    "val_balanced_accuracy": 0.4959653847926049,
+    "val_mean_reward": 0.3575609624385834,
+    "val_mel_sensitivity": 0.2791666666666667,
+    "val_refer_rate": 0.07902439024390244,
+    "epsilon": 0.1907999999999908
+  },
+  {
+    "episode": 92,
+    "train_episode_reward": 18.0,
+    "val_balanced_accuracy": 0.5008393544349142,
+    "val_mean_reward": 0.3926829397678375,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.09170731707317073,
+    "epsilon": 0.1906999999999907
+  },
+  {
+    "episode": 93,
+    "train_episode_reward": 31.0,
+    "val_balanced_accuracy": 0.5133145272020755,
+    "val_mean_reward": 0.38975608348846436,
+    "val_mel_sensitivity": 0.2875,
+    "val_refer_rate": 0.10097560975609757,
+    "epsilon": 0.1905999999999906
+  },
+  {
+    "episode": 94,
+    "train_episode_reward": 1.0,
+    "val_balanced_accuracy": 0.5205227282326703,
+    "val_mean_reward": 0.40195122361183167,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.04682926829268293,
+    "epsilon": 0.1904999999999905
+  },
+  {
+    "episode": 95,
+    "train_episode_reward": -33.0,
+    "val_balanced_accuracy": 0.5439728663063605,
+    "val_mean_reward": 0.4160975515842438,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.032682926829268294,
+    "epsilon": 0.1903999999999904
+  },
+  {
+    "episode": 96,
+    "train_episode_reward": 20.0,
+    "val_balanced_accuracy": 0.5810515783609412,
+    "val_mean_reward": 0.40536585450172424,
+    "val_mel_sensitivity": 0.2875,
+    "val_refer_rate": 0.054634146341463415,
+    "epsilon": 0.1902999999999903
+  },
+  {
+    "episode": 97,
+    "train_episode_reward": -47.0,
+    "val_balanced_accuracy": 0.6000258012926931,
+    "val_mean_reward": 0.47756096720695496,
+    "val_mel_sensitivity": 0.375,
+    "val_refer_rate": 0.04682926829268293,
+    "epsilon": 0.1901999999999902
+  },
+  {
+    "episode": 98,
+    "train_episode_reward": -33.0,
+    "val_balanced_accuracy": 0.5224630921662775,
+    "val_mean_reward": 0.4160975515842438,
+    "val_mel_sensitivity": 0.35,
+    "val_refer_rate": 0.054634146341463415,
+    "epsilon": 0.1900999999999901
+  },
+  {
+    "episode": 99,
+    "train_episode_reward": -11.0,
+    "val_balanced_accuracy": 0.49865739118876184,
+    "val_mean_reward": 0.40146341919898987,
+    "val_mel_sensitivity": 0.3416666666666667,
+    "val_refer_rate": 0.0624390243902439,
+    "epsilon": 0.18999999999999
+  },
+  {
+    "episode": 100,
+    "train_episode_reward": 15.0,
+    "val_balanced_accuracy": 0.5271630693083396,
+    "val_mean_reward": 0.39170733094215393,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.03463414634146342,
+    "epsilon": 0.1898999999999899
+  },
+  {
+    "episode": 101,
+    "train_episode_reward": -4.0,
+    "val_balanced_accuracy": 0.5352336125864119,
+    "val_mean_reward": 0.4136585295200348,
+    "val_mel_sensitivity": 0.30833333333333335,
+    "val_refer_rate": 0.04,
+    "epsilon": 0.1897999999999898
+  },
+  {
+    "episode": 102,
+    "train_episode_reward": -27.0,
+    "val_balanced_accuracy": 0.5071704639754833,
+    "val_mean_reward": 0.3053658604621887,
+    "val_mel_sensitivity": 0.2125,
+    "val_refer_rate": 0.07268292682926829,
+    "epsilon": 0.1896999999999897
+  },
+  {
+    "episode": 103,
+    "train_episode_reward": 1.0,
+    "val_balanced_accuracy": 0.5280984858084279,
+    "val_mean_reward": 0.40341463685035706,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.054634146341463415,
+    "epsilon": 0.1895999999999896
+  },
+  {
+    "episode": 104,
+    "train_episode_reward": 16.0,
+    "val_balanced_accuracy": 0.5337765997394376,
+    "val_mean_reward": 0.42097559571266174,
+    "val_mel_sensitivity": 0.30833333333333335,
+    "val_refer_rate": 0.07365853658536585,
+    "epsilon": 0.1894999999999895
+  },
+  {
+    "episode": 105,
+    "train_episode_reward": -14.0,
+    "val_balanced_accuracy": 0.5201073312318486,
+    "val_mean_reward": 0.4160975515842438,
+    "val_mel_sensitivity": 0.3458333333333333,
+    "val_refer_rate": 0.05365853658536585,
+    "epsilon": 0.1893999999999894
+  },
+  {
+    "episode": 106,
+    "train_episode_reward": -10.0,
+    "val_balanced_accuracy": 0.4568341507530696,
+    "val_mean_reward": 0.35902437567710876,
+    "val_mel_sensitivity": 0.30833333333333335,
+    "val_refer_rate": 0.03024390243902439,
+    "epsilon": 0.1892999999999893
+  },
+  {
+    "episode": 107,
+    "train_episode_reward": -18.0,
+    "val_balanced_accuracy": 0.5665185347497124,
+    "val_mean_reward": 0.4717073142528534,
+    "val_mel_sensitivity": 0.38333333333333336,
+    "val_refer_rate": 0.06682926829268293,
+    "epsilon": 0.1891999999999892
+  },
+  {
+    "episode": 108,
+    "train_episode_reward": 21.0,
+    "val_balanced_accuracy": 0.5450299090019167,
+    "val_mean_reward": 0.38731706142425537,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.033170731707317075,
+    "epsilon": 0.1890999999999891
+  },
+  {
+    "episode": 109,
+    "train_episode_reward": -39.0,
+    "val_balanced_accuracy": 0.5193729889193209,
+    "val_mean_reward": 0.40341463685035706,
+    "val_mel_sensitivity": 0.2833333333333333,
+    "val_refer_rate": 0.0624390243902439,
+    "epsilon": 0.188999999999989
+  },
+  {
+    "episode": 110,
+    "train_episode_reward": 13.0,
+    "val_balanced_accuracy": 0.4955535988716491,
+    "val_mean_reward": 0.3380487859249115,
+    "val_mel_sensitivity": 0.25416666666666665,
+    "val_refer_rate": 0.05219512195121951,
+    "epsilon": 0.1888999999999889
+  },
+  {
+    "episode": 111,
+    "train_episode_reward": 9.0,
+    "val_balanced_accuracy": 0.5117603850591302,
+    "val_mean_reward": 0.4112195074558258,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.0575609756097561,
+    "epsilon": 0.1887999999999888
+  },
+  {
+    "episode": 112,
+    "train_episode_reward": 21.0,
+    "val_balanced_accuracy": 0.509474070357275,
+    "val_mean_reward": 0.3668292760848999,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.027317073170731707,
+    "epsilon": 0.1886999999999887
+  },
+  {
+    "episode": 113,
+    "train_episode_reward": 19.0,
+    "val_balanced_accuracy": 0.5232689488239681,
+    "val_mean_reward": 0.37658536434173584,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.03414634146341464,
+    "epsilon": 0.1885999999999886
+  },
+  {
+    "episode": 114,
+    "train_episode_reward": -32.0,
+    "val_balanced_accuracy": 0.4997571033526632,
+    "val_mean_reward": 0.415609747171402,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.07853658536585366,
+    "epsilon": 0.1884999999999885
+  },
+  {
+    "episode": 115,
+    "train_episode_reward": -4.0,
+    "val_balanced_accuracy": 0.5055180561334037,
+    "val_mean_reward": 0.37658536434173584,
+    "val_mel_sensitivity": 0.3416666666666667,
+    "val_refer_rate": 0.05024390243902439,
+    "epsilon": 0.1883999999999884
+  },
+  {
+    "episode": 116,
+    "train_episode_reward": -1.0,
+    "val_balanced_accuracy": 0.5565269195698732,
+    "val_mean_reward": 0.38975608348846436,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.05365853658536585,
+    "epsilon": 0.1882999999999883
+  },
+  {
+    "episode": 117,
+    "train_episode_reward": -1.0,
+    "val_balanced_accuracy": 0.5376283726187201,
+    "val_mean_reward": 0.43170732259750366,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.09219512195121951,
+    "epsilon": 0.1881999999999882
+  },
+  {
+    "episode": 118,
+    "train_episode_reward": -20.0,
+    "val_balanced_accuracy": 0.4939478103812081,
+    "val_mean_reward": 0.4268292784690857,
+    "val_mel_sensitivity": 0.3458333333333333,
+    "val_refer_rate": 0.08585365853658537,
+    "epsilon": 0.1880999999999881
+  },
+  {
+    "episode": 119,
+    "train_episode_reward": 3.0,
+    "val_balanced_accuracy": 0.5123015783609414,
+    "val_mean_reward": 0.40585365891456604,
+    "val_mel_sensitivity": 0.32916666666666666,
+    "val_refer_rate": 0.06487804878048781,
+    "epsilon": 0.187999999999988
+  },
+  {
+    "episode": 120,
+    "train_episode_reward": -30.0,
+    "val_balanced_accuracy": 0.49171370105250417,
+    "val_mean_reward": 0.43560975790023804,
+    "val_mel_sensitivity": 0.325,
+    "val_refer_rate": 0.0897560975609756,
+    "epsilon": 0.1878999999999879
+  },
+  {
+    "episode": 121,
+    "train_episode_reward": -14.0,
+    "val_balanced_accuracy": 0.4676391412033304,
+    "val_mean_reward": 0.2770731747150421,
+    "val_mel_sensitivity": 0.2708333333333333,
+    "val_refer_rate": 0.05317073170731707,
+    "epsilon": 0.1877999999999878
+  },
+  {
+    "episode": 122,
+    "train_episode_reward": 14.0,
+    "val_balanced_accuracy": 0.5101235904083394,
+    "val_mean_reward": 0.40097561478614807,
+    "val_mel_sensitivity": 0.30833333333333335,
+    "val_refer_rate": 0.054146341463414634,
+    "epsilon": 0.1876999999999877
+  },
+  {
+    "episode": 123,
+    "train_episode_reward": -43.0,
+    "val_balanced_accuracy": 0.5446974440217683,
+    "val_mean_reward": 0.3682926893234253,
+    "val_mel_sensitivity": 0.3375,
+    "val_refer_rate": 0.04048780487804878,
+    "epsilon": 0.1875999999999876
+  },
+  {
+    "episode": 124,
+    "train_episode_reward": -37.0,
+    "val_balanced_accuracy": 0.5693631989119441,
+    "val_mean_reward": 0.34634146094322205,
+    "val_mel_sensitivity": 0.2708333333333333,
+    "val_refer_rate": 0.03853658536585366,
+    "epsilon": 0.1874999999999875
+  },
+  {
+    "episode": 125,
+    "train_episode_reward": 33.0,
+    "val_balanced_accuracy": 0.5496043778259029,
+    "val_mean_reward": 0.37609755992889404,
+    "val_mel_sensitivity": 0.2791666666666667,
+    "val_refer_rate": 0.06926829268292684,
+    "epsilon": 0.1873999999999874
+  },
+  {
+    "episode": 126,
+    "train_episode_reward": -32.0,
+    "val_balanced_accuracy": 0.48330299630975304,
+    "val_mean_reward": 0.3653658628463745,
+    "val_mel_sensitivity": 0.26666666666666666,
+    "val_refer_rate": 0.08195121951219513,
+    "epsilon": 0.1872999999999873
+  },
+  {
+    "episode": 127,
+    "train_episode_reward": 1.0,
+    "val_balanced_accuracy": 0.5066488676285974,
+    "val_mean_reward": 0.40634146332740784,
+    "val_mel_sensitivity": 0.29583333333333334,
+    "val_refer_rate": 0.08926829268292683,
+    "epsilon": 0.1871999999999872
+  },
+  {
+    "episode": 128,
+    "train_episode_reward": 25.0,
+    "val_balanced_accuracy": 0.4936733570179516,
+    "val_mean_reward": 0.380975604057312,
+    "val_mel_sensitivity": 0.24583333333333332,
+    "val_refer_rate": 0.09463414634146342,
+    "epsilon": 0.1870999999999871
+  },
+  {
+    "episode": 129,
+    "train_episode_reward": -39.0,
+    "val_balanced_accuracy": 0.5273642366668428,
+    "val_mean_reward": 0.4097560942173004,
+    "val_mel_sensitivity": 0.2916666666666667,
+    "val_refer_rate": 0.0873170731707317,
+    "epsilon": 0.186999999999987
+  },
+  {
+    "episode": 130,
+    "train_episode_reward": -23.0,
+    "val_balanced_accuracy": 0.5156412315075443,
+    "val_mean_reward": 0.4263414740562439,
+    "val_mel_sensitivity": 0.3375,
+    "val_refer_rate": 0.08878048780487804,
+    "epsilon": 0.1868999999999869
+  },
+  {
+    "episode": 131,
+    "train_episode_reward": -1.0,
+    "val_balanced_accuracy": 0.5683740594816851,
+    "val_mean_reward": 0.42097559571266174,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.09853658536585366,
+    "epsilon": 0.1867999999999868
+  },
+  {
+    "episode": 132,
+    "train_episode_reward": 24.0,
+    "val_balanced_accuracy": 0.558268387539623,
+    "val_mean_reward": 0.410731703042984,
+    "val_mel_sensitivity": 0.2875,
+    "val_refer_rate": 0.09268292682926829,
+    "epsilon": 0.1866999999999867
+  },
+  {
+    "episode": 133,
+    "train_episode_reward": -17.0,
+    "val_balanced_accuracy": 0.49633052595166494,
+    "val_mean_reward": 0.39121952652931213,
+    "val_mel_sensitivity": 0.3416666666666667,
+    "val_refer_rate": 0.05219512195121951,
+    "epsilon": 0.1865999999999866
+  },
+  {
+    "episode": 134,
+    "train_episode_reward": -33.0,
+    "val_balanced_accuracy": 0.5579127399349407,
+    "val_mean_reward": 0.4443902373313904,
+    "val_mel_sensitivity": 0.35833333333333334,
+    "val_refer_rate": 0.0721951219512195,
+    "epsilon": 0.1864999999999865
+  },
+  {
+    "episode": 135,
+    "train_episode_reward": -8.0,
+    "val_balanced_accuracy": 0.5391104159805897,
+    "val_mean_reward": 0.34439024329185486,
+    "val_mel_sensitivity": 0.22083333333333333,
+    "val_refer_rate": 0.07463414634146341,
+    "epsilon": 0.1863999999999864
+  },
+  {
+    "episode": 136,
+    "train_episode_reward": 24.0,
+    "val_balanced_accuracy": 0.5749310873828248,
+    "val_mean_reward": 0.4268292784690857,
+    "val_mel_sensitivity": 0.32083333333333336,
+    "val_refer_rate": 0.06585365853658537,
+    "epsilon": 0.1862999999999863
+  },
+  {
+    "episode": 137,
+    "train_episode_reward": 13.0,
+    "val_balanced_accuracy": 0.5783441112350378,
+    "val_mean_reward": 0.4287804961204529,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.07268292682926829,
+    "epsilon": 0.1861999999999862
+  },
+  {
+    "episode": 138,
+    "train_episode_reward": 8.0,
+    "val_balanced_accuracy": 0.48797022951221797,
+    "val_mean_reward": 0.378536581993103,
+    "val_mel_sensitivity": 0.2875,
+    "val_refer_rate": 0.09414634146341463,
+    "epsilon": 0.1860999999999861
+  },
+  {
+    "episode": 139,
+    "train_episode_reward": -2.0,
+    "val_balanced_accuracy": 0.5514982833394996,
+    "val_mean_reward": 0.3843902349472046,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.05317073170731707,
+    "epsilon": 0.185999999999986
+  },
+  {
+    "episode": 140,
+    "train_episode_reward": -48.0,
+    "val_balanced_accuracy": 0.566454793119851,
+    "val_mean_reward": 0.43658536672592163,
+    "val_mel_sensitivity": 0.3458333333333333,
+    "val_refer_rate": 0.06878048780487805,
+    "epsilon": 0.1858999999999859
+  },
+  {
+    "episode": 141,
+    "train_episode_reward": 12.0,
+    "val_balanced_accuracy": 0.5098647163560291,
+    "val_mean_reward": 0.46585366129875183,
+    "val_mel_sensitivity": 0.42083333333333334,
+    "val_refer_rate": 0.06731707317073171,
+    "epsilon": 0.1857999999999858
+  },
+  {
+    "episode": 142,
+    "train_episode_reward": 6.0,
+    "val_balanced_accuracy": 0.5547685156637859,
+    "val_mean_reward": 0.42048779129981995,
+    "val_mel_sensitivity": 0.3416666666666667,
+    "val_refer_rate": 0.05707317073170732,
+    "epsilon": 0.1856999999999857
+  },
+  {
+    "episode": 143,
+    "train_episode_reward": -26.0,
+    "val_balanced_accuracy": 0.5650825008933117,
+    "val_mean_reward": 0.4282926917076111,
+    "val_mel_sensitivity": 0.3375,
+    "val_refer_rate": 0.05121951219512195,
+    "epsilon": 0.1855999999999856
+  },
+  {
+    "episode": 144,
+    "train_episode_reward": -1.0,
+    "val_balanced_accuracy": 0.5569444355037984,
+    "val_mean_reward": 0.4117073118686676,
+    "val_mel_sensitivity": 0.31666666666666665,
+    "val_refer_rate": 0.06780487804878049,
+    "epsilon": 0.1854999999999855
+  },
+  {
+    "episode": 145,
+    "train_episode_reward": -36.0,
+    "val_balanced_accuracy": 0.5248672610521067,
+    "val_mean_reward": 0.3848780393600464,
+    "val_mel_sensitivity": 0.30833333333333335,
+    "val_refer_rate": 0.07121951219512195,
+    "epsilon": 0.1853999999999854
+  },
+  {
+    "episode": 146,
+    "train_episode_reward": -1.0,
+    "val_balanced_accuracy": 0.5471694653523804,
+    "val_mean_reward": 0.353658527135849,
+    "val_mel_sensitivity": 0.2375,
+    "val_refer_rate": 0.05707317073170732,
+    "epsilon": 0.1852999999999853
+  },
+  {
+    "episode": 147,
+    "train_episode_reward": -14.0,
+    "val_balanced_accuracy": 0.49540104274660257,
+    "val_mean_reward": 0.35804876685142517,
+    "val_mel_sensitivity": 0.25,
+    "val_refer_rate": 0.07707317073170732,
+    "epsilon": 0.1851999999999852
+  },
+  {
+    "episode": 148,
+    "train_episode_reward": -19.0,
+    "val_balanced_accuracy": 0.513671810944977,
+    "val_mean_reward": 0.34634146094322205,
+    "val_mel_sensitivity": 0.225,
+    "val_refer_rate": 0.06195121951219512,
+    "epsilon": 0.1850999999999851
+  },
+  {
+    "episode": 149,
+    "train_episode_reward": 6.0,
+    "val_balanced_accuracy": 0.5165840649793353,
+    "val_mean_reward": 0.36146342754364014,
+    "val_mel_sensitivity": 0.2791666666666667,
+    "val_refer_rate": 0.04731707317073171,
+    "epsilon": 0.184999999999985
+  }
+]
