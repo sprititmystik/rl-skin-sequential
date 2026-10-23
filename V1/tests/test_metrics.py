@@ -33,6 +33,15 @@ def test_malignant_mismanagement_hand():
     assert malignant_mismanagement_rate(y_true, y_pred) == pytest.approx(1 / 3)
 
 
+def test_refer_not_malignant_mismanagement():
+    from src.rewards import REFER_ACTION
+
+    # true mel, pred refer → not a benign call
+    y_true = np.array([4, 4, 1])
+    y_pred = np.array([REFER_ACTION, 5, 1])  # refer, nv(mismanage), bcc(ok)
+    assert malignant_mismanagement_rate(y_true, y_pred) == pytest.approx(1 / 3)
+
+
 def test_benign_false_alarm_hand():
     # true: nv, nv, bkl, mel
     # pred: mel, nv, bcc, nv

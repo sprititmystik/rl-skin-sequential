@@ -18,10 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.agents.dqn import QNetwork, ReplayBuffer, select_action, train_dqn_step
-from src.data.ham_features import lesion_level_split, load_ham_skin_rl_bundle, load_isic_test_bundle
+from src.data.ham_features import (
+    lesion_level_split,
+    load_ham_skin_rl_bundle,
+    load_isic_test_bundle,
+    load_oof_bundle,
+)
 from src.envs.diagnosis_onestep import OneStepDiagnosisEnv
 from src.evaluation.metrics import evaluate_classifier, evaluate_predictions, summarize_metrics
-from src.rewards import CLASS_NAMES
+from src.rewards import CLASS_NAMES, DIAGNOSIS_REWARD_TABLE, DIAGNOSIS_REWARD_TABLE_WITH_REFER
 
 
 def set_seed(seed: int) -> None:
@@ -46,7 +51,16 @@ def predict_greedy(q_net: QNetwork, states: np.ndarray, device: torch.device, ba
     return np.concatenate(preds)
 
 
-def train_one_seed(cfg: dict, seed: int, train_states, train_labels, val_states, val_labels, device: torch.device):
+def train_one_seed(
+    cfg: dict,
+    seed: int,
+    train_states,
+    train_labels,
+    val_states,
+    val_labels,
+    device: torch.device,
+    reward_table: np.ndarray,
+):
     set_seed(seed)
     q_net = QNetwork(
         n_features=cfg["n_features"],
@@ -67,6 +81,7 @@ def train_one_seed(cfg: dict, seed: int, train_states, train_labels, val_states,
         train_states,
         train_labels,
         n_patients=cfg["n_patients_per_episode"],
+        reward_table=reward_table,
         balanced=True,
         seed=seed,
     )
@@ -114,7 +129,7 @@ def train_one_seed(cfg: dict, seed: int, train_states, train_labels, val_states,
 
         # validation (eval mode); restore train mode so dropout stays on
         val_pred = predict_greedy(q_net, val_states, device)
-        val_metrics = evaluate_predictions(val_labels, val_pred)
+        val_metrics = evaluate_predictions(val_labels, val_pred, reward_table=reward_table)
         q_net.train()
         history.append(
             {
@@ -123,6 +138,7 @@ def train_one_seed(cfg: dict, seed: int, train_states, train_labels, val_states,
                 "val_balanced_accuracy": val_metrics["balanced_accuracy"],
                 "val_mean_reward": val_metrics["mean_reward"],
                 "val_mel_sensitivity": val_metrics["mel_sensitivity"],
+                "val_refer_rate": val_metrics.get("refer_rate", 0.0),
                 "epsilon": epsilon,
             }
         )
@@ -151,7 +167,11 @@ def build_states(bundle, mode: str) -> np.ndarray:
     if mode in ("full", "features_probs"):
         return bundle.states
     if mode in ("probs", "probs_only"):
+        if hasattr(bundle, "states_probs"):
+            return bundle.states_probs
         return bundle.probs.astype(np.float32)
+    if mode in ("probs_unc", "probs_uncertainty"):
+        return bundle.states_probs_unc
     raise ValueError(f"Unknown state_mode={mode}")
 
 
@@ -159,21 +179,42 @@ def main(config_path: str) -> None:
     cfg = yaml.safe_load(Path(config_path).read_text())
     device = resolve_device(cfg.get("device", "mps"))
     state_mode = cfg.get("state_mode", "full")
-    print(f"device={device} platform={platform.platform()} state_mode={state_mode}")
-
-    # Architecture from state mode (probs-only: 7-d state, no concat branch)
-    if state_mode in ("probs", "probs_only"):
-        cfg = {**cfg, "n_features": 7, "n_classes": 0}
-
-    ham = load_ham_skin_rl_bundle()
-    train_idx, val_idx = lesion_level_split(
-        ham.lesion_ids, ham.labels, val_fraction=cfg["val_fraction"], seed=cfg["split_seed"]
+    data_source = cfg.get("data_source", "skin_rl")
+    use_refer = bool(cfg.get("use_refer", False))
+    reward_table = DIAGNOSIS_REWARD_TABLE_WITH_REFER if use_refer else DIAGNOSIS_REWARD_TABLE
+    print(
+        f"device={device} platform={platform.platform()} "
+        f"state_mode={state_mode} data_source={data_source} use_refer={use_refer}"
     )
+
+    # Architecture from state mode (flat state → n_classes=0)
+    if state_mode in ("probs", "probs_only"):
+        cfg = {**cfg, "n_features": 7, "n_classes": 0, "n_actions": cfg.get("n_actions", 7)}
+    elif state_mode in ("probs_unc", "probs_uncertainty"):
+        cfg = {
+            **cfg,
+            "n_features": 9,
+            "n_classes": 0,
+            "n_actions": cfg.get("n_actions", 8 if use_refer else 7),
+        }
+
+    if data_source == "oof":
+        ham = load_oof_bundle("ham")
+        test = load_oof_bundle("isic_test")
+        assert ham.lesion_ids is not None
+        train_idx, val_idx = lesion_level_split(
+            ham.lesion_ids, ham.labels, val_fraction=cfg["val_fraction"], seed=cfg["split_seed"]
+        )
+    else:
+        ham = load_ham_skin_rl_bundle()
+        test = load_isic_test_bundle()
+        train_idx, val_idx = lesion_level_split(
+            ham.lesion_ids, ham.labels, val_fraction=cfg["val_fraction"], seed=cfg["split_seed"]
+        )
+
     ham_states = build_states(ham, state_mode)
     train_states, train_labels = ham_states[train_idx], ham.labels[train_idx]
     val_states, val_labels = ham_states[val_idx], ham.labels[val_idx]
-
-    test = load_isic_test_bundle()
     test_states = build_states(test, state_mode)
     cnn_val = evaluate_classifier(ham.probs[val_idx], val_labels)
     cnn_test = evaluate_classifier(test.probs, test.labels)
@@ -199,7 +240,7 @@ def main(config_path: str) -> None:
     for seed in cfg["seeds"]:
         print(f"\n=== training seed {seed} ===")
         q_net, history, elapsed, final_eps = train_one_seed(
-            cfg, seed, train_states, train_labels, val_states, val_labels, device
+            cfg, seed, train_states, train_labels, val_states, val_labels, device, reward_table
         )
         seed_dir = run_root / f"seed_{seed}"
         seed_dir.mkdir(parents=True, exist_ok=True)
@@ -208,8 +249,8 @@ def main(config_path: str) -> None:
 
         val_pred = predict_greedy(q_net, val_states, device)
         test_pred = predict_greedy(q_net, test_states, device)
-        val_m = evaluate_predictions(val_labels, val_pred)
-        test_m = evaluate_predictions(test.labels, test_pred)
+        val_m = evaluate_predictions(val_labels, val_pred, reward_table=reward_table)
+        test_m = evaluate_predictions(test.labels, test_pred, reward_table=reward_table)
         row = {
             "seed": seed,
             "wall_clock_sec": elapsed,

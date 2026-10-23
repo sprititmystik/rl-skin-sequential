@@ -83,6 +83,71 @@ def lesion_level_split(
     return train_idx.astype(np.int64), val_idx.astype(np.int64)
 
 
+@dataclass
+class OOFBundle:
+    """Phase 3a OOF CNN outputs (probs + uncertainty)."""
+
+    image_ids: np.ndarray
+    labels: np.ndarray
+    probs: np.ndarray
+    pred_entropy: np.ndarray
+    mutual_info: np.ndarray
+    lesion_ids: np.ndarray | None = None
+    oof_fold: np.ndarray | None = None
+    meta: pd.DataFrame | None = None
+
+    @property
+    def states_probs(self) -> np.ndarray:
+        return self.probs.astype(np.float32)
+
+    @property
+    def states_probs_unc(self) -> np.ndarray:
+        return np.concatenate(
+            [
+                self.probs.astype(np.float32),
+                self.pred_entropy.astype(np.float32)[:, None],
+                self.mutual_info.astype(np.float32)[:, None],
+            ],
+            axis=1,
+        )
+
+
+def load_oof_bundle(
+    split: str = "ham",
+    features_dir: Path | None = None,
+    metadata_path: Path | None = None,
+) -> OOFBundle:
+    """Load `features/oof/{ham,isic_test}/bundle.npz` written by Phase 3a infer."""
+    root = _project_root()
+    features_dir = Path(features_dir or root / "features" / "oof")
+    path = features_dir / ("ham" if split == "ham" else "isic_test") / "bundle.npz"
+    z = np.load(path, allow_pickle=False)
+    image_ids = z["image_ids"].astype(str)
+    labels = z["labels"].astype(np.int64)
+    lesion_ids = None
+    meta = None
+    if split == "ham":
+        metadata_path = Path(metadata_path or root / "data" / "raw" / "HAM10000_metadata.tab")
+        meta = pd.read_csv(metadata_path, sep="\t")
+        meta = meta.set_index("image_id").loc[image_ids].reset_index()
+        lesion_ids = meta["lesion_id"].astype(str).to_numpy()
+    elif split == "isic_test":
+        gt = pd.read_csv(root / "data" / "raw" / "ISIC2018_Task3_Test_GroundTruth.tab", sep="\t")
+        gt = gt.set_index("image_id").loc[image_ids].reset_index()
+        meta = gt
+        lesion_ids = gt["lesion_id"].astype(str).to_numpy()
+    return OOFBundle(
+        image_ids=image_ids,
+        labels=labels,
+        probs=z["mean_probs"].astype(np.float32),
+        pred_entropy=z["pred_entropy"].astype(np.float32),
+        mutual_info=z["mutual_info"].astype(np.float32),
+        lesion_ids=lesion_ids,
+        oof_fold=z["oof_fold"].astype(np.int64) if "oof_fold" in z.files else None,
+        meta=meta,
+    )
+
+
 def load_isic_test_bundle(
     features_dir: Path | None = None,
     gt_path: Path | None = None,

@@ -18,21 +18,31 @@ def is_malignant(y: np.ndarray) -> np.ndarray:
     return np.isin(np.asarray(y, dtype=np.int64), MALIGNANT_IDX)
 
 
-def malignant_mismanagement_rate(y_true: np.ndarray, y_pred: np.ndarray) -> float:
-    """Share of true malignant lesions predicted as benign.
+def is_benign(y: np.ndarray) -> np.ndarray:
+    return np.isin(np.asarray(y, dtype=np.int64), BENIGN_IDX)
 
-    Malignant↔malignant confusion (e.g. mel→bcc) does **not** count.
+
+def is_refer(y: np.ndarray) -> np.ndarray:
+    from src.rewards import REFER_ACTION
+
+    return np.asarray(y, dtype=np.int64) == REFER_ACTION
+
+
+def malignant_mismanagement_rate(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    """Share of true malignant lesions predicted as a **benign class**.
+
+    Malignant↔malignant OK. Refer does **not** count as mismanagement.
     """
     y_true = np.asarray(y_true, dtype=np.int64)
     y_pred = np.asarray(y_pred, dtype=np.int64)
     mask = is_malignant(y_true)
     if mask.sum() == 0:
         return float("nan")
-    return float(np.mean(~is_malignant(y_pred[mask])))
+    return float(np.mean(is_benign(y_pred[mask])))
 
 
 def benign_false_alarm_rate(y_true: np.ndarray, y_pred: np.ndarray) -> float:
-    """Share of true benign lesions predicted as malignant."""
+    """Share of true benign lesions predicted as malignant (refer ≠ alarm)."""
     y_true = np.asarray(y_true, dtype=np.int64)
     y_pred = np.asarray(y_pred, dtype=np.int64)
     mask = ~is_malignant(y_true)
@@ -51,23 +61,50 @@ def mean_table_reward(
     return float(np.mean(table[y_true, y_pred]))
 
 
-def evaluate_predictions(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, Any]:
+def _class_preds_for_sklearn(y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
+    """Map refer → a wrong class so sklearn 7-way metrics stay defined."""
+    from src.rewards import REFER_ACTION
+
+    out = np.asarray(y_pred, dtype=np.int64).copy()
+    ref = out == REFER_ACTION
+    if ref.any():
+        out[ref] = (np.asarray(y_true, dtype=np.int64)[ref] + 1) % len(CLASS_NAMES)
+    return out
+
+
+def evaluate_predictions(
+    y_true: np.ndarray,
+    y_pred: np.ndarray,
+    reward_table: np.ndarray | None = None,
+) -> dict[str, Any]:
+    from src.rewards import DIAGNOSIS_REWARD_TABLE_WITH_REFER, REFER_ACTION
+
     y_true = np.asarray(y_true, dtype=np.int64)
     y_pred = np.asarray(y_pred, dtype=np.int64)
+    table = reward_table
+    if table is None:
+        table = (
+            DIAGNOSIS_REWARD_TABLE_WITH_REFER
+            if int(y_pred.max(initial=0)) >= REFER_ACTION
+            else DIAGNOSIS_REWARD_TABLE
+        )
+    y_cls = _class_preds_for_sklearn(y_true, y_pred)
     report = skm.classification_report(
-        y_true, y_pred, target_names=CLASS_NAMES, output_dict=True, zero_division=0
+        y_true, y_cls, target_names=CLASS_NAMES, output_dict=True, zero_division=0
     )
-    cm = skm.confusion_matrix(y_true, y_pred, labels=list(range(len(CLASS_NAMES))))
+    cm = skm.confusion_matrix(y_true, y_cls, labels=list(range(len(CLASS_NAMES))))
     sens = {name: float(report[name]["recall"]) for name in CLASS_NAMES}
+    refer_rate = float(np.mean(y_pred == REFER_ACTION))
     return {
-        "accuracy": float(skm.accuracy_score(y_true, y_pred)),
-        "balanced_accuracy": float(skm.balanced_accuracy_score(y_true, y_pred)),
+        "accuracy": float(skm.accuracy_score(y_true, y_cls)),
+        "balanced_accuracy": float(skm.balanced_accuracy_score(y_true, y_cls)),
         "sensitivity": sens,
         "mel_sensitivity": sens["mel"],
         "bcc_sensitivity": sens["bcc"],
-        "mean_reward": mean_table_reward(y_true, y_pred),
+        "mean_reward": mean_table_reward(y_true, y_pred, table=table),
         "malignant_mismanagement": malignant_mismanagement_rate(y_true, y_pred),
         "benign_false_alarm": benign_false_alarm_rate(y_true, y_pred),
+        "refer_rate": refer_rate,
         "confusion_matrix": cm.tolist(),
         "n": int(len(y_true)),
     }
@@ -87,10 +124,11 @@ def summarize_metrics(runs: list[dict[str, Any]]) -> dict[str, Any]:
         "mean_reward",
         "malignant_mismanagement",
         "benign_false_alarm",
+        "refer_rate",
     ]
     out: dict[str, Any] = {}
     for k in keys:
-        if k not in runs[0]:
+        if k not in runs[0] or any(k not in r for r in runs):
             continue
         vals = np.array([r[k] for r in runs], dtype=np.float64)
         out[k] = {
