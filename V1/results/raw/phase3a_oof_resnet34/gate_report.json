@@ -1,0 +1,43 @@
+{
+  "ham_oof_bacc": 0.7435347808131185,
+  "isic_ensemble_bacc": 0.7702373469576453,
+  "released_isic_bacc": 0.7781166098813536,
+  "released_paper_ref": 0.778,
+  "domain_auroc_probs": {
+    "fold_aurocs": [
+      0.5787605720132672,
+      0.5502276386744387,
+      0.5851702578582458,
+      0.562917213583598,
+      0.5663731224355519
+    ],
+    "auroc_mean": 0.5686897609130204,
+    "auroc_std": 0.01371647813613686
+  },
+  "domain_auroc_probs_plus_uncertainty": {
+    "fold_aurocs": [
+      0.6752593881455045,
+      0.6651223495882004,
+      0.6689882394950621,
+      0.6663233626381619,
+      0.6809057936274397
+    ],
+    "auroc_mean": 0.6713198266988737,
+    "auroc_std": 0.006637405006544787
+  },
+  "uncertainty_predicts_error_auroc": {
+    "ham_oof": {
+      "entropy": 0.8166496510335599,
+      "mutual_info": 0.7819361514467542
+    },
+    "isic_test": {
+      "entropy": 0.8045376941853738,
+      "mutual_info": 0.7753587402819127
+    }
+  },
+  "gates": {
+    "domain_target": "~0.6 (stop if \u22481)",
+    "domain_probs_ok": true,
+    "domain_probs_unc_ok": true
+  }
+}

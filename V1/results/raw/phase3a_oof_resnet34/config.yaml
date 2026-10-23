@@ -1,0 +1,22 @@
+run_id: phase3a_oof_resnet34
+seed: 42
+resume: true  # skip folds that already have history.json + best.pt
+n_folds: 5
+image_size: 224
+dropout: 0.2
+batch_size: 32
+num_workers: 0
+max_epochs: 30
+patience: 6
+lr: 0.0001
+weight_decay: 0.0001
+# class-balanced CE via inverse-frequency weights on the fold train set
+balanced_loss: true
+mc_samples: 20
+tta_hflip: true
+ham_image_dir: data/raw/HAM10000_images
+isic_image_dir: data/raw/ISIC2018_Task3_Test_Images
+metadata_path: data/raw/HAM10000_metadata.tab
+isic_gt_path: data/raw/ISIC2018_Task3_Test_GroundTruth.tab
+features_out: features/oof
+results_out: results/raw/phase3a_oof_resnet34

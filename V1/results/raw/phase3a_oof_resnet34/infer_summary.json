@@ -1,0 +1,8 @@
+{
+  "ham_n": 10015,
+  "isic_n": 1511,
+  "mc_samples": 20,
+  "tta_hflip": true,
+  "ham_mean_entropy": 0.5390088558197021,
+  "isic_mean_entropy": 0.7156816720962524
+}
