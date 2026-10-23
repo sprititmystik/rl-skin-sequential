@@ -25,3 +25,4 @@ val_fraction: 0.2
 split_seed: 111
 seeds: [0, 1, 2, 3, 4]
 device: mps
+val_every: 50
