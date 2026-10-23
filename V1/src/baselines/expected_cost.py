@@ -22,6 +22,40 @@ def expected_reward_predict(
     return np.argmax(exp_r, axis=1).astype(np.int64)
 
 
+def expected_reward_with_refer(
+    probs: np.ndarray,
+    table: np.ndarray,
+    refer_action: int,
+    refer_reward: float,
+) -> np.ndarray:
+    """Diagnose with Bayes over non-refer actions; refer if max_a E[R|a] < refer_reward."""
+    probs = np.asarray(probs, dtype=np.float64)
+    n_diag = table.shape[1] if table.shape[1] <= refer_action else refer_action
+    # Use diagnosis columns only for the max comparison
+    diag_table = table[:, :n_diag]
+    exp_diag = probs @ diag_table.astype(np.float64)
+    best_diag = np.argmax(exp_diag, axis=1).astype(np.int64)
+    best_val = exp_diag.max(axis=1)
+    pred = best_diag.copy()
+    pred[best_val < refer_reward] = refer_action
+    return pred
+
+
+def entropy_then_expected_reward(
+    probs: np.ndarray,
+    entropy: np.ndarray,
+    tau: float,
+    table: np.ndarray = DIAGNOSIS_REWARD_TABLE,
+    refer_action: int = 7,
+) -> np.ndarray:
+    """Refer if entropy > τ; else Bayes expected-reward diagnosis (no refer)."""
+    pred = expected_reward_predict(probs, table=table)
+    pred = pred.copy()
+    pred[np.asarray(entropy) > tau] = refer_action
+    return pred
+
+
+
 def weighted_prob_predict(probs: np.ndarray, weights: np.ndarray) -> np.ndarray:
     """Class-weighted argmax: a* = argmax_c w_c p_c."""
     probs = np.asarray(probs, dtype=np.float64)

@@ -1,0 +1,27 @@
+run_id: phase3b_oof_unc_refer_r0
+description: Sensitivity — refer_reward=0
+data_source: oof
+state_mode: probs_unc
+n_features: 9
+n_classes: 0
+n_actions: 8
+use_refer: true
+refer_reward: 0.0
+dropout: 0.05
+gamma: 0.99
+epsilon_start: 0.2
+epsilon_min: 0.1
+epsilon_decay_frames: 100000
+learning_rate: 0.025
+replay_capacity: 10000
+batch_size: 100
+update_every: 4
+target_update_every: 8000
+warmup_random_frames: 20
+min_replay_before_train: 100
+n_patients_per_episode: 1
+n_episodes: 15000
+val_fraction: 0.2
+split_seed: 111
+seeds: [0, 1, 2, 3, 4]
+device: mps

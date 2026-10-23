@@ -111,12 +111,45 @@ def train_dqn_step(
     gamma: float,
     device: torch.device,
 ) -> float:
+    """Phase-1 Skin_RL fidelity: terminal target forced to −1 (ignores r).
+
+    Do **not** use for Phase 3+ one-lesion episodes — see `train_dqn_step_standard`.
+    """
     states, actions, rewards, next_states, dones = sample_batch(buffer, batch_size, device)
     with torch.no_grad():
         next_q = target_net(next_states).max(dim=1).values
         # Skin_RL: updated = r + gamma * maxQ' ; then * (1-done) - done
         targets = rewards + gamma * next_q
         targets = targets * (1.0 - dones) - dones
+
+    q_values = q_net(states)
+    q_taken = q_values.gather(1, actions.unsqueeze(1)).squeeze(1)
+    loss = F.huber_loss(q_taken, targets)
+
+    optimizer.zero_grad()
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(q_net.parameters(), 1.0)
+    optimizer.step()
+    return float(loss.item())
+
+
+def train_dqn_step_standard(
+    q_net: QNetwork,
+    target_net: QNetwork,
+    optimizer: torch.optim.Optimizer,
+    buffer: ReplayBuffer,
+    batch_size: int,
+    gamma: float,
+    device: torch.device,
+) -> float:
+    """Standard DQN TD target: y = r + γ maxQ'(s',a') (1−done); on terminal, y = r.
+
+    Used by Phase 3+ trainers. Phase 1 reproduction keeps `train_dqn_step` (Skin_RL −1 quirk).
+    """
+    states, actions, rewards, next_states, dones = sample_batch(buffer, batch_size, device)
+    with torch.no_grad():
+        next_q = target_net(next_states).max(dim=1).values
+        targets = rewards + gamma * next_q * (1.0 - dones)
 
     q_values = q_net(states)
     q_taken = q_values.gather(1, actions.unsqueeze(1)).squeeze(1)

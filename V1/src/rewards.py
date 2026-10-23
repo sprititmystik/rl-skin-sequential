@@ -25,12 +25,15 @@ DIAGNOSIS_REWARD_TABLE = np.array(
     dtype=np.float32,
 )
 
-# Skin_RL diagnosis demo 8th column `unkn` (default UNKN_reward = -1).
-# Alternatives in upstream: 0.0 or 0.5 (commented). We use -1 for Phase 3b.
-DIAGNOSIS_REWARD_TABLE_WITH_REFER = np.concatenate(
-    [DIAGNOSIS_REWARD_TABLE, np.full((7, 1), -1.0, dtype=np.float32)],
-    axis=1,
-)
+
+def reward_table_with_refer(refer_reward: float = -1.0) -> np.ndarray:
+    """7×8 table: diagnosis cols as Skin_RL; refer col = constant `refer_reward`."""
+    col = np.full((7, 1), float(refer_reward), dtype=np.float32)
+    return np.concatenate([DIAGNOSIS_REWARD_TABLE, col], axis=1)
+
+
+# Primary Phase 3 setting (upstream UNKN_reward = -1)
+DIAGNOSIS_REWARD_TABLE_WITH_REFER = reward_table_with_refer(-1.0)
 
 
 def diagnosis_reward(gt: int, action: int, table: np.ndarray = DIAGNOSIS_REWARD_TABLE) -> float:

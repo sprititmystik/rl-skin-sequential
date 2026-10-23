@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Phase 3+ one-step DQN trainer (correct terminal TD target).
+
+Differences vs `train_onestep_dqn.py` (Phase 1 reproduction):
+- TD target: y = r + γ maxQ' (1−done); on terminal steps y = r
+  (Phase 1 / Skin_RL forces y = −1 on done, ignoring r).
+- Default episode = one lesion (done=True after the decision).
+- Loads OOF bundles when data_source=oof.
+"""
+
+from __future__ import annotations
+
+import json
+import platform
+import sys
+import time
+from copy import deepcopy
+from pathlib import Path
+
+import numpy as np
+import torch
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.agents.dqn import QNetwork, ReplayBuffer, select_action, train_dqn_step_standard
+from src.data.ham_features import lesion_level_split, load_oof_bundle
+from src.envs.diagnosis_onestep import OneStepDiagnosisEnv
+from src.evaluation.metrics import evaluate_classifier, evaluate_predictions, summarize_metrics
+from src.rewards import CLASS_NAMES, DIAGNOSIS_REWARD_TABLE, reward_table_with_refer
+
+
+def set_seed(seed: int) -> None:
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+def resolve_device(name: str) -> torch.device:
+    if name == "mps" and torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
+@torch.no_grad()
+def predict_greedy(q_net: QNetwork, states: np.ndarray, device: torch.device, batch: int = 256) -> np.ndarray:
+    q_net.eval()
+    preds = []
+    for i in range(0, len(states), batch):
+        s = torch.tensor(states[i : i + batch], dtype=torch.float32, device=device)
+        preds.append(torch.argmax(q_net(s), dim=1).cpu().numpy())
+    return np.concatenate(preds)
+
+
+def build_states(bundle, mode: str) -> np.ndarray:
+    mode = mode.lower()
+    if mode in ("probs", "probs_only"):
+        return bundle.states_probs
+    if mode in ("probs_unc", "probs_uncertainty"):
+        return bundle.states_probs_unc
+    raise ValueError(f"Unknown state_mode={mode}")
+
+
+def train_one_seed(cfg, seed, train_states, train_labels, val_states, val_labels, device, reward_table):
+    set_seed(seed)
+    q_net = QNetwork(
+        n_features=cfg["n_features"],
+        n_classes=cfg["n_classes"],
+        n_actions=cfg["n_actions"],
+        dropout=cfg["dropout"],
+    ).to(device)
+    target_net = QNetwork(
+        n_features=cfg["n_features"],
+        n_classes=cfg["n_classes"],
+        n_actions=cfg["n_actions"],
+        dropout=cfg["dropout"],
+    ).to(device)
+    target_net.load_state_dict(q_net.state_dict())
+    optimizer = torch.optim.Adam(q_net.parameters(), lr=cfg["learning_rate"])
+    buffer = ReplayBuffer(cfg["replay_capacity"])
+    # One lesion per episode → every transition is terminal; correct TD uses y=r
+    env = OneStepDiagnosisEnv(
+        train_states,
+        train_labels,
+        n_patients=cfg.get("n_patients_per_episode", 1),
+        reward_table=reward_table,
+        balanced=True,
+        seed=seed,
+    )
+
+    epsilon = float(cfg["epsilon_start"])
+    eps_min = float(cfg["epsilon_min"])
+    eps_interval = epsilon - eps_min
+    eps_decay = float(cfg["epsilon_decay_frames"])
+    frame = 0
+    history = []
+    best_score = None
+    best_state = None
+    t0 = time.time()
+
+    val_every = int(cfg.get("val_every", 50))
+    for episode in range(cfg["n_episodes"]):
+        state = env.reset()
+        done = False
+        ep_reward = 0.0
+        while not done:
+            frame += 1
+            if frame < cfg["warmup_random_frames"] or np.random.rand() < epsilon:
+                action = int(np.random.randint(cfg["n_actions"]))
+            else:
+                action = select_action(q_net, state, 0.0, cfg["n_actions"], device)
+            epsilon = max(eps_min, epsilon - eps_interval / eps_decay)
+            next_state, reward, done, _ = env.step(action)
+            buffer.push(state, action, reward, next_state, done)
+            state = next_state
+            ep_reward += reward
+
+            if frame % cfg["update_every"] == 0 and len(buffer) > cfg["min_replay_before_train"]:
+                train_dqn_step_standard(
+                    q_net,
+                    target_net,
+                    optimizer,
+                    buffer,
+                    batch_size=cfg["batch_size"],
+                    gamma=cfg["gamma"],
+                    device=device,
+                )
+            if frame % cfg["target_update_every"] == 0:
+                target_net.load_state_dict(q_net.state_dict())
+
+        row = {"episode": episode, "train_episode_reward": ep_reward, "epsilon": epsilon}
+        if (episode + 1) % val_every == 0 or episode == cfg["n_episodes"] - 1:
+            val_pred = predict_greedy(q_net, val_states, device)
+            val_metrics = evaluate_predictions(val_labels, val_pred, reward_table=reward_table)
+            q_net.train()
+            row.update(
+                {
+                    "val_balanced_accuracy": val_metrics["balanced_accuracy"],
+                    "val_mean_reward": val_metrics["mean_reward"],
+                    "val_mel_sensitivity": val_metrics["mel_sensitivity"],
+                    "val_refer_rate": val_metrics.get("refer_rate", 0.0),
+                }
+            )
+            score = (val_metrics["mean_reward"], val_metrics["balanced_accuracy"])
+            if best_state is None or score > best_score:
+                best_score = score
+                best_state = deepcopy(q_net.state_dict())
+            if (episode + 1) % 500 == 0:
+                print(
+                    f"seed={seed} ep={episode+1}/{cfg['n_episodes']} "
+                    f"val_R={val_metrics['mean_reward']:.3f} "
+                    f"bacc={val_metrics['balanced_accuracy']:.3f} "
+                    f"refer={val_metrics.get('refer_rate', 0):.3f} eps={epsilon:.3f}"
+                )
+        history.append(row)
+
+    if best_state is not None:
+        q_net.load_state_dict(best_state)
+    return q_net, history, time.time() - t0, float(epsilon)
+
+
+def main(config_path: str) -> None:
+    cfg = yaml.safe_load(Path(config_path).read_text())
+    device = resolve_device(cfg.get("device", "mps"))
+    state_mode = cfg["state_mode"]
+    refer_reward = float(cfg.get("refer_reward", -1.0))
+    use_refer = bool(cfg.get("use_refer", False))
+    reward_table = reward_table_with_refer(refer_reward) if use_refer else DIAGNOSIS_REWARD_TABLE
+
+    if state_mode in ("probs", "probs_only"):
+        cfg = {**cfg, "n_features": 7, "n_classes": 0}
+    elif state_mode in ("probs_unc", "probs_uncertainty"):
+        cfg = {**cfg, "n_features": 9, "n_classes": 0}
+
+    print(
+        f"device={device} state_mode={state_mode} use_refer={use_refer} "
+        f"refer_reward={refer_reward} n_patients={cfg.get('n_patients_per_episode', 1)} "
+        f"td=standard (terminal y=r)"
+    )
+
+    ham = load_oof_bundle("ham")
+    test = load_oof_bundle("isic_test")
+    assert ham.lesion_ids is not None
+    train_idx, val_idx = lesion_level_split(
+        ham.lesion_ids, ham.labels, val_fraction=cfg["val_fraction"], seed=cfg["split_seed"]
+    )
+    ham_states = build_states(ham, state_mode)
+    train_states, train_labels = ham_states[train_idx], ham.labels[train_idx]
+    val_states, val_labels = ham_states[val_idx], ham.labels[val_idx]
+    test_states = build_states(test, state_mode)
+
+    run_root = ROOT / "results" / "raw" / cfg["run_id"]
+    run_root.mkdir(parents=True, exist_ok=True)
+    (run_root / "config.yaml").write_text(Path(config_path).read_text())
+    (run_root / "split.json").write_text(
+        json.dumps(
+            {
+                "split": "lesion_level_GroupShuffleSplit",
+                "split_seed": cfg["split_seed"],
+                "n_train": int(len(train_idx)),
+                "n_val": int(len(val_idx)),
+                "n_test": int(len(test.labels)),
+                "td_target": "standard_terminal_equals_r",
+                "phase1_td": "skin_rl_force_minus_one_on_done",
+                "class_names": CLASS_NAMES,
+            },
+            indent=2,
+        )
+    )
+
+    seed_rows = []
+    for seed in cfg["seeds"]:
+        print(f"\n=== training seed {seed} ===")
+        q_net, history, elapsed, final_eps = train_one_seed(
+            cfg, seed, train_states, train_labels, val_states, val_labels, device, reward_table
+        )
+        seed_dir = run_root / f"seed_{seed}"
+        seed_dir.mkdir(parents=True, exist_ok=True)
+        torch.save(q_net.state_dict(), seed_dir / "q_network.pt")
+        (seed_dir / "history.json").write_text(json.dumps(history, indent=2))
+        val_m = evaluate_predictions(
+            val_labels, predict_greedy(q_net, val_states, device), reward_table=reward_table
+        )
+        test_m = evaluate_predictions(
+            test.labels, predict_greedy(q_net, test_states, device), reward_table=reward_table
+        )
+        row = {"seed": seed, "wall_clock_sec": elapsed, "final_epsilon": final_eps, "val": val_m, "test": test_m}
+        (seed_dir / "metrics.json").write_text(json.dumps(row, indent=2))
+        seed_rows.append(row)
+        print(
+            f"seed={seed} {elapsed/60:.1f} min | test R={test_m['mean_reward']:.3f} "
+            f"bacc={test_m['balanced_accuracy']:.3f} mism={test_m['malignant_mismanagement']:.3f} "
+            f"refer={test_m.get('refer_rate', 0):.3f}"
+        )
+
+    summary = {
+        "run_id": cfg["run_id"],
+        "td_target": "standard_terminal_equals_r",
+        "refer_reward": refer_reward if use_refer else None,
+        "cnn_val": evaluate_classifier(ham.probs[val_idx], val_labels),
+        "cnn_test": evaluate_classifier(test.probs, test.labels),
+        "rl_test_summary": summarize_metrics([r["test"] for r in seed_rows]),
+        "rl_val_summary": summarize_metrics([r["val"] for r in seed_rows]),
+        "seeds": seed_rows,
+        "hardware": {"platform": platform.platform(), "device": str(device)},
+    }
+    (run_root / "summary.json").write_text(json.dumps(summary, indent=2))
+    print("\n=== SUMMARY (test) ===")
+    for k, v in summary["rl_test_summary"].items():
+        print(f"{k}: {v['mean']:.4f} ± {v['std']:.4f}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: python scripts/train_onestep_dqn_v2.py configs/....yaml")
+        sys.exit(1)
+    main(sys.argv[1])
