@@ -4,6 +4,8 @@
   "n_train": 7965,
   "n_val": 2050,
   "n_test": 1511,
+  "td_target": "standard_terminal_equals_r",
+  "phase1_td": "skin_rl_force_minus_one_on_done",
   "class_names": [
     "akiec",
     "bcc",
