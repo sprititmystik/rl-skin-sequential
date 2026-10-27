@@ -212,11 +212,17 @@ def main(config_path: str) -> None:
 
     seed_rows = []
     for seed in cfg["seeds"]:
+        seed_dir = run_root / f"seed_{seed}"
+        # Resume: a seed with a saved checkpoint + metrics is complete; skip it.
+        if (seed_dir / "q_network.pt").exists() and (seed_dir / "metrics.json").exists():
+            row = json.loads((seed_dir / "metrics.json").read_text())
+            seed_rows.append(row)
+            print(f"\n=== seed {seed}: found checkpoint, skipping (test R={row['test']['mean_reward']:.3f}) ===")
+            continue
         print(f"\n=== training seed {seed} ===")
         q_net, history, elapsed, final_eps = train_one_seed(
             cfg, seed, train_states, train_labels, val_states, val_labels, device, reward_table
         )
-        seed_dir = run_root / f"seed_{seed}"
         seed_dir.mkdir(parents=True, exist_ok=True)
         torch.save(q_net.state_dict(), seed_dir / "q_network.pt")
         (seed_dir / "history.json").write_text(json.dumps(history, indent=2))
