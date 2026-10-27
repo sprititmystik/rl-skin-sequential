@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.agents.dqn import QNetwork, ReplayBuffer, select_action, train_dqn_step_standard
+from src.baselines.expected_cost import expected_reward_predict
 from src.data.ham_features import lesion_level_split, load_oof_bundle
 from src.envs.diagnosis_onestep import OneStepDiagnosisEnv
 from src.evaluation.metrics import evaluate_classifier, evaluate_predictions, summarize_metrics
@@ -145,7 +146,7 @@ def train_one_seed(cfg, seed, train_states, train_labels, val_states, val_labels
             if best_state is None or score > best_score:
                 best_score = score
                 best_state = deepcopy(q_net.state_dict())
-            if (episode + 1) % 500 == 0:
+            if (episode + 1) % max(val_every, 500) == 0:
                 print(
                     f"seed={seed} ep={episode+1}/{cfg['n_episodes']} "
                     f"val_R={val_metrics['mean_reward']:.3f} "
@@ -172,14 +173,15 @@ def main(config_path: str) -> None:
     elif state_mode in ("probs_unc", "probs_uncertainty"):
         cfg = {**cfg, "n_features": 9, "n_classes": 0}
 
+    features_source = cfg.get("features_source", "oof")
     print(
         f"device={device} state_mode={state_mode} use_refer={use_refer} "
         f"refer_reward={refer_reward} n_patients={cfg.get('n_patients_per_episode', 1)} "
-        f"td=standard (terminal y=r)"
+        f"features={features_source} td=standard (terminal y=r)"
     )
 
-    ham = load_oof_bundle("ham")
-    test = load_oof_bundle("isic_test")
+    ham = load_oof_bundle("ham", source=features_source)
+    test = load_oof_bundle("isic_test", source=features_source)
     assert ham.lesion_ids is not None
     train_idx, val_idx = lesion_level_split(
         ham.lesion_ids, ham.labels, val_fraction=cfg["val_fraction"], seed=cfg["split_seed"]
@@ -233,14 +235,28 @@ def main(config_path: str) -> None:
             f"refer={test_m.get('refer_rate', 0):.3f}"
         )
 
+    # Sanity gate: HAM-val mean R of DQN vs expected-reward rule on the same probs
+    exp_val_pred = expected_reward_predict(ham.probs[val_idx], table=reward_table[:, :7])
+    exp_val = evaluate_predictions(val_labels, exp_val_pred, reward_table=reward_table)
+    rl_val_summary = summarize_metrics([r["val"] for r in seed_rows])
+    gate_margin = float(cfg.get("sanity_gate_margin", 0.02))
+    gate_pass = bool(rl_val_summary["mean_reward"]["mean"] >= exp_val["mean_reward"] - gate_margin)
+
     summary = {
         "run_id": cfg["run_id"],
         "td_target": "standard_terminal_equals_r",
+        "features_source": features_source,
         "refer_reward": refer_reward if use_refer else None,
         "cnn_val": evaluate_classifier(ham.probs[val_idx], val_labels),
         "cnn_test": evaluate_classifier(test.probs, test.labels),
         "rl_test_summary": summarize_metrics([r["test"] for r in seed_rows]),
-        "rl_val_summary": summarize_metrics([r["val"] for r in seed_rows]),
+        "rl_val_summary": rl_val_summary,
+        "sanity_gate": {
+            "expected_reward_val_mean_reward": exp_val["mean_reward"],
+            "dqn_val_mean_reward_mean": rl_val_summary["mean_reward"]["mean"],
+            "margin": gate_margin,
+            "pass": gate_pass,
+        },
         "seeds": seed_rows,
         "hardware": {"platform": platform.platform(), "device": str(device)},
     }
@@ -248,6 +264,11 @@ def main(config_path: str) -> None:
     print("\n=== SUMMARY (test) ===")
     for k, v in summary["rl_test_summary"].items():
         print(f"{k}: {v['mean']:.4f} ± {v['std']:.4f}")
+    print(
+        f"SANITY GATE: DQN val R {rl_val_summary['mean_reward']['mean']:.3f} vs "
+        f"expected-reward val R {exp_val['mean_reward']:.3f} (margin {gate_margin}) → "
+        f"{'PASS' if gate_pass else 'FAIL'}"
+    )
 
 
 if __name__ == "__main__":
