@@ -116,10 +116,11 @@ def load_oof_bundle(
     split: str = "ham",
     features_dir: Path | None = None,
     metadata_path: Path | None = None,
+    source: str = "oof",
 ) -> OOFBundle:
-    """Load `features/oof/{ham,isic_test}/bundle.npz` written by Phase 3a infer."""
+    """Load `features/{source}/{ham,isic_test}/bundle.npz` (source: oof | oof_cal)."""
     root = _project_root()
-    features_dir = Path(features_dir or root / "features" / "oof")
+    features_dir = Path(features_dir or root / "features" / source)
     path = features_dir / ("ham" if split == "ham" else "isic_test") / "bundle.npz"
     z = np.load(path, allow_pickle=False)
     image_ids = z["image_ids"].astype(str)

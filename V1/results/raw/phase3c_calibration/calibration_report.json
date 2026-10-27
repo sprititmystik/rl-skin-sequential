@@ -1,0 +1,294 @@
+{
+  "split_seed": 111,
+  "prior_rl_train": {
+    "akiec": 0.03301946013810421,
+    "bcc": 0.051349654739485245,
+    "bkl": 0.11035781544256121,
+    "df": 0.010671688637790333,
+    "mel": 0.1096045197740113,
+    "nv": 0.6699309478970495,
+    "vasc": 0.015065913370998116
+  },
+  "temperature": 1.2083749454181887,
+  "n_train": 7965,
+  "n_val": 2050,
+  "stages": {
+    "raw": {
+      "ham_val": {
+        "nll": 0.7316952347755432,
+        "ece15": 0.07124124423759742,
+        "per_class": [
+          {
+            "class": 0,
+            "mean_pred_prob": 0.05668496748123652,
+            "observed_freq": 0.03121951219512195
+          },
+          {
+            "class": 1,
+            "mean_pred_prob": 0.07857625786408946,
+            "observed_freq": 0.05121951219512195
+          },
+          {
+            "class": 2,
+            "mean_pred_prob": 0.11546975410448551,
+            "observed_freq": 0.1073170731707317
+          },
+          {
+            "class": 3,
+            "mean_pred_prob": 0.033389004282504624,
+            "observed_freq": 0.014634146341463415
+          },
+          {
+            "class": 4,
+            "mean_pred_prob": 0.19742512290566888,
+            "observed_freq": 0.11707317073170732
+          },
+          {
+            "class": 5,
+            "mean_pred_prob": 0.4990067762597015,
+            "observed_freq": 0.6678048780487805
+          },
+          {
+            "class": 6,
+            "mean_pred_prob": 0.019448117174155607,
+            "observed_freq": 0.010731707317073172
+          }
+        ],
+        "argmax_bacc": 0.738024874270048
+      },
+      "isic_test": {
+        "nll": 0.6336811184883118,
+        "ece15": 0.025600498023213004,
+        "per_class": [
+          {
+            "class": 0,
+            "mean_pred_prob": 0.06025669796337917,
+            "observed_freq": 0.028457974851091992
+          },
+          {
+            "class": 1,
+            "mean_pred_prob": 0.08226827954869617,
+            "observed_freq": 0.06154864328259431
+          },
+          {
+            "class": 2,
+            "mean_pred_prob": 0.14514132004383484,
+            "observed_freq": 0.14361350099272005
+          },
+          {
+            "class": 3,
+            "mean_pred_prob": 0.04561472258545356,
+            "observed_freq": 0.02911978821972204
+          },
+          {
+            "class": 4,
+            "mean_pred_prob": 0.19662890021032406,
+            "observed_freq": 0.11317008603573792
+          },
+          {
+            "class": 5,
+            "mean_pred_prob": 0.44335139923130834,
+            "observed_freq": 0.600926538716082
+          },
+          {
+            "class": 6,
+            "mean_pred_prob": 0.02673868248298701,
+            "observed_freq": 0.02316346790205162
+          }
+        ],
+        "argmax_bacc": 0.7702373469576453
+      },
+      "ham_train": {
+        "nll": 0.7188430428504944,
+        "ece15": 0.07783578726119844
+      }
+    },
+    "prior_corrected": {
+      "ham_val": {
+        "nll": 0.5449321092789827,
+        "ece15": 0.024550235017536358,
+        "per_class": [
+          {
+            "class": 0,
+            "mean_pred_prob": 0.027981979941078417,
+            "observed_freq": 0.03121951219512195
+          },
+          {
+            "class": 1,
+            "mean_pred_prob": 0.055182277501241765,
+            "observed_freq": 0.05121951219512195
+          },
+          {
+            "class": 2,
+            "mean_pred_prob": 0.0949894718622726,
+            "observed_freq": 0.1073170731707317
+          },
+          {
+            "class": 3,
+            "mean_pred_prob": 0.010068815454634672,
+            "observed_freq": 0.014634146341463415
+          },
+          {
+            "class": 4,
+            "mean_pred_prob": 0.12108703508579659,
+            "observed_freq": 0.11707317073170732
+          },
+          {
+            "class": 5,
+            "mean_pred_prob": 0.6798277516545665,
+            "observed_freq": 0.6678048780487805
+          },
+          {
+            "class": 6,
+            "mean_pred_prob": 0.010862668500409388,
+            "observed_freq": 0.010731707317073172
+          }
+        ],
+        "argmax_bacc": 0.6411339745075265
+      },
+      "isic_test": {
+        "nll": 0.5335185565489093,
+        "ece15": 0.027248557753701278,
+        "per_class": [
+          {
+            "class": 0,
+            "mean_pred_prob": 0.028957351388303097,
+            "observed_freq": 0.028457974851091992
+          },
+          {
+            "class": 1,
+            "mean_pred_prob": 0.058954506643508785,
+            "observed_freq": 0.06154864328259431
+          },
+          {
+            "class": 2,
+            "mean_pred_prob": 0.11528128814814026,
+            "observed_freq": 0.14361350099272005
+          },
+          {
+            "class": 3,
+            "mean_pred_prob": 0.012959790001263469,
+            "observed_freq": 0.02911978821972204
+          },
+          {
+            "class": 4,
+            "mean_pred_prob": 0.11907190956424676,
+            "observed_freq": 0.11317008603573792
+          },
+          {
+            "class": 5,
+            "mean_pred_prob": 0.6535257295291648,
+            "observed_freq": 0.600926538716082
+          },
+          {
+            "class": 6,
+            "mean_pred_prob": 0.011249424725372879,
+            "observed_freq": 0.02316346790205162
+          }
+        ],
+        "argmax_bacc": 0.6356538325615657
+      },
+      "ham_train": {
+        "nll": 0.5193480335343031,
+        "ece15": 0.024665116687977287
+      }
+    },
+    "prior_plus_temperature": {
+      "ham_val": {
+        "nll": 0.5337360940377585,
+        "ece15": 0.023882960833176477,
+        "per_class": [
+          {
+            "class": 0,
+            "mean_pred_prob": 0.029533228342166304,
+            "observed_freq": 0.03121951219512195
+          },
+          {
+            "class": 1,
+            "mean_pred_prob": 0.05535857533492191,
+            "observed_freq": 0.05121951219512195
+          },
+          {
+            "class": 2,
+            "mean_pred_prob": 0.09697958975264266,
+            "observed_freq": 0.1073170731707317
+          },
+          {
+            "class": 3,
+            "mean_pred_prob": 0.011013201705198691,
+            "observed_freq": 0.014634146341463415
+          },
+          {
+            "class": 4,
+            "mean_pred_prob": 0.1291697794216628,
+            "observed_freq": 0.11707317073170732
+          },
+          {
+            "class": 5,
+            "mean_pred_prob": 0.6666549013254205,
+            "observed_freq": 0.6678048780487805
+          },
+          {
+            "class": 6,
+            "mean_pred_prob": 0.011290724117987108,
+            "observed_freq": 0.010731707317073172
+          }
+        ],
+        "argmax_bacc": 0.6411339745075265
+      },
+      "isic_test": {
+        "nll": 0.544121015595979,
+        "ece15": 0.05970417460069666,
+        "per_class": [
+          {
+            "class": 0,
+            "mean_pred_prob": 0.031364230337658214,
+            "observed_freq": 0.028457974851091992
+          },
+          {
+            "class": 1,
+            "mean_pred_prob": 0.05861349104907711,
+            "observed_freq": 0.06154864328259431
+          },
+          {
+            "class": 2,
+            "mean_pred_prob": 0.1188168048080353,
+            "observed_freq": 0.14361350099272005
+          },
+          {
+            "class": 3,
+            "mean_pred_prob": 0.01423355230066064,
+            "observed_freq": 0.02911978821972204
+          },
+          {
+            "class": 4,
+            "mean_pred_prob": 0.12911618154213986,
+            "observed_freq": 0.11317008603573792
+          },
+          {
+            "class": 5,
+            "mean_pred_prob": 0.6360610885865857,
+            "observed_freq": 0.600926538716082
+          },
+          {
+            "class": 6,
+            "mean_pred_prob": 0.011794651375843197,
+            "observed_freq": 0.02316346790205162
+          }
+        ],
+        "argmax_bacc": 0.6356538325615657
+      },
+      "ham_train": {
+        "nll": 0.5108420397186563,
+        "ece15": 0.013716123540149375
+      }
+    }
+  },
+  "standardisation": {
+    "entropy_mean": 0.5108417873780419,
+    "entropy_sd": 0.46946713402059226,
+    "mi_mean": 0.005334902089089155,
+    "mi_sd": 0.005223449319601059,
+    "note": "train-split (lesion-level, seed 111) statistics applied to val and ISIC"
+  }
+}
