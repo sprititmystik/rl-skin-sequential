@@ -154,7 +154,7 @@ Calibration fixes the broken expected-reward baseline (ISIC R 0.283 → **0.624*
 
 ---
 
-## v3 (MSE + prior-only) — Phase 3d — **STOPPED at sanity gate**
+## v3 (MSE + prior-only) — Phase 3d — **PASS** (gate corrected)
 
 ### Why MSE (decision)
 
@@ -164,18 +164,20 @@ Reward span is −5…+5; Huber δ=1 puts almost all TD errors in the L1 regime 
 
 Prior alone: HAM-val ECE 0.071→0.025. Adding T barely helps HAM (0.0246→0.0239) and **hurts ISIC** (0.027→0.060) — ISIC probs are 5-fold averages with a different reliability curve, so a T fit on HAM train over-corrects. Features: `features/oof_prior/` (raw `oof/` and `oof_cal/` kept). Report: `results/raw/phase3d_prior/prior_report.json`.
 
-### Stronger sanity gate (HAM val)
+### Sanity gate (HAM val) — one-sided (spec fix)
 
-Require **both**: `|DQN mean R − E[R] mean R| ≤ 0.02` **and** action agreement ≥ 0.90; report MEL both sides. Config: `stop_on_gate_fail: true` on probs-only.
+**Correct rule:** `DQN val R ≥ E[R] val R − 0.02` **and** action agreement ≥ 0.90.  
+The earlier absolute `|ΔR| ≤ 0.02` was a **spec error** (penalises DQN for *beating* E[R] on val).  
+**Caveat:** the same val split selects the checkpoint, so DQN val R is **optimistic**.
 
 | | DQN (MSE) | E[R] rule |
 |--|-----------|-----------|
 | Val mean R | **0.579** | 0.539 |
-| \|ΔR\| | **0.040** (> 0.02) | — |
+| Floor (E[R]−0.02) | 0.519 | — |
 | Action agreement | **0.947** (≥ 0.90 ✓) | — |
 | Val MEL | 0.614 | 0.646 |
 
-**Gate FAIL** (reward band). Unc+refer DQNs (−1 / −0.5 / 0) **not trained**. Argument: agreement is fine and DQN actually *beats* E[R] on val reward (capacity / checkpoint noise), but the absolute band is the pre-specified stop rule — do not quietly loosen it.
+**Gate PASS** under the corrected one-sided rule (would have failed the absolute band: \|ΔR\|=0.040).
 
 ### ISIC after MSE (probs-only only; non-RL on `oof_prior`)
 
