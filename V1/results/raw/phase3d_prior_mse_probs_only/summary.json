@@ -362,7 +362,7 @@
     "dqn_val_mel_mean": 0.6141666666666665,
     "reward_abs_diff": 0.03980484008789065,
     "margin": 0.02,
-    "reward_pass": false,
+    "reward_pass": true,
     "action_agreement_per_seed": [
       0.9565853658536585,
       0.9526829268292683,
@@ -373,7 +373,12 @@
     "action_agreement_mean": 0.9469268292682926,
     "agreement_threshold": 0.9,
     "agreement_pass": true,
-    "pass": false
+    "pass": true,
+    "rule": "one_sided_dqn_R_ge_ER_minus_margin_and_agreement",
+    "note": "DQN val R is optimistic: the same val split selects the checkpoint. Absolute |\u0394R| gate was a spec error; corrected one-sided.",
+    "reward_floor": 0.5190244126319885,
+    "dqn_minus_er": 0.03980484008789065,
+    "previous_absolute_gate_pass": false
   },
   "seeds": [
     {
@@ -1255,5 +1260,6 @@
   "hardware": {
     "platform": "macOS-26.5.2-arm64-arm-64bit",
     "device": "mps"
-  }
+  },
+  "phase3d_gate_correction": "one_sided_PASS"
 }

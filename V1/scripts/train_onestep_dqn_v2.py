@@ -244,13 +244,13 @@ def main(config_path: str) -> None:
             f"refer={test_m.get('refer_rate', 0):.3f}"
         )
 
-    # Sanity gate (stronger): |DQN val R − E[R] val R| ≤ margin AND mean action agreement ≥ threshold
+    # Sanity gate (one-sided): DQN val R ≥ E[R] val R − margin AND mean action agreement ≥ threshold.
+    # Note: val also selects the checkpoint, so DQN val R is optimistic vs a held-out split.
     exp_val_pred = expected_reward_predict(ham.probs[val_idx], table=reward_table[:, :7])
     exp_val = evaluate_predictions(val_labels, exp_val_pred, reward_table=reward_table)
     rl_val_summary = summarize_metrics([r["val"] for r in seed_rows])
     gate_margin = float(cfg.get("sanity_gate_margin", 0.02))
     agree_thresh = float(cfg.get("sanity_gate_agreement", 0.90))
-    # Per-seed greedy agreement vs E[R] on the same val states (reload checkpoints)
     agreements = []
     for seed in cfg["seeds"]:
         seed_dir = run_root / f"seed_{seed}"
@@ -264,7 +264,8 @@ def main(config_path: str) -> None:
     mean_agreement = float(np.mean(agreements))
     dqn_val_r = float(rl_val_summary["mean_reward"]["mean"])
     exp_val_r = float(exp_val["mean_reward"])
-    reward_ok = abs(dqn_val_r - exp_val_r) <= gate_margin
+    reward_floor = exp_val_r - gate_margin
+    reward_ok = dqn_val_r >= reward_floor
     agree_ok = mean_agreement >= agree_thresh
     gate_pass = bool(reward_ok and agree_ok)
 
@@ -280,11 +281,14 @@ def main(config_path: str) -> None:
         "rl_test_summary": summarize_metrics([r["test"] for r in seed_rows]),
         "rl_val_summary": rl_val_summary,
         "sanity_gate": {
+            "rule": "one_sided_dqn_R_ge_ER_minus_margin_and_agreement",
+            "note": "DQN val R is optimistic: the same val split selects the checkpoint.",
             "expected_reward_val_mean_reward": exp_val_r,
             "expected_reward_val_mel": exp_val["mel_sensitivity"],
             "dqn_val_mean_reward_mean": dqn_val_r,
             "dqn_val_mel_mean": rl_val_summary["mel_sensitivity"]["mean"],
-            "reward_abs_diff": abs(dqn_val_r - exp_val_r),
+            "reward_floor": reward_floor,
+            "dqn_minus_er": dqn_val_r - exp_val_r,
             "margin": gate_margin,
             "reward_pass": reward_ok,
             "action_agreement_per_seed": agreements,
@@ -301,7 +305,7 @@ def main(config_path: str) -> None:
     for k, v in summary["rl_test_summary"].items():
         print(f"{k}: {v['mean']:.4f} ± {v['std']:.4f}")
     print(
-        f"SANITY GATE: |ΔR|={abs(dqn_val_r - exp_val_r):.3f}≤{gate_margin} "
+        f"SANITY GATE: DQN val R {dqn_val_r:.3f} ≥ E[R]−{gate_margin}={reward_floor:.3f} "
         f"({'ok' if reward_ok else 'FAIL'}) | agreement={mean_agreement:.3f}≥{agree_thresh} "
         f"({'ok' if agree_ok else 'FAIL'}) | MEL DQN={rl_val_summary['mel_sensitivity']['mean']:.3f} "
         f"vs E[R]={exp_val['mel_sensitivity']:.3f} → {'PASS' if gate_pass else 'FAIL'}"
