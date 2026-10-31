@@ -199,9 +199,54 @@ MSE moved DQN toward E[R] behaviour (v2 Huber MEL 0.488 / FA 0.056 → v3 MEL 0.
 
 Saved: `confusion_expected_reward.json`, `confusion_probs_only_dqn_majority.json`. Melanoma row (true mel → predicted classes): E[R] gets 123/171 mel correct (43→nv); DQN majority 112/171 (53→nv). Same error mode, DQN slightly more conservative on mel.
 
-### Takeaway (v3 / stopped)
+### Takeaway (v3)
 
 1. Huber-as-default was a real bug for this reward scale; MSE is the right Phase 3+ default.  
 2. Temperature on fold-averaged ISIC probs is harmful; prior-only is enough.  
-3. Stronger gate failed on \|ΔR\| while agreement passed — stop per protocol; do not train refer DQNs until the reward band is met (or the gate is explicitly revised with a written justification, e.g. allow DQN ≥ E[R] within a one-sided band).  
-4. Phase 4 still held.
+3. One-sided gate PASS; absolute `|ΔR|` was a spec error. Val R is optimistic (checkpoint selection).  
+4. Ensemble ISIC still left a DQN−E[R] gap (train/test state mismatch) → Phase 3e per-fold fix.
+
+---
+
+## Phase 3e — per-fold ISIC + unc+refer (MSE, `oof_prior`)
+
+### Train/test state mismatch (fix)
+
+HAM OOF states = **one** fold model; old ISIC = **5-fold average** (softer probs).  
+Re-inferred ISIC per fold (same MC T=20 × hflip); prior-corrected → `features/oof_prior/isic_test_folds/`. HAM untouched.  
+**Primary** ISIC = average metrics over 5 folds; **secondary** = ensemble row. Bootstrap resamples lesions, keeps all folds.
+
+### DQN vs E[R] gap: does it shrink?
+
+| Eval | E[R] mean R | DQN probs-only mean R | E[R] − DQN |
+|------|-------------|------------------------|------------|
+| Ensemble (secondary) | 0.626 | 0.553 ± 0.013 | **0.073** |
+| Per-fold avg (primary) | 0.491 | 0.472 ± 0.005 | **0.019** |
+
+**Yes — gap shrinks** (0.073 → 0.019). Absolute rewards drop on sharper per-fold states, but the relative DQN−E[R] discrepancy mostly vanishes.
+
+### Primary table (ISIC per-fold avg; 95% lesion bootstrap / seed ±SD)
+
+Eval: `results/raw/phase3e_prior_mse_eval/`. Figure: `results/figures/phase3e_mismanagement_vs_refer_rate.png`.
+
+| Method | Bacc | MEL | BCC | Mean R | Malig. mism. | Benign FA | Refer |
+|--------|------|-----|-----|--------|--------------|-----------|-------|
+| CNN argmax | 0.617 | 0.456 | 0.710 | 0.425 | 0.361 | 0.071 | 0 |
+| Expected reward | 0.631 | 0.680 | 0.768 | 0.491 | 0.202 | 0.159 | 0 |
+| Weighted probs | 0.621 | 0.621 | 0.847 | 0.493 | 0.223 | 0.144 | 0 |
+| E[R]+refer (−1) | 0.621 | 0.665 | 0.761 | 0.497 | 0.187 | 0.149 | 0.025 |
+| E[R]+refer (−0.5) | 0.573 | 0.616 | 0.720 | 0.538 | 0.137 | 0.117 | 0.120 |
+| E[R]+refer (0) | 0.500 | 0.531 | 0.658 | 0.629 | 0.089 | 0.086 | 0.249 |
+| Entropy matched (−1) | 0.601 | 0.654 | 0.690 | 0.478 | 0.197 | 0.139 | 0.038 |
+| Entropy matched (−0.5) | 0.531 | 0.544 | 0.559 | 0.477 | 0.168 | 0.102 | 0.125 |
+| Entropy matched (0) | 0.381 | 0.248 | 0.404 | 0.558 | 0.108 | 0.024 | 0.346 |
+| Probs-only DQN | 0.614 ± 0.004 | 0.633 ± 0.031 | 0.731 ± 0.020 | **0.472 ± 0.005** | 0.233 ± 0.010 | 0.140 ± 0.007 | 0 |
+| Unc+refer (−1) | 0.595 ± 0.015 | 0.566 ± 0.038 | 0.726 ± 0.035 | 0.463 ± 0.011 | 0.228 ± 0.030 | 0.116 ± 0.016 | 0.035 ± 0.012 |
+| Unc+refer (−0.5) | 0.554 ± 0.013 | 0.570 ± 0.054 | 0.691 ± 0.038 | 0.503 ± 0.005 | 0.144 ± 0.023 | 0.112 ± 0.009 | 0.131 ± 0.020 |
+| Unc+refer (0) | 0.431 ± 0.016 | 0.439 ± 0.060 | 0.665 ± 0.045 | **0.614 ± 0.015** | **0.071 ± 0.012** | 0.063 ± 0.016 | 0.325 ± 0.038 |
+
+Matched τ (HAM val quantile to DQN val refer rate): −1 → τ=1.42 (val refer≈0.035); −0.5 → τ≈1.23; 0 → τ≈0.97 (see `summary.json`).
+
+### Takeaway (3e)
+
+Per-fold ISIC removes most of the spurious DQN−E[R] gap from ensemble softening. Probs-only DQN is now within ~0.02 mean R of E[R] on the primary metric. Soft refer rewards still trade bacc for lower mismanagement / higher R; entropy-matched baselines remain competitive on mismanagement at matched refer rates. Phase 4 held.

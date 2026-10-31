@@ -1,0 +1,1896 @@
+{
+  "features": "oof_prior",
+  "loss": "mse",
+  "isic_eval": "primary=per_fold_average; secondary=ensemble",
+  "n_folds": 5,
+  "weight_tuning": {
+    "n_configurations": 10125,
+    "best_weights": {
+      "akiec": 0.5,
+      "bcc": 2.0,
+      "bkl": 0.5,
+      "df": 0.5,
+      "mel": 1.0,
+      "nv": 0.5,
+      "vasc": 0.5
+    },
+    "val_mean_reward": 0.5526829361915588
+  },
+  "rl_val_refer_rate": {
+    "probs_only": 0.0,
+    "rm1": 0.03209756097560976,
+    "rm0p5": 0.11590243902439024,
+    "r0": 0.29775609756097565
+  },
+  "matched_entropy_baselines": {
+    "rm1": {
+      "tau": 1.3513696362914107,
+      "target_val_refer_rate": 0.03209756097560976,
+      "achieved_val_refer_rate": 0.03219512195121951
+    },
+    "rm0p5": {
+      "tau": 1.0635606711085248,
+      "target_val_refer_rate": 0.11590243902439024,
+      "achieved_val_refer_rate": 0.11609756097560976
+    },
+    "r0": {
+      "tau": 0.6813549095363152,
+      "target_val_refer_rate": 0.29775609756097565,
+      "achieved_val_refer_rate": 0.29804878048780487
+    }
+  },
+  "tau_sweep_isic_per_fold": [
+    {
+      "tau": 1.7040977695614856e-07,
+      "refer_rate": 0.9996029119788219,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 2.4401348833789134e-05,
+      "refer_rate": 0.9863666446062211,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 8.78959285081522e-05,
+      "refer_rate": 0.971409662475182,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.00019867029770744083,
+      "refer_rate": 0.9557908669755129,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0003202990007101384,
+      "refer_rate": 0.9432164129715421,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0005448808027204458,
+      "refer_rate": 0.9268034414295169,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0008165853559374967,
+      "refer_rate": 0.9126406353408341,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0011731808028101005,
+      "refer_rate": 0.9007279947054931,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0016475543350896844,
+      "refer_rate": 0.8878888153540702,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0021958518272100045,
+      "refer_rate": 0.8749172733289212,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0033231790046902147,
+      "refer_rate": 0.8559894109861019,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.005032489192466867,
+      "refer_rate": 0.8373262739907347,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.006756976131444511,
+      "refer_rate": 0.8210456651224355,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.008647036288470277,
+      "refer_rate": 0.8082064857710126,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.01155153231651096,
+      "refer_rate": 0.7925876902713436,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.016872611700446676,
+      "refer_rate": 0.7743216412971543,
+      "malignant_mismanagement": 0.0006514657980456026
+    },
+    {
+      "tau": 0.023249968533293648,
+      "refer_rate": 0.7602911978821972,
+      "malignant_mismanagement": 0.0006514657980456026
+    },
+    {
+      "tau": 0.03112031753405423,
+      "refer_rate": 0.7442753143613501,
+      "malignant_mismanagement": 0.0006514657980456026
+    },
+    {
+      "tau": 0.03989631002535254,
+      "refer_rate": 0.7323626737260093,
+      "malignant_mismanagement": 0.0006514657980456026
+    },
+    {
+      "tau": 0.056922575156820025,
+      "refer_rate": 0.7091992058239576,
+      "malignant_mismanagement": 0.0026058631921824105
+    },
+    {
+      "tau": 0.0724348829737154,
+      "refer_rate": 0.6962276637988087,
+      "malignant_mismanagement": 0.004560260586319218
+    },
+    {
+      "tau": 0.09180277744276542,
+      "refer_rate": 0.6796823295830576,
+      "malignant_mismanagement": 0.008469055374592836
+    },
+    {
+      "tau": 0.11626128078997137,
+      "refer_rate": 0.6606221045665122,
+      "malignant_mismanagement": 0.010423452768729642
+    },
+    {
+      "tau": 0.14152804074600606,
+      "refer_rate": 0.6446062210456651,
+      "malignant_mismanagement": 0.012377850162866449
+    },
+    {
+      "tau": 0.16659527614763228,
+      "refer_rate": 0.6264725347452019,
+      "malignant_mismanagement": 0.01693811074918567
+    },
+    {
+      "tau": 0.19927576453251344,
+      "refer_rate": 0.6097948378557247,
+      "malignant_mismanagement": 0.020195439739413682
+    },
+    {
+      "tau": 0.2180081406058901,
+      "refer_rate": 0.5978821972203839,
+      "malignant_mismanagement": 0.02084690553745928
+    },
+    {
+      "tau": 0.2462612922716949,
+      "refer_rate": 0.5834546657842489,
+      "malignant_mismanagement": 0.026058631921824105
+    },
+    {
+      "tau": 0.2702872105937893,
+      "refer_rate": 0.57114493712773,
+      "malignant_mismanagement": 0.028013029315960912
+    },
+    {
+      "tau": 0.3048857592793844,
+      "refer_rate": 0.5542025148908009,
+      "malignant_mismanagement": 0.03192182410423453
+    },
+    {
+      "tau": 0.33905026441408415,
+      "refer_rate": 0.5362011912640636,
+      "malignant_mismanagement": 0.04104234527687296
+    },
+    {
+      "tau": 0.36990954916305463,
+      "refer_rate": 0.5207147584381204,
+      "malignant_mismanagement": 0.044951140065146576
+    },
+    {
+      "tau": 0.39945151436530935,
+      "refer_rate": 0.5052283256121772,
+      "malignant_mismanagement": 0.046905537459283386
+    },
+    {
+      "tau": 0.4244260814119193,
+      "refer_rate": 0.49119788219722044,
+      "malignant_mismanagement": 0.050814332247557006
+    },
+    {
+      "tau": 0.45587878191774156,
+      "refer_rate": 0.47716743878226336,
+      "malignant_mismanagement": 0.057980456026058634
+    },
+    {
+      "tau": 0.485556085253671,
+      "refer_rate": 0.4618133686300464,
+      "malignant_mismanagement": 0.061889250814332254
+    },
+    {
+      "tau": 0.5218351627487248,
+      "refer_rate": 0.44076770350761085,
+      "malignant_mismanagement": 0.06905537459283388
+    },
+    {
+      "tau": 0.5489357420923342,
+      "refer_rate": 0.42594308405029785,
+      "malignant_mismanagement": 0.07491856677524429
+    },
+    {
+      "tau": 0.5774232852782233,
+      "refer_rate": 0.4097948378557247,
+      "malignant_mismanagement": 0.08469055374592833
+    },
+    {
+      "tau": 0.6135474331429449,
+      "refer_rate": 0.3888815354070152,
+      "malignant_mismanagement": 0.09446254071661238
+    },
+    {
+      "tau": 0.6402246983576629,
+      "refer_rate": 0.37246856386499005,
+      "malignant_mismanagement": 0.098371335504886
+    },
+    {
+      "tau": 0.6667989168348959,
+      "refer_rate": 0.35565850430178686,
+      "malignant_mismanagement": 0.10618892508143322
+    },
+    {
+      "tau": 0.6914239055180954,
+      "refer_rate": 0.33726009265387163,
+      "malignant_mismanagement": 0.11009771986970684
+    },
+    {
+      "tau": 0.7123651248832883,
+      "refer_rate": 0.3175380542686962,
+      "malignant_mismanagement": 0.11270358306188925
+    },
+    {
+      "tau": 0.7357515993684025,
+      "refer_rate": 0.2987425545996029,
+      "malignant_mismanagement": 0.11791530944625409
+    },
+    {
+      "tau": 0.7727661527819553,
+      "refer_rate": 0.2722700198544011,
+      "malignant_mismanagement": 0.12638436482084692
+    },
+    {
+      "tau": 0.7988747162333991,
+      "refer_rate": 0.25479814692256786,
+      "malignant_mismanagement": 0.1342019543973941
+    },
+    {
+      "tau": 0.8493827322468921,
+      "refer_rate": 0.22951687624090006,
+      "malignant_mismanagement": 0.13941368078175892
+    },
+    {
+      "tau": 0.879512033696902,
+      "refer_rate": 0.21323626737260087,
+      "malignant_mismanagement": 0.14136807817589575
+    },
+    {
+      "tau": 0.9346140357619624,
+      "refer_rate": 0.18517538054268695,
+      "malignant_mismanagement": 0.14853420195439737
+    },
+    {
+      "tau": 0.9795050960476114,
+      "refer_rate": 0.16267372600926538,
+      "malignant_mismanagement": 0.1543973941368078
+    },
+    {
+      "tau": 1.0190560315120016,
+      "refer_rate": 0.14427531436135008,
+      "malignant_mismanagement": 0.16221498371335502
+    },
+    {
+      "tau": 1.0527349542116715,
+      "refer_rate": 0.12918596955658504,
+      "malignant_mismanagement": 0.16742671009771987
+    },
+    {
+      "tau": 1.0964067848577337,
+      "refer_rate": 0.11025810721376572,
+      "malignant_mismanagement": 0.1745928338762215
+    },
+    {
+      "tau": 1.1322691477274491,
+      "refer_rate": 0.09649238914626075,
+      "malignant_mismanagement": 0.1785016286644951
+    },
+    {
+      "tau": 1.1967464513495816,
+      "refer_rate": 0.07518199867637325,
+      "malignant_mismanagement": 0.18566775244299674
+    },
+    {
+      "tau": 1.2750735644647628,
+      "refer_rate": 0.054136333553937786,
+      "malignant_mismanagement": 0.19218241042345277
+    },
+    {
+      "tau": 1.3377059085833818,
+      "refer_rate": 0.04050297816015883,
+      "malignant_mismanagement": 0.19674267100977197
+    },
+    {
+      "tau": 1.4469376709299562,
+      "refer_rate": 0.02157511581733951,
+      "malignant_mismanagement": 0.2013029315960912
+    },
+    {
+      "tau": 1.6407566319704057,
+      "refer_rate": 0.0018530774321641296,
+      "malignant_mismanagement": 0.20195439739413681
+    }
+  ],
+  "deterministic_primary": {
+    "point": {
+      "cnn_argmax": {
+        "balanced_accuracy": 0.6174822541355282,
+        "mel_sensitivity": 0.45614035087719296,
+        "bcc_sensitivity": 0.7096774193548387,
+        "mean_reward": 0.42514890134334565,
+        "malignant_mismanagement": 0.36091205211726385,
+        "benign_false_alarm": 0.07142857142857142,
+        "refer_rate": 0.0
+      },
+      "expected_reward": {
+        "balanced_accuracy": 0.6314858720637182,
+        "mel_sensitivity": 0.67953216374269,
+        "bcc_sensitivity": 0.767741935483871,
+        "mean_reward": 0.49119787812232973,
+        "malignant_mismanagement": 0.20195439739413681,
+        "benign_false_alarm": 0.15913621262458472,
+        "refer_rate": 0.0
+      },
+      "weighted_probs": {
+        "balanced_accuracy": 0.6209591209284799,
+        "mel_sensitivity": 0.6210526315789473,
+        "bcc_sensitivity": 0.8473118279569892,
+        "mean_reward": 0.49344804883003235,
+        "malignant_mismanagement": 0.2228013029315961,
+        "benign_false_alarm": 0.1440199335548173,
+        "refer_rate": 0.0
+      },
+      "expected_reward_refer_rm1": {
+        "balanced_accuracy": 0.6207350145176067,
+        "mel_sensitivity": 0.6654970760233918,
+        "bcc_sensitivity": 0.7612903225806452,
+        "mean_reward": 0.4968894779682159,
+        "malignant_mismanagement": 0.18697068403908795,
+        "benign_false_alarm": 0.1490033222591362,
+        "refer_rate": 0.025148908007941763
+      },
+      "expected_reward_refer_rm0p5": {
+        "balanced_accuracy": 0.5727217596042143,
+        "mel_sensitivity": 0.6163742690058479,
+        "bcc_sensitivity": 0.7204301075268817,
+        "mean_reward": 0.5382528066635132,
+        "malignant_mismanagement": 0.13745928338762217,
+        "benign_false_alarm": 0.117109634551495,
+        "refer_rate": 0.11978821972203839
+      },
+      "expected_reward_refer_r0": {
+        "balanced_accuracy": 0.4998764363958007,
+        "mel_sensitivity": 0.5309941520467836,
+        "bcc_sensitivity": 0.6580645161290323,
+        "mean_reward": 0.6289874196052552,
+        "malignant_mismanagement": 0.08859934853420195,
+        "benign_false_alarm": 0.0862126245847176,
+        "refer_rate": 0.24897418927862341
+      },
+      "entropy_matched_rm1": {
+        "balanced_accuracy": 0.6011684774978616,
+        "mel_sensitivity": 0.6538011695906432,
+        "bcc_sensitivity": 0.6903225806451613,
+        "mean_reward": 0.47809397578239443,
+        "malignant_mismanagement": 0.19739413680781756,
+        "benign_false_alarm": 0.1388704318936877,
+        "refer_rate": 0.03825281270681668
+      },
+      "entropy_matched_rm0p5": {
+        "balanced_accuracy": 0.5307894264831301,
+        "mel_sensitivity": 0.543859649122807,
+        "bcc_sensitivity": 0.5591397849462366,
+        "mean_reward": 0.47696890234947203,
+        "malignant_mismanagement": 0.16807817589576546,
+        "benign_false_alarm": 0.10166112956810631,
+        "refer_rate": 0.12534745201853076
+      },
+      "entropy_matched_r0": {
+        "balanced_accuracy": 0.38135956177661445,
+        "mel_sensitivity": 0.24795321637426904,
+        "bcc_sensitivity": 0.4043010752688172,
+        "mean_reward": 0.5583057641983032,
+        "malignant_mismanagement": 0.10814332247557004,
+        "benign_false_alarm": 0.024086378737541526,
+        "refer_rate": 0.34573130377233624
+      }
+    },
+    "bootstrap_cis": {
+      "cnn_argmax": {
+        "balanced_accuracy": {
+          "estimate": 0.6174822541355282,
+          "ci_low": 0.5836852454268763,
+          "ci_high": 0.6499588932508508
+        },
+        "mel_sensitivity": {
+          "estimate": 0.45614035087719296,
+          "ci_low": 0.40114269480519477,
+          "ci_high": 0.510617523593094
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.7096774193548387,
+          "ci_low": 0.6433716308533102,
+          "ci_high": 0.7739230155564419
+        },
+        "mean_reward": {
+          "estimate": 0.42514890134334565,
+          "ci_low": 0.341889478713274,
+          "ci_high": 0.5028491058945657
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.36091205211726385,
+          "ci_low": 0.3197445501031668,
+          "ci_high": 0.40211612364243937
+        },
+        "benign_false_alarm": {
+          "estimate": 0.07142857142857142,
+          "ci_low": 0.06116573920265781,
+          "ci_high": 0.0821987497516667
+        },
+        "refer_rate": {
+          "estimate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "expected_reward": {
+        "balanced_accuracy": {
+          "estimate": 0.6314858720637182,
+          "ci_low": 0.5985868816927199,
+          "ci_high": 0.6629295890262048
+        },
+        "mel_sensitivity": {
+          "estimate": 0.67953216374269,
+          "ci_low": 0.634473630831643,
+          "ci_high": 0.7231728587634715
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.767741935483871,
+          "ci_low": 0.7034444865479348,
+          "ci_high": 0.8258823529411764
+        },
+        "mean_reward": {
+          "estimate": 0.49119787812232973,
+          "ci_low": 0.40621774062514304,
+          "ci_high": 0.5726042398810387
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.20195439739413681,
+          "ci_low": 0.17187279584639498,
+          "ci_high": 0.23322747014115092
+        },
+        "benign_false_alarm": {
+          "estimate": 0.15913621262458472,
+          "ci_low": 0.143303542505918,
+          "ci_high": 0.1755655766074176
+        },
+        "refer_rate": {
+          "estimate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "weighted_probs": {
+        "balanced_accuracy": {
+          "estimate": 0.6209591209284799,
+          "ci_low": 0.5890855733667095,
+          "ci_high": 0.65296876481743
+        },
+        "mel_sensitivity": {
+          "estimate": 0.6210526315789473,
+          "ci_low": 0.5714246250986582,
+          "ci_high": 0.6675372775372775
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.8473118279569892,
+          "ci_low": 0.7926806684733514,
+          "ci_high": 0.8970992185650012
+        },
+        "mean_reward": {
+          "estimate": 0.49344804883003235,
+          "ci_low": 0.4085572400689125,
+          "ci_high": 0.5748610226809978
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.2228013029315961,
+          "ci_low": 0.1904746691008672,
+          "ci_high": 0.2555582524271845
+        },
+        "benign_false_alarm": {
+          "estimate": 0.1440199335548173,
+          "ci_low": 0.12918674889310564,
+          "ci_high": 0.15940510367265148
+        },
+        "refer_rate": {
+          "estimate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "expected_reward_refer_rm1": {
+        "balanced_accuracy": {
+          "estimate": 0.6207350145176067,
+          "ci_low": 0.587340281599488,
+          "ci_high": 0.653573663389422
+        },
+        "mel_sensitivity": {
+          "estimate": 0.6654970760233918,
+          "ci_low": 0.619535595105673,
+          "ci_high": 0.709640447504303
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.7612903225806452,
+          "ci_low": 0.6979591836734695,
+          "ci_high": 0.8197807637906649
+        },
+        "mean_reward": {
+          "estimate": 0.4968894779682159,
+          "ci_low": 0.4129682295024395,
+          "ci_high": 0.5773725949227809
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.18697068403908795,
+          "ci_low": 0.15799904458598726,
+          "ci_high": 0.21712465333221279
+        },
+        "benign_false_alarm": {
+          "estimate": 0.1490033222591362,
+          "ci_low": 0.13388416225940405,
+          "ci_high": 0.1642031960325114
+        },
+        "refer_rate": {
+          "estimate": 0.025148908007941763,
+          "ci_low": 0.0214427531436135,
+          "ci_high": 0.02938451356717406
+        }
+      },
+      "expected_reward_refer_rm0p5": {
+        "balanced_accuracy": {
+          "estimate": 0.5727217596042143,
+          "ci_low": 0.5409502551184119,
+          "ci_high": 0.6047313415924938
+        },
+        "mel_sensitivity": {
+          "estimate": 0.6163742690058479,
+          "ci_low": 0.5676235168846974,
+          "ci_high": 0.6620340784535158
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.7204301075268817,
+          "ci_low": 0.6539209033262877,
+          "ci_high": 0.7844444444444444
+        },
+        "mean_reward": {
+          "estimate": 0.5382528066635132,
+          "ci_low": 0.46062044754624365,
+          "ci_high": 0.6137011981010437
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.13745928338762217,
+          "ci_low": 0.11013256581824543,
+          "ci_high": 0.16454138557343018
+        },
+        "benign_false_alarm": {
+          "estimate": 0.117109634551495,
+          "ci_low": 0.10441756413624025,
+          "ci_high": 0.1304495222366403
+        },
+        "refer_rate": {
+          "estimate": 0.11978821972203839,
+          "ci_low": 0.11065519523494376,
+          "ci_high": 0.12905691594970217
+        }
+      },
+      "expected_reward_refer_r0": {
+        "balanced_accuracy": {
+          "estimate": 0.4998764363958007,
+          "ci_low": 0.4673176005907639,
+          "ci_high": 0.5320744246749523
+        },
+        "mel_sensitivity": {
+          "estimate": 0.5309941520467836,
+          "ci_low": 0.4774479420572464,
+          "ci_high": 0.5807766272189349
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.6580645161290323,
+          "ci_low": 0.5847582417582418,
+          "ci_high": 0.7270691661279894
+        },
+        "mean_reward": {
+          "estimate": 0.6289874196052552,
+          "ci_low": 0.5589675723016262,
+          "ci_high": 0.6938517588376999
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.08859934853420195,
+          "ci_low": 0.06780736585809857,
+          "ci_high": 0.1096793863099921
+        },
+        "benign_false_alarm": {
+          "estimate": 0.0862126245847176,
+          "ci_low": 0.07544365732040531,
+          "ci_high": 0.09758955965512896
+        },
+        "refer_rate": {
+          "estimate": 0.24897418927862341,
+          "ci_low": 0.23520516214427534,
+          "ci_high": 0.26260754467240244
+        }
+      },
+      "entropy_matched_rm1": {
+        "balanced_accuracy": {
+          "estimate": 0.6011684774978616,
+          "ci_low": 0.568186135621179,
+          "ci_high": 0.6332238889897577
+        },
+        "mel_sensitivity": {
+          "estimate": 0.6538011695906432,
+          "ci_low": 0.6070995475113122,
+          "ci_high": 0.6962215250965249
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.6903225806451613,
+          "ci_low": 0.6197795414462081,
+          "ci_high": 0.7567196753674051
+        },
+        "mean_reward": {
+          "estimate": 0.47809397578239443,
+          "ci_low": 0.3970847178250551,
+          "ci_high": 0.5569887539744377
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.19739413680781756,
+          "ci_low": 0.16666382252559728,
+          "ci_high": 0.22808219178082192
+        },
+        "benign_false_alarm": {
+          "estimate": 0.1388704318936877,
+          "ci_low": 0.12474545454545455,
+          "ci_high": 0.15332487565532998
+        },
+        "refer_rate": {
+          "estimate": 0.03825281270681668,
+          "ci_low": 0.03269358041032429,
+          "ci_high": 0.04434149569821311
+        }
+      },
+      "entropy_matched_rm0p5": {
+        "balanced_accuracy": {
+          "estimate": 0.5307894264831301,
+          "ci_low": 0.49824421186661566,
+          "ci_high": 0.5617540409477862
+        },
+        "mel_sensitivity": {
+          "estimate": 0.543859649122807,
+          "ci_low": 0.4953335373317014,
+          "ci_high": 0.589873417721519
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.5591397849462366,
+          "ci_low": 0.48861671622769753,
+          "ci_high": 0.632559403437816
+        },
+        "mean_reward": {
+          "estimate": 0.47696890234947203,
+          "ci_low": 0.40540867164731026,
+          "ci_high": 0.5467984732985497
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.16807817589576546,
+          "ci_low": 0.13890098255598998,
+          "ci_high": 0.19723631314318982
+        },
+        "benign_false_alarm": {
+          "estimate": 0.10166112956810631,
+          "ci_low": 0.0898682772539447,
+          "ci_high": 0.11321390619934439
+        },
+        "refer_rate": {
+          "estimate": 0.12534745201853076,
+          "ci_low": 0.11422567835870284,
+          "ci_high": 0.13673064195896759
+        }
+      },
+      "entropy_matched_r0": {
+        "balanced_accuracy": {
+          "estimate": 0.38135956177661445,
+          "ci_low": 0.35096753508003997,
+          "ci_high": 0.4100529750707297
+        },
+        "mel_sensitivity": {
+          "estimate": 0.24795321637426904,
+          "ci_low": 0.20232393903560636,
+          "ci_high": 0.29285924369747895
+        },
+        "bcc_sensitivity": {
+          "estimate": 0.4043010752688172,
+          "ci_low": 0.3393827751196172,
+          "ci_high": 0.4712684729064039
+        },
+        "mean_reward": {
+          "estimate": 0.5583057641983032,
+          "ci_low": 0.5060191978514195,
+          "ci_high": 0.6088682949543
+        },
+        "malignant_mismanagement": {
+          "estimate": 0.10814332247557004,
+          "ci_low": 0.08306622760983148,
+          "ci_high": 0.1335386075949367
+        },
+        "benign_false_alarm": {
+          "estimate": 0.024086378737541526,
+          "ci_low": 0.01938599865306778,
+          "ci_high": 0.029204586911167743
+        },
+        "refer_rate": {
+          "estimate": 0.34573130377233624,
+          "ci_low": 0.3275943084050298,
+          "ci_high": 0.3636035737921906
+        }
+      }
+    }
+  },
+  "rl_primary": {
+    "probs_only": {
+      "summary": {
+        "balanced_accuracy": {
+          "mean": 0.6141012717041731,
+          "std": 0.003969125668911701,
+          "values": [
+            0.6098477805616369,
+            0.6130119297461463,
+            0.6126732338733618,
+            0.6205506378863102,
+            0.6144227764534105
+          ]
+        },
+        "mel_sensitivity": {
+          "mean": 0.6332163742690058,
+          "std": 0.03057310836386936,
+          "values": [
+            0.656140350877193,
+            0.6690058479532164,
+            0.6187134502923977,
+            0.591812865497076,
+            0.6304093567251462
+          ]
+        },
+        "bcc_sensitivity": {
+          "mean": 0.7311827956989249,
+          "std": 0.02028813146678839,
+          "values": [
+            0.7118279569892473,
+            0.7225806451612904,
+            0.7204301075268817,
+            0.7634408602150538,
+            0.7376344086021506
+          ]
+        },
+        "mean_reward": {
+          "mean": 0.4724817979335786,
+          "std": 0.004885416625121643,
+          "values": [
+            0.47597618103027345,
+            0.4762408912181854,
+            0.4643282651901245,
+            0.47399072647094725,
+            0.4718729257583618
+          ]
+        },
+        "malignant_mismanagement": {
+          "mean": 0.23270358306188926,
+          "std": 0.009808833897128558,
+          "values": [
+            0.2241042345276873,
+            0.2221498371335505,
+            0.2462540716612378,
+            0.23517915309446255,
+            0.23583061889250817
+          ]
+        },
+        "benign_false_alarm": {
+          "mean": 0.1403654485049834,
+          "std": 0.007410202001061616,
+          "values": [
+            0.14501661129568105,
+            0.15099667774086378,
+            0.13471760797342192,
+            0.13372093023255813,
+            0.13737541528239203
+          ]
+        },
+        "refer_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seeds": [
+        {
+          "balanced_accuracy": 0.6098477805616369,
+          "mel_sensitivity": 0.656140350877193,
+          "bcc_sensitivity": 0.7118279569892473,
+          "mean_reward": 0.47597618103027345,
+          "malignant_mismanagement": 0.2241042345276873,
+          "benign_false_alarm": 0.14501661129568105,
+          "refer_rate": 0.0
+        },
+        {
+          "balanced_accuracy": 0.6130119297461463,
+          "mel_sensitivity": 0.6690058479532164,
+          "bcc_sensitivity": 0.7225806451612904,
+          "mean_reward": 0.4762408912181854,
+          "malignant_mismanagement": 0.2221498371335505,
+          "benign_false_alarm": 0.15099667774086378,
+          "refer_rate": 0.0
+        },
+        {
+          "balanced_accuracy": 0.6126732338733618,
+          "mel_sensitivity": 0.6187134502923977,
+          "bcc_sensitivity": 0.7204301075268817,
+          "mean_reward": 0.4643282651901245,
+          "malignant_mismanagement": 0.2462540716612378,
+          "benign_false_alarm": 0.13471760797342192,
+          "refer_rate": 0.0
+        },
+        {
+          "balanced_accuracy": 0.6205506378863102,
+          "mel_sensitivity": 0.591812865497076,
+          "bcc_sensitivity": 0.7634408602150538,
+          "mean_reward": 0.47399072647094725,
+          "malignant_mismanagement": 0.23517915309446255,
+          "benign_false_alarm": 0.13372093023255813,
+          "refer_rate": 0.0
+        },
+        {
+          "balanced_accuracy": 0.6144227764534105,
+          "mel_sensitivity": 0.6304093567251462,
+          "bcc_sensitivity": 0.7376344086021506,
+          "mean_reward": 0.4718729257583618,
+          "malignant_mismanagement": 0.23583061889250817,
+          "benign_false_alarm": 0.13737541528239203,
+          "refer_rate": 0.0
+        }
+      ]
+    },
+    "rm1": {
+      "summary": {
+        "balanced_accuracy": {
+          "mean": 0.5951167972198554,
+          "std": 0.015103568882772998,
+          "values": [
+            0.5907133826107493,
+            0.6018204276418004,
+            0.5707067472080188,
+            0.6081553379226381,
+            0.6041880907160706
+          ]
+        },
+        "mel_sensitivity": {
+          "mean": 0.5656140350877192,
+          "std": 0.03805755218716581,
+          "values": [
+            0.5649122807017544,
+            0.6187134502923977,
+            0.5660818713450292,
+            0.5111111111111111,
+            0.567251461988304
+          ]
+        },
+        "bcc_sensitivity": {
+          "mean": 0.7260215053763441,
+          "std": 0.0354219074492637,
+          "values": [
+            0.6752688172043011,
+            0.767741935483871,
+            0.7118279569892473,
+            0.7483870967741936,
+            0.7268817204301076
+          ]
+        },
+        "mean_reward": {
+          "mean": 0.46273990988731384,
+          "std": 0.010565407953406575,
+          "values": [
+            0.44513567686080935,
+            0.47068166732788086,
+            0.4640635311603546,
+            0.4626075565814972,
+            0.47121111750602723
+          ]
+        },
+        "malignant_mismanagement": {
+          "mean": 0.2278827361563518,
+          "std": 0.030201605897717577,
+          "values": [
+            0.24039087947882737,
+            0.18566775244299674,
+            0.2469055374592834,
+            0.20781758957654722,
+            0.25863192182410427
+          ]
+        },
+        "benign_false_alarm": {
+          "mean": 0.11627906976744187,
+          "std": 0.01648372944747,
+          "values": [
+            0.11046511627906978,
+            0.1456810631229236,
+            0.1091362126245847,
+            0.10913621262458473,
+            0.1069767441860465
+          ]
+        },
+        "refer_rate": {
+          "mean": 0.03523494374586367,
+          "std": 0.012339367831640755,
+          "values": [
+            0.03494374586366645,
+            0.03745863666446062,
+            0.030575777630708133,
+            0.053606882859033755,
+            0.01958967571144937
+          ]
+        }
+      },
+      "seeds": [
+        {
+          "balanced_accuracy": 0.5907133826107493,
+          "mel_sensitivity": 0.5649122807017544,
+          "bcc_sensitivity": 0.6752688172043011,
+          "mean_reward": 0.44513567686080935,
+          "malignant_mismanagement": 0.24039087947882737,
+          "benign_false_alarm": 0.11046511627906978,
+          "refer_rate": 0.03494374586366645
+        },
+        {
+          "balanced_accuracy": 0.6018204276418004,
+          "mel_sensitivity": 0.6187134502923977,
+          "bcc_sensitivity": 0.767741935483871,
+          "mean_reward": 0.47068166732788086,
+          "malignant_mismanagement": 0.18566775244299674,
+          "benign_false_alarm": 0.1456810631229236,
+          "refer_rate": 0.03745863666446062
+        },
+        {
+          "balanced_accuracy": 0.5707067472080188,
+          "mel_sensitivity": 0.5660818713450292,
+          "bcc_sensitivity": 0.7118279569892473,
+          "mean_reward": 0.4640635311603546,
+          "malignant_mismanagement": 0.2469055374592834,
+          "benign_false_alarm": 0.1091362126245847,
+          "refer_rate": 0.030575777630708133
+        },
+        {
+          "balanced_accuracy": 0.6081553379226381,
+          "mel_sensitivity": 0.5111111111111111,
+          "bcc_sensitivity": 0.7483870967741936,
+          "mean_reward": 0.4626075565814972,
+          "malignant_mismanagement": 0.20781758957654722,
+          "benign_false_alarm": 0.10913621262458473,
+          "refer_rate": 0.053606882859033755
+        },
+        {
+          "balanced_accuracy": 0.6041880907160706,
+          "mel_sensitivity": 0.567251461988304,
+          "bcc_sensitivity": 0.7268817204301076,
+          "mean_reward": 0.47121111750602723,
+          "malignant_mismanagement": 0.25863192182410427,
+          "benign_false_alarm": 0.1069767441860465,
+          "refer_rate": 0.01958967571144937
+        }
+      ]
+    },
+    "rm0p5": {
+      "summary": {
+        "balanced_accuracy": {
+          "mean": 0.554493202173924,
+          "std": 0.012941598918938065,
+          "values": [
+            0.5619175029307442,
+            0.533460548696579,
+            0.5664014604385154,
+            0.5515225556943892,
+            0.5591639431093925
+          ]
+        },
+        "mel_sensitivity": {
+          "mean": 0.5698245614035088,
+          "std": 0.053644572506128446,
+          "values": [
+            0.6175438596491227,
+            0.5847953216374269,
+            0.552046783625731,
+            0.48538011695906436,
+            0.6093567251461989
+          ]
+        },
+        "bcc_sensitivity": {
+          "mean": 0.690752688172043,
+          "std": 0.03775403414817799,
+          "values": [
+            0.632258064516129,
+            0.6903225806451613,
+            0.6989247311827957,
+            0.7376344086021506,
+            0.6946236559139785
+          ]
+        },
+        "mean_reward": {
+          "mean": 0.5030443441867829,
+          "std": 0.004845947941381004,
+          "values": [
+            0.5038385212421417,
+            0.5006618142127991,
+            0.5037723302841186,
+            0.49688948392868043,
+            0.5100595712661743
+          ]
+        },
+        "malignant_mismanagement": {
+          "mean": 0.14397394136807815,
+          "std": 0.022926598507840745,
+          "values": [
+            0.13485342019543972,
+            0.12833876221498372,
+            0.18241042345276873,
+            0.14723127035830616,
+            0.1270358306188925
+          ]
+        },
+        "benign_false_alarm": {
+          "mean": 0.11235880398671097,
+          "std": 0.008751015973637265,
+          "values": [
+            0.11943521594684385,
+            0.11661129568106313,
+            0.10564784053156147,
+            0.10049833887043189,
+            0.11960132890365446
+          ]
+        },
+        "refer_rate": {
+          "mean": 0.13080079417604235,
+          "std": 0.02010462224060784,
+          "values": [
+            0.13328921244209133,
+            0.14361350099272002,
+            0.09662475181998677,
+            0.13315684976836534,
+            0.14731965585704832
+          ]
+        }
+      },
+      "seeds": [
+        {
+          "balanced_accuracy": 0.5619175029307442,
+          "mel_sensitivity": 0.6175438596491227,
+          "bcc_sensitivity": 0.632258064516129,
+          "mean_reward": 0.5038385212421417,
+          "malignant_mismanagement": 0.13485342019543972,
+          "benign_false_alarm": 0.11943521594684385,
+          "refer_rate": 0.13328921244209133
+        },
+        {
+          "balanced_accuracy": 0.533460548696579,
+          "mel_sensitivity": 0.5847953216374269,
+          "bcc_sensitivity": 0.6903225806451613,
+          "mean_reward": 0.5006618142127991,
+          "malignant_mismanagement": 0.12833876221498372,
+          "benign_false_alarm": 0.11661129568106313,
+          "refer_rate": 0.14361350099272002
+        },
+        {
+          "balanced_accuracy": 0.5664014604385154,
+          "mel_sensitivity": 0.552046783625731,
+          "bcc_sensitivity": 0.6989247311827957,
+          "mean_reward": 0.5037723302841186,
+          "malignant_mismanagement": 0.18241042345276873,
+          "benign_false_alarm": 0.10564784053156147,
+          "refer_rate": 0.09662475181998677
+        },
+        {
+          "balanced_accuracy": 0.5515225556943892,
+          "mel_sensitivity": 0.48538011695906436,
+          "bcc_sensitivity": 0.7376344086021506,
+          "mean_reward": 0.49688948392868043,
+          "malignant_mismanagement": 0.14723127035830616,
+          "benign_false_alarm": 0.10049833887043189,
+          "refer_rate": 0.13315684976836534
+        },
+        {
+          "balanced_accuracy": 0.5591639431093925,
+          "mel_sensitivity": 0.6093567251461989,
+          "bcc_sensitivity": 0.6946236559139785,
+          "mean_reward": 0.5100595712661743,
+          "malignant_mismanagement": 0.1270358306188925,
+          "benign_false_alarm": 0.11960132890365446,
+          "refer_rate": 0.14731965585704832
+        }
+      ]
+    },
+    "r0": {
+      "summary": {
+        "balanced_accuracy": {
+          "mean": 0.43114599432319417,
+          "std": 0.01554688724044178,
+          "values": [
+            0.43419690477272005,
+            0.44312093072870884,
+            0.40962365898090225,
+            0.4472356278036262,
+            0.42155284933001325
+          ]
+        },
+        "mel_sensitivity": {
+          "mean": 0.4388304093567251,
+          "std": 0.05969153405681708,
+          "values": [
+            0.3894736842105263,
+            0.5380116959064327,
+            0.44678362573099417,
+            0.3988304093567251,
+            0.42105263157894735
+          ]
+        },
+        "bcc_sensitivity": {
+          "mean": 0.6653763440860215,
+          "std": 0.04461005104176001,
+          "values": [
+            0.6301075268817204,
+            0.6408602150537634,
+            0.6494623655913978,
+            0.6645161290322581,
+            0.7419354838709677
+          ]
+        },
+        "mean_reward": {
+          "mean": 0.6139245581626892,
+          "std": 0.015099900997835073,
+          "values": [
+            0.6252812743186951,
+            0.6035738110542297,
+            0.6030443370342254,
+            0.6029119908809661,
+            0.6348113775253296
+          ]
+        },
+        "malignant_mismanagement": {
+          "mean": 0.0710097719869707,
+          "std": 0.01243770885474709,
+          "values": [
+            0.07166123778501629,
+            0.08338762214983712,
+            0.0501628664495114,
+            0.0749185667752443,
+            0.0749185667752443
+          ]
+        },
+        "benign_false_alarm": {
+          "mean": 0.06308970099667774,
+          "std": 0.016012203406769412,
+          "values": [
+            0.0473421926910299,
+            0.08903654485049835,
+            0.06411960132890365,
+            0.06196013289036545,
+            0.05299003322259136
+          ]
+        },
+        "refer_rate": {
+          "mean": 0.32487094639311714,
+          "std": 0.03751467349397579,
+          "values": [
+            0.3392455327597617,
+            0.26829913964262075,
+            0.3686300463269358,
+            0.31171409662475186,
+            0.3364659166115155
+          ]
+        }
+      },
+      "seeds": [
+        {
+          "balanced_accuracy": 0.43419690477272005,
+          "mel_sensitivity": 0.3894736842105263,
+          "bcc_sensitivity": 0.6301075268817204,
+          "mean_reward": 0.6252812743186951,
+          "malignant_mismanagement": 0.07166123778501629,
+          "benign_false_alarm": 0.0473421926910299,
+          "refer_rate": 0.3392455327597617
+        },
+        {
+          "balanced_accuracy": 0.44312093072870884,
+          "mel_sensitivity": 0.5380116959064327,
+          "bcc_sensitivity": 0.6408602150537634,
+          "mean_reward": 0.6035738110542297,
+          "malignant_mismanagement": 0.08338762214983712,
+          "benign_false_alarm": 0.08903654485049835,
+          "refer_rate": 0.26829913964262075
+        },
+        {
+          "balanced_accuracy": 0.40962365898090225,
+          "mel_sensitivity": 0.44678362573099417,
+          "bcc_sensitivity": 0.6494623655913978,
+          "mean_reward": 0.6030443370342254,
+          "malignant_mismanagement": 0.0501628664495114,
+          "benign_false_alarm": 0.06411960132890365,
+          "refer_rate": 0.3686300463269358
+        },
+        {
+          "balanced_accuracy": 0.4472356278036262,
+          "mel_sensitivity": 0.3988304093567251,
+          "bcc_sensitivity": 0.6645161290322581,
+          "mean_reward": 0.6029119908809661,
+          "malignant_mismanagement": 0.0749185667752443,
+          "benign_false_alarm": 0.06196013289036545,
+          "refer_rate": 0.31171409662475186
+        },
+        {
+          "balanced_accuracy": 0.42155284933001325,
+          "mel_sensitivity": 0.42105263157894735,
+          "bcc_sensitivity": 0.7419354838709677,
+          "mean_reward": 0.6348113775253296,
+          "malignant_mismanagement": 0.0749185667752443,
+          "benign_false_alarm": 0.05299003322259136,
+          "refer_rate": 0.3364659166115155
+        }
+      ]
+    }
+  },
+  "secondary_ensemble": {
+    "expected_reward": {
+      "accuracy": 0.7902051621442753,
+      "balanced_accuracy": 0.6179869536996677,
+      "sensitivity": {
+        "akiec": 0.5813953488372093,
+        "bcc": 0.7956989247311828,
+        "bkl": 0.5345622119815668,
+        "df": 0.38636363636363635,
+        "mel": 0.7192982456140351,
+        "nv": 0.9085903083700441,
+        "vasc": 0.4
+      },
+      "mel_sensitivity": 0.7192982456140351,
+      "bcc_sensitivity": 0.7956989247311828,
+      "mean_reward": 0.6260754466056824,
+      "malignant_mismanagement": 0.1986970684039088,
+      "benign_false_alarm": 0.12956810631229235,
+      "refer_rate": 0.0,
+      "confusion_matrix": [
+        [
+          25,
+          8,
+          1,
+          0,
+          7,
+          2,
+          0
+        ],
+        [
+          2,
+          74,
+          2,
+          0,
+          6,
+          9,
+          0
+        ],
+        [
+          7,
+          14,
+          116,
+          0,
+          39,
+          41,
+          0
+        ],
+        [
+          2,
+          4,
+          1,
+          17,
+          4,
+          16,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          123,
+          43,
+          1
+        ],
+        [
+          0,
+          11,
+          7,
+          0,
+          65,
+          825,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          3,
+          11,
+          14
+        ]
+      ],
+      "n": 1511
+    },
+    "dqn_probs_only": {
+      "accuracy": {
+        "mean": 0.7837193911317009,
+        "std": 0.00270454225568529,
+        "values": [
+          0.7809397749834547,
+          0.7809397749834547,
+          0.7842488418266049,
+          0.786896095301125,
+          0.785572468563865
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.5832321925735194,
+        "std": 0.010369165032376686,
+        "values": [
+          0.5760363201433226,
+          0.5927993724586313,
+          0.5692384765984723,
+          0.59246410920049,
+          0.5856226844666811
+        ]
+      },
+      "mel_sensitivity": {
+        "mean": 0.6444444444444445,
+        "std": 0.04184454694736449,
+        "values": [
+          0.6842105263157895,
+          0.6842105263157895,
+          0.6140350877192983,
+          0.5906432748538012,
+          0.6491228070175439
+        ]
+      },
+      "bcc_sensitivity": {
+        "mean": 0.7612903225806452,
+        "std": 0.031715873556457226,
+        "values": [
+          0.7311827956989247,
+          0.7741935483870968,
+          0.7311827956989247,
+          0.8064516129032258,
+          0.7634408602150538
+        ]
+      },
+      "mean_reward": {
+        "mean": 0.5530112504959106,
+        "std": 0.013149948300680801,
+        "values": [
+          0.561217725276947,
+          0.5625413656234741,
+          0.5334215760231018,
+          0.5453342199325562,
+          0.5625413656234741
+        ]
+      },
+      "malignant_mismanagement": {
+        "mean": 0.23973941368078178,
+        "std": 0.02465692621208542,
+        "values": [
+          0.2182410423452769,
+          0.21172638436482086,
+          0.26058631921824105,
+          0.2671009771986971,
+          0.24104234527687296
+        ]
+      },
+      "benign_false_alarm": {
+        "mean": 0.11744186046511626,
+        "std": 0.011666405182337788,
+        "values": [
+          0.12541528239202657,
+          0.13372093023255813,
+          0.1079734219269103,
+          0.10714285714285714,
+          0.11295681063122924
+        ]
+      },
+      "refer_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dqn_probs_only_seeds": [
+      {
+        "accuracy": 0.7809397749834547,
+        "balanced_accuracy": 0.5760363201433226,
+        "sensitivity": {
+          "akiec": 0.3953488372093023,
+          "bcc": 0.7311827956989247,
+          "bkl": 0.543778801843318,
+          "df": 0.36363636363636365,
+          "mel": 0.6842105263157895,
+          "nv": 0.9140969162995595,
+          "vasc": 0.4
+        },
+        "mel_sensitivity": 0.6842105263157895,
+        "bcc_sensitivity": 0.7311827956989247,
+        "mean_reward": 0.561217725276947,
+        "malignant_mismanagement": 0.2182410423452769,
+        "benign_false_alarm": 0.12541528239202657,
+        "refer_rate": 0.0,
+        "confusion_matrix": [
+          [
+            17,
+            10,
+            1,
+            0,
+            13,
+            2,
+            0
+          ],
+          [
+            2,
+            68,
+            2,
+            0,
+            12,
+            9,
+            0
+          ],
+          [
+            6,
+            11,
+            118,
+            0,
+            39,
+            43,
+            0
+          ],
+          [
+            3,
+            4,
+            4,
+            16,
+            5,
+            12,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            117,
+            47,
+            1
+          ],
+          [
+            0,
+            12,
+            7,
+            0,
+            59,
+            830,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            3,
+            9,
+            14
+          ]
+        ],
+        "n": 1511
+      },
+      {
+        "accuracy": 0.7809397749834547,
+        "balanced_accuracy": 0.5927993724586313,
+        "sensitivity": {
+          "akiec": 0.46511627906976744,
+          "bcc": 0.7741935483870968,
+          "bkl": 0.5161290322580645,
+          "df": 0.3409090909090909,
+          "mel": 0.6842105263157895,
+          "nv": 0.9118942731277533,
+          "vasc": 0.45714285714285713
+        },
+        "mel_sensitivity": 0.6842105263157895,
+        "bcc_sensitivity": 0.7741935483870968,
+        "mean_reward": 0.5625413656234741,
+        "malignant_mismanagement": 0.21172638436482086,
+        "benign_false_alarm": 0.13372093023255813,
+        "refer_rate": 0.0,
+        "confusion_matrix": [
+          [
+            20,
+            8,
+            1,
+            0,
+            12,
+            2,
+            0
+          ],
+          [
+            2,
+            72,
+            2,
+            0,
+            10,
+            7,
+            0
+          ],
+          [
+            6,
+            10,
+            112,
+            0,
+            49,
+            40,
+            0
+          ],
+          [
+            5,
+            3,
+            2,
+            15,
+            5,
+            14,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            117,
+            49,
+            1
+          ],
+          [
+            1,
+            12,
+            7,
+            0,
+            60,
+            828,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            5,
+            9,
+            16
+          ]
+        ],
+        "n": 1511
+      },
+      {
+        "accuracy": 0.7842488418266049,
+        "balanced_accuracy": 0.5692384765984723,
+        "sensitivity": {
+          "akiec": 0.4883720930232558,
+          "bcc": 0.7311827956989247,
+          "bkl": 0.5253456221198156,
+          "df": 0.3181818181818182,
+          "mel": 0.6140350877192983,
+          "nv": 0.9361233480176211,
+          "vasc": 0.37142857142857144
+        },
+        "mel_sensitivity": 0.6140350877192983,
+        "bcc_sensitivity": 0.7311827956989247,
+        "mean_reward": 0.5334215760231018,
+        "malignant_mismanagement": 0.26058631921824105,
+        "benign_false_alarm": 0.1079734219269103,
+        "refer_rate": 0.0,
+        "confusion_matrix": [
+          [
+            21,
+            8,
+            1,
+            0,
+            9,
+            4,
+            0
+          ],
+          [
+            2,
+            68,
+            2,
+            0,
+            13,
+            8,
+            0
+          ],
+          [
+            4,
+            12,
+            114,
+            0,
+            35,
+            52,
+            0
+          ],
+          [
+            4,
+            5,
+            4,
+            14,
+            5,
+            12,
+            0
+          ],
+          [
+            1,
+            0,
+            4,
+            0,
+            105,
+            60,
+            1
+          ],
+          [
+            0,
+            14,
+            6,
+            0,
+            38,
+            850,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            4,
+            9,
+            13
+          ]
+        ],
+        "n": 1511
+      },
+      {
+        "accuracy": 0.786896095301125,
+        "balanced_accuracy": 0.59246410920049,
+        "sensitivity": {
+          "akiec": 0.6046511627906976,
+          "bcc": 0.8064516129032258,
+          "bkl": 0.45161290322580644,
+          "df": 0.3181818181818182,
+          "mel": 0.5906432748538012,
+          "nv": 0.947136563876652,
+          "vasc": 0.42857142857142855
+        },
+        "mel_sensitivity": 0.5906432748538012,
+        "bcc_sensitivity": 0.8064516129032258,
+        "mean_reward": 0.5453342199325562,
+        "malignant_mismanagement": 0.2671009771986971,
+        "benign_false_alarm": 0.10714285714285714,
+        "refer_rate": 0.0,
+        "confusion_matrix": [
+          [
+            26,
+            7,
+            0,
+            0,
+            6,
+            4,
+            0
+          ],
+          [
+            3,
+            75,
+            1,
+            0,
+            5,
+            9,
+            0
+          ],
+          [
+            13,
+            13,
+            98,
+            0,
+            33,
+            60,
+            0
+          ],
+          [
+            5,
+            6,
+            1,
+            14,
+            4,
+            14,
+            0
+          ],
+          [
+            1,
+            1,
+            2,
+            0,
+            101,
+            64,
+            2
+          ],
+          [
+            0,
+            12,
+            4,
+            0,
+            32,
+            860,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            1,
+            9,
+            15
+          ]
+        ],
+        "n": 1511
+      },
+      {
+        "accuracy": 0.785572468563865,
+        "balanced_accuracy": 0.5856226844666811,
+        "sensitivity": {
+          "akiec": 0.4418604651162791,
+          "bcc": 0.7634408602150538,
+          "bkl": 0.5345622119815668,
+          "df": 0.38636363636363635,
+          "mel": 0.6491228070175439,
+          "nv": 0.9240088105726872,
+          "vasc": 0.4
+        },
+        "mel_sensitivity": 0.6491228070175439,
+        "bcc_sensitivity": 0.7634408602150538,
+        "mean_reward": 0.5625413656234741,
+        "malignant_mismanagement": 0.24104234527687296,
+        "benign_false_alarm": 0.11295681063122924,
+        "refer_rate": 0.0,
+        "confusion_matrix": [
+          [
+            19,
+            10,
+            1,
+            0,
+            9,
+            4,
+            0
+          ],
+          [
+            1,
+            71,
+            2,
+            0,
+            11,
+            8,
+            0
+          ],
+          [
+            7,
+            12,
+            116,
+            0,
+            35,
+            47,
+            0
+          ],
+          [
+            1,
+            5,
+            3,
+            17,
+            4,
+            14,
+            0
+          ],
+          [
+            1,
+            0,
+            4,
+            0,
+            111,
+            54,
+            1
+          ],
+          [
+            0,
+            13,
+            9,
+            0,
+            47,
+            839,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            4,
+            9,
+            14
+          ]
+        ],
+        "n": 1511
+      }
+    ]
+  },
+  "dqn_vs_er_gap": {
+    "ensemble": {
+      "er_mean_reward": 0.6260754466056824,
+      "dqn_mean_reward": 0.5530112504959106,
+      "er_minus_dqn": 0.07306419610977177
+    },
+    "per_fold_primary": {
+      "er_mean_reward": 0.49119787812232973,
+      "dqn_mean_reward": 0.4724817979335786,
+      "er_minus_dqn": 0.01871608018875115
+    },
+    "gap_shrinks": true
+  },
+  "figure": "/Users/saad/Desktop/Imperial/Reinforcement Learning/RL Project/V1/results/figures/phase3e_mismanagement_vs_refer_rate.png"
+}
