@@ -9,6 +9,9 @@ n_actions: 7
 use_refer: false
 refer_reward: -1.0
 dropout: 0.05
+# v2 (Huber + temperature): historical default before Phase 3d MSE fix
+loss: huber
+huber_delta: 1.0
 gamma: 0.99
 # Phase 3c trainer settings (see notes/07): lr 1e-3, 60k decisions, eps 1.0->0.05 over first 50%, update every step
 epsilon_start: 1.0

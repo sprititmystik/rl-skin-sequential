@@ -125,6 +125,8 @@ def train_one_seed(cfg, seed, train_states, train_labels, val_states, val_labels
                     batch_size=cfg["batch_size"],
                     gamma=cfg["gamma"],
                     device=device,
+                    loss=cfg.get("loss", "mse"),
+                    huber_delta=float(cfg.get("huber_delta", 1.0)),
                 )
             if frame % cfg["target_update_every"] == 0:
                 target_net.load_state_dict(q_net.state_dict())
@@ -174,10 +176,11 @@ def main(config_path: str) -> None:
         cfg = {**cfg, "n_features": 9, "n_classes": 0}
 
     features_source = cfg.get("features_source", "oof")
+    loss_name = str(cfg.get("loss", "mse"))
     print(
         f"device={device} state_mode={state_mode} use_refer={use_refer} "
         f"refer_reward={refer_reward} n_patients={cfg.get('n_patients_per_episode', 1)} "
-        f"features={features_source} td=standard (terminal y=r)"
+        f"features={features_source} loss={loss_name} td=standard (terminal y=r)"
     )
 
     ham = load_oof_bundle("ham", source=features_source)
@@ -241,26 +244,53 @@ def main(config_path: str) -> None:
             f"refer={test_m.get('refer_rate', 0):.3f}"
         )
 
-    # Sanity gate: HAM-val mean R of DQN vs expected-reward rule on the same probs
+    # Sanity gate (stronger): |DQN val R − E[R] val R| ≤ margin AND mean action agreement ≥ threshold
     exp_val_pred = expected_reward_predict(ham.probs[val_idx], table=reward_table[:, :7])
     exp_val = evaluate_predictions(val_labels, exp_val_pred, reward_table=reward_table)
     rl_val_summary = summarize_metrics([r["val"] for r in seed_rows])
     gate_margin = float(cfg.get("sanity_gate_margin", 0.02))
-    gate_pass = bool(rl_val_summary["mean_reward"]["mean"] >= exp_val["mean_reward"] - gate_margin)
+    agree_thresh = float(cfg.get("sanity_gate_agreement", 0.90))
+    # Per-seed greedy agreement vs E[R] on the same val states (reload checkpoints)
+    agreements = []
+    for seed in cfg["seeds"]:
+        seed_dir = run_root / f"seed_{seed}"
+        q = QNetwork(
+            n_features=cfg["n_features"], n_classes=cfg["n_classes"],
+            n_actions=cfg["n_actions"], dropout=cfg["dropout"],
+        ).to(device)
+        q.load_state_dict(torch.load(seed_dir / "q_network.pt", map_location=device, weights_only=True))
+        dqn_pred = predict_greedy(q, val_states, device)
+        agreements.append(float(np.mean(dqn_pred == exp_val_pred)))
+    mean_agreement = float(np.mean(agreements))
+    dqn_val_r = float(rl_val_summary["mean_reward"]["mean"])
+    exp_val_r = float(exp_val["mean_reward"])
+    reward_ok = abs(dqn_val_r - exp_val_r) <= gate_margin
+    agree_ok = mean_agreement >= agree_thresh
+    gate_pass = bool(reward_ok and agree_ok)
 
     summary = {
         "run_id": cfg["run_id"],
         "td_target": "standard_terminal_equals_r",
         "features_source": features_source,
+        "loss": loss_name,
+        "huber_delta": float(cfg.get("huber_delta", 1.0)) if loss_name == "huber" else None,
         "refer_reward": refer_reward if use_refer else None,
         "cnn_val": evaluate_classifier(ham.probs[val_idx], val_labels),
         "cnn_test": evaluate_classifier(test.probs, test.labels),
         "rl_test_summary": summarize_metrics([r["test"] for r in seed_rows]),
         "rl_val_summary": rl_val_summary,
         "sanity_gate": {
-            "expected_reward_val_mean_reward": exp_val["mean_reward"],
-            "dqn_val_mean_reward_mean": rl_val_summary["mean_reward"]["mean"],
+            "expected_reward_val_mean_reward": exp_val_r,
+            "expected_reward_val_mel": exp_val["mel_sensitivity"],
+            "dqn_val_mean_reward_mean": dqn_val_r,
+            "dqn_val_mel_mean": rl_val_summary["mel_sensitivity"]["mean"],
+            "reward_abs_diff": abs(dqn_val_r - exp_val_r),
             "margin": gate_margin,
+            "reward_pass": reward_ok,
+            "action_agreement_per_seed": agreements,
+            "action_agreement_mean": mean_agreement,
+            "agreement_threshold": agree_thresh,
+            "agreement_pass": agree_ok,
             "pass": gate_pass,
         },
         "seeds": seed_rows,
@@ -271,10 +301,16 @@ def main(config_path: str) -> None:
     for k, v in summary["rl_test_summary"].items():
         print(f"{k}: {v['mean']:.4f} ± {v['std']:.4f}")
     print(
-        f"SANITY GATE: DQN val R {rl_val_summary['mean_reward']['mean']:.3f} vs "
-        f"expected-reward val R {exp_val['mean_reward']:.3f} (margin {gate_margin}) → "
-        f"{'PASS' if gate_pass else 'FAIL'}"
+        f"SANITY GATE: |ΔR|={abs(dqn_val_r - exp_val_r):.3f}≤{gate_margin} "
+        f"({'ok' if reward_ok else 'FAIL'}) | agreement={mean_agreement:.3f}≥{agree_thresh} "
+        f"({'ok' if agree_ok else 'FAIL'}) | MEL DQN={rl_val_summary['mel_sensitivity']['mean']:.3f} "
+        f"vs E[R]={exp_val['mel_sensitivity']:.3f} → {'PASS' if gate_pass else 'FAIL'}"
     )
+    if bool(cfg.get("stop_on_gate_fail", False)) and not gate_pass:
+        raise SystemExit(
+            f"Sanity gate FAILED for {cfg['run_id']}: stop_on_gate_fail=true. "
+            "See summary.json sanity_gate."
+        )
 
 
 if __name__ == "__main__":

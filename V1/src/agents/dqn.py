@@ -141,10 +141,16 @@ def train_dqn_step_standard(
     batch_size: int,
     gamma: float,
     device: torch.device,
+    loss: str = "mse",
+    huber_delta: float = 1.0,
 ) -> float:
     """Standard DQN TD target: y = r + γ maxQ'(s',a') (1−done); on terminal, y = r.
 
     Used by Phase 3+ trainers. Phase 1 reproduction keeps `train_dqn_step` (Skin_RL −1 quirk).
+
+    Loss: ``mse`` (default for Phase 3+) learns E[r|s,a]; ``huber`` with small δ (e.g. 1)
+    relative to reward span (−5…+5) spends most mass in the L1 regime and tracks a
+    soft median instead — see tests/test_huber_vs_mse.py.
     """
     states, actions, rewards, next_states, dones = sample_batch(buffer, batch_size, device)
     with torch.no_grad():
@@ -153,10 +159,16 @@ def train_dqn_step_standard(
 
     q_values = q_net(states)
     q_taken = q_values.gather(1, actions.unsqueeze(1)).squeeze(1)
-    loss = F.huber_loss(q_taken, targets)
+    loss_name = loss.lower()
+    if loss_name == "mse":
+        loss_t = F.mse_loss(q_taken, targets)
+    elif loss_name == "huber":
+        loss_t = F.huber_loss(q_taken, targets, delta=float(huber_delta))
+    else:
+        raise ValueError(f"Unknown loss={loss!r}; expected 'mse' or 'huber'")
 
     optimizer.zero_grad()
-    loss.backward()
+    loss_t.backward()
     torch.nn.utils.clip_grad_norm_(q_net.parameters(), 1.0)
     optimizer.step()
-    return float(loss.item())
+    return float(loss_t.item())

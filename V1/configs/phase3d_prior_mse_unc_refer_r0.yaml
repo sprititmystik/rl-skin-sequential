@@ -1,0 +1,34 @@
+run_id: phase3d_prior_mse_unc_refer_r0
+description: Prior-only + MSE unc+refer, refer=0.
+features_source: oof_prior
+data_source: oof
+state_mode: probs_unc
+n_features: 9
+n_classes: 0
+n_actions: 8
+use_refer: true
+refer_reward: 0.0
+dropout: 0.05
+gamma: 0.99
+# Phase 3d: MSE loss (default), prior-only features, same budget as 3c
+loss: mse
+epsilon_start: 1.0
+epsilon_min: 0.05
+epsilon_decay_frames: 30000
+learning_rate: 0.001
+replay_capacity: 10000
+batch_size: 100
+update_every: 1
+target_update_every: 1000
+warmup_random_frames: 100
+min_replay_before_train: 100
+n_patients_per_episode: 1
+n_episodes: 60000
+val_every: 1000
+sanity_gate_margin: 0.02
+sanity_gate_agreement: 0.90
+stop_on_gate_fail: false
+val_fraction: 0.2
+split_seed: 111
+seeds: [0, 1, 2, 3, 4]
+device: mps
