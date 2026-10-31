@@ -1,0 +1,712 @@
+{
+  "entropy_sweep": [
+    {
+      "tau": 1.7040977695614856e-07,
+      "refer_rate": 0.9996029119788219,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 2.4401348833789134e-05,
+      "refer_rate": 0.9863666446062211,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 8.78959285081522e-05,
+      "refer_rate": 0.971409662475182,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.00019867029770744083,
+      "refer_rate": 0.9557908669755129,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0003202990007101384,
+      "refer_rate": 0.9432164129715421,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0005448808027204458,
+      "refer_rate": 0.9268034414295169,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0008165853559374967,
+      "refer_rate": 0.9126406353408341,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0011731808028101005,
+      "refer_rate": 0.9007279947054931,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0016475543350896844,
+      "refer_rate": 0.8878888153540702,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0021958518272100045,
+      "refer_rate": 0.8749172733289212,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.0033231790046902147,
+      "refer_rate": 0.8559894109861019,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.005032489192466867,
+      "refer_rate": 0.8373262739907347,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.006756976131444511,
+      "refer_rate": 0.8210456651224355,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.008647036288470277,
+      "refer_rate": 0.8082064857710126,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.01155153231651096,
+      "refer_rate": 0.7925876902713436,
+      "malignant_mismanagement": 0.0
+    },
+    {
+      "tau": 0.016872611700446676,
+      "refer_rate": 0.7743216412971543,
+      "malignant_mismanagement": 0.0006514657980456026
+    },
+    {
+      "tau": 0.023249968533293648,
+      "refer_rate": 0.7602911978821972,
+      "malignant_mismanagement": 0.0006514657980456026
+    },
+    {
+      "tau": 0.03112031753405423,
+      "refer_rate": 0.7442753143613501,
+      "malignant_mismanagement": 0.0006514657980456026
+    },
+    {
+      "tau": 0.03989631002535254,
+      "refer_rate": 0.7323626737260093,
+      "malignant_mismanagement": 0.0006514657980456026
+    },
+    {
+      "tau": 0.056922575156820025,
+      "refer_rate": 0.7091992058239576,
+      "malignant_mismanagement": 0.0026058631921824105
+    },
+    {
+      "tau": 0.0724348829737154,
+      "refer_rate": 0.6962276637988087,
+      "malignant_mismanagement": 0.004560260586319218
+    },
+    {
+      "tau": 0.09180277744276542,
+      "refer_rate": 0.6796823295830576,
+      "malignant_mismanagement": 0.008469055374592836
+    },
+    {
+      "tau": 0.11626128078997137,
+      "refer_rate": 0.6606221045665122,
+      "malignant_mismanagement": 0.010423452768729642
+    },
+    {
+      "tau": 0.14152804074600606,
+      "refer_rate": 0.6446062210456651,
+      "malignant_mismanagement": 0.012377850162866449
+    },
+    {
+      "tau": 0.16659527614763228,
+      "refer_rate": 0.6264725347452019,
+      "malignant_mismanagement": 0.01693811074918567
+    },
+    {
+      "tau": 0.19927576453251344,
+      "refer_rate": 0.6097948378557247,
+      "malignant_mismanagement": 0.020195439739413682
+    },
+    {
+      "tau": 0.2180081406058901,
+      "refer_rate": 0.5978821972203839,
+      "malignant_mismanagement": 0.02084690553745928
+    },
+    {
+      "tau": 0.2462612922716949,
+      "refer_rate": 0.5834546657842489,
+      "malignant_mismanagement": 0.026058631921824105
+    },
+    {
+      "tau": 0.2702872105937893,
+      "refer_rate": 0.57114493712773,
+      "malignant_mismanagement": 0.028013029315960912
+    },
+    {
+      "tau": 0.3048857592793844,
+      "refer_rate": 0.5542025148908009,
+      "malignant_mismanagement": 0.03192182410423453
+    },
+    {
+      "tau": 0.33905026441408415,
+      "refer_rate": 0.5362011912640636,
+      "malignant_mismanagement": 0.04104234527687296
+    },
+    {
+      "tau": 0.36990954916305463,
+      "refer_rate": 0.5207147584381204,
+      "malignant_mismanagement": 0.044951140065146576
+    },
+    {
+      "tau": 0.39945151436530935,
+      "refer_rate": 0.5052283256121772,
+      "malignant_mismanagement": 0.046905537459283386
+    },
+    {
+      "tau": 0.4244260814119193,
+      "refer_rate": 0.49119788219722044,
+      "malignant_mismanagement": 0.050814332247557006
+    },
+    {
+      "tau": 0.45587878191774156,
+      "refer_rate": 0.47716743878226336,
+      "malignant_mismanagement": 0.057980456026058634
+    },
+    {
+      "tau": 0.485556085253671,
+      "refer_rate": 0.4618133686300464,
+      "malignant_mismanagement": 0.061889250814332254
+    },
+    {
+      "tau": 0.5218351627487248,
+      "refer_rate": 0.44076770350761085,
+      "malignant_mismanagement": 0.06905537459283388
+    },
+    {
+      "tau": 0.5489357420923342,
+      "refer_rate": 0.42594308405029785,
+      "malignant_mismanagement": 0.07491856677524429
+    },
+    {
+      "tau": 0.5774232852782233,
+      "refer_rate": 0.4097948378557247,
+      "malignant_mismanagement": 0.08469055374592833
+    },
+    {
+      "tau": 0.6135474331429449,
+      "refer_rate": 0.3888815354070152,
+      "malignant_mismanagement": 0.09446254071661238
+    },
+    {
+      "tau": 0.6402246983576629,
+      "refer_rate": 0.37246856386499005,
+      "malignant_mismanagement": 0.098371335504886
+    },
+    {
+      "tau": 0.6667989168348959,
+      "refer_rate": 0.35565850430178686,
+      "malignant_mismanagement": 0.10618892508143322
+    },
+    {
+      "tau": 0.6914239055180954,
+      "refer_rate": 0.33726009265387163,
+      "malignant_mismanagement": 0.11009771986970684
+    },
+    {
+      "tau": 0.7123651248832883,
+      "refer_rate": 0.3175380542686962,
+      "malignant_mismanagement": 0.11270358306188925
+    },
+    {
+      "tau": 0.7357515993684025,
+      "refer_rate": 0.2987425545996029,
+      "malignant_mismanagement": 0.11791530944625409
+    },
+    {
+      "tau": 0.7727661527819553,
+      "refer_rate": 0.2722700198544011,
+      "malignant_mismanagement": 0.12638436482084692
+    },
+    {
+      "tau": 0.7988747162333991,
+      "refer_rate": 0.25479814692256786,
+      "malignant_mismanagement": 0.1342019543973941
+    },
+    {
+      "tau": 0.8493827322468921,
+      "refer_rate": 0.22951687624090006,
+      "malignant_mismanagement": 0.13941368078175892
+    },
+    {
+      "tau": 0.879512033696902,
+      "refer_rate": 0.21323626737260087,
+      "malignant_mismanagement": 0.14136807817589575
+    },
+    {
+      "tau": 0.9346140357619624,
+      "refer_rate": 0.18517538054268695,
+      "malignant_mismanagement": 0.14853420195439737
+    },
+    {
+      "tau": 0.9795050960476114,
+      "refer_rate": 0.16267372600926538,
+      "malignant_mismanagement": 0.1543973941368078
+    },
+    {
+      "tau": 1.0190560315120016,
+      "refer_rate": 0.14427531436135008,
+      "malignant_mismanagement": 0.16221498371335502
+    },
+    {
+      "tau": 1.0527349542116715,
+      "refer_rate": 0.12918596955658504,
+      "malignant_mismanagement": 0.16742671009771987
+    },
+    {
+      "tau": 1.0964067848577337,
+      "refer_rate": 0.11025810721376572,
+      "malignant_mismanagement": 0.1745928338762215
+    },
+    {
+      "tau": 1.1322691477274491,
+      "refer_rate": 0.09649238914626075,
+      "malignant_mismanagement": 0.1785016286644951
+    },
+    {
+      "tau": 1.1967464513495816,
+      "refer_rate": 0.07518199867637325,
+      "malignant_mismanagement": 0.18566775244299674
+    },
+    {
+      "tau": 1.2750735644647628,
+      "refer_rate": 0.054136333553937786,
+      "malignant_mismanagement": 0.19218241042345277
+    },
+    {
+      "tau": 1.3377059085833818,
+      "refer_rate": 0.04050297816015883,
+      "malignant_mismanagement": 0.19674267100977197
+    },
+    {
+      "tau": 1.4469376709299562,
+      "refer_rate": 0.02157511581733951,
+      "malignant_mismanagement": 0.2013029315960912
+    },
+    {
+      "tau": 1.6407566319704057,
+      "refer_rate": 0.0018530774321641296,
+      "malignant_mismanagement": 0.20195439739413681
+    }
+  ],
+  "er_refer_theta_sweep": [
+    {
+      "theta": -1.5681211054325104,
+      "refer_rate": 0.0003970880211780278,
+      "malignant_mismanagement": 0.20195439739413681,
+      "mean_reward": 0.4918596863746643
+    },
+    {
+      "theta": -1.068525177472642,
+      "refer_rate": 0.018266048974189278,
+      "malignant_mismanagement": 0.19153094462540715,
+      "mean_reward": 0.4956982135772705
+    },
+    {
+      "theta": -0.905328914842962,
+      "refer_rate": 0.03520847121111846,
+      "malignant_mismanagement": 0.18241042345276873,
+      "mean_reward": 0.49358040690422056
+    },
+    {
+      "theta": -0.8109205960000831,
+      "refer_rate": 0.04990072799470549,
+      "malignant_mismanagement": 0.17068403908794788,
+      "mean_reward": 0.49649239182472227
+    },
+    {
+      "theta": -0.6921736936277663,
+      "refer_rate": 0.07491727332892124,
+      "malignant_mismanagement": 0.15830618892508141,
+      "mean_reward": 0.4906684339046478
+    },
+    {
+      "theta": -0.6209595942925249,
+      "refer_rate": 0.08974189278623429,
+      "malignant_mismanagement": 0.1530944625407166,
+      "mean_reward": 0.4832561373710632
+    },
+    {
+      "theta": -0.5409375783659842,
+      "refer_rate": 0.10906684315023163,
+      "malignant_mismanagement": 0.14332247557003255,
+      "mean_reward": 0.47915288209915163
+    },
+    {
+      "theta": -0.4526791176123624,
+      "refer_rate": 0.13090668431502317,
+      "malignant_mismanagement": 0.13355048859934854,
+      "mean_reward": 0.4688286006450653
+    },
+    {
+      "theta": -0.39581679154083266,
+      "refer_rate": 0.14480476505625414,
+      "malignant_mismanagement": 0.13224755700325735,
+      "mean_reward": 0.457842493057251
+    },
+    {
+      "theta": -0.2984727853386098,
+      "refer_rate": 0.17088021178027796,
+      "malignant_mismanagement": 0.1231270358306189,
+      "mean_reward": 0.43798808455467225
+    },
+    {
+      "theta": -0.21942934305378992,
+      "refer_rate": 0.19060225016545335,
+      "malignant_mismanagement": 0.11400651465798047,
+      "mean_reward": 0.4180013298988342
+    },
+    {
+      "theta": -0.149558098624342,
+      "refer_rate": 0.21005956320317667,
+      "malignant_mismanagement": 0.10423452768729642,
+      "mean_reward": 0.4088683009147644
+    },
+    {
+      "theta": -0.08535648297866624,
+      "refer_rate": 0.22819324950363998,
+      "malignant_mismanagement": 0.09902280130293159,
+      "mean_reward": 0.39192588031291964
+    },
+    {
+      "theta": -0.010919626084894442,
+      "refer_rate": 0.24619457313037724,
+      "malignant_mismanagement": 0.08990228013029315,
+      "mean_reward": 0.3821310341358185
+    },
+    {
+      "theta": 0.05284138958398206,
+      "refer_rate": 0.26485771012574455,
+      "malignant_mismanagement": 0.08143322475570032,
+      "mean_reward": 0.3661151558160782
+    },
+    {
+      "theta": 0.12879471940899223,
+      "refer_rate": 0.28484447385837197,
+      "malignant_mismanagement": 0.07491856677524429,
+      "mean_reward": 0.3474520117044449
+    },
+    {
+      "theta": 0.19266018301635876,
+      "refer_rate": 0.300198544010589,
+      "malignant_mismanagement": 0.06905537459283388,
+      "mean_reward": 0.3335539400577545
+    },
+    {
+      "theta": 0.24857934463524958,
+      "refer_rate": 0.31594970218398405,
+      "malignant_mismanagement": 0.06254071661237785,
+      "mean_reward": 0.31542024612426756
+    },
+    {
+      "theta": 0.29647357825831744,
+      "refer_rate": 0.32759761747187294,
+      "malignant_mismanagement": 0.05863192182410424,
+      "mean_reward": 0.30178690105676653
+    },
+    {
+      "theta": 0.3602978638586458,
+      "refer_rate": 0.3474520185307743,
+      "malignant_mismanagement": 0.051465798045602605,
+      "mean_reward": 0.2788881570100784
+    },
+    {
+      "theta": 0.4210005755778903,
+      "refer_rate": 0.3642620780939775,
+      "malignant_mismanagement": 0.04755700325732899,
+      "mean_reward": 0.25718067586421967
+    },
+    {
+      "theta": 0.4798704273398506,
+      "refer_rate": 0.3817339510258107,
+      "malignant_mismanagement": 0.040390879478827364,
+      "mean_reward": 0.2387822650372982
+    },
+    {
+      "theta": 0.5421661629042964,
+      "refer_rate": 0.40105890138980815,
+      "malignant_mismanagement": 0.038436482084690554,
+      "mean_reward": 0.20847121104598046
+    },
+    {
+      "theta": 0.5946713323331284,
+      "refer_rate": 0.41535407015221704,
+      "malignant_mismanagement": 0.035830618892508145,
+      "mean_reward": 0.1887491699308157
+    },
+    {
+      "theta": 0.6412507625530959,
+      "refer_rate": 0.43097286565188614,
+      "malignant_mismanagement": 0.03061889250814332,
+      "mean_reward": 0.17035076003521682
+    },
+    {
+      "theta": 0.6840654986047509,
+      "refer_rate": 0.44460622104566516,
+      "malignant_mismanagement": 0.026058631921824105,
+      "mean_reward": 0.15724685788154602
+    },
+    {
+      "theta": 0.7212218833658153,
+      "refer_rate": 0.45996029119788223,
+      "malignant_mismanagement": 0.024104234527687295,
+      "mean_reward": 0.13500992879271506
+    },
+    {
+      "theta": 0.7690642043515397,
+      "refer_rate": 0.47782925215089345,
+      "malignant_mismanagement": 0.02214983713355049,
+      "mean_reward": 0.10297816097736359
+    },
+    {
+      "theta": 0.8078814186406118,
+      "refer_rate": 0.4939774983454665,
+      "malignant_mismanagement": 0.016286644951140065,
+      "mean_reward": 0.08391793519258499
+    },
+    {
+      "theta": 0.8436741683018516,
+      "refer_rate": 0.5101257445400397,
+      "malignant_mismanagement": 0.014332247557003259,
+      "mean_reward": 0.0569159522652626
+    },
+    {
+      "theta": 0.8796147895636517,
+      "refer_rate": 0.5273328921244209,
+      "malignant_mismanagement": 0.011074918566775244,
+      "mean_reward": 0.029119789600372314
+    },
+    {
+      "theta": 0.9070553637664368,
+      "refer_rate": 0.5433487756452681,
+      "malignant_mismanagement": 0.009120521172638438,
+      "mean_reward": 0.00013236403465270995
+    },
+    {
+      "theta": 0.9343353993215817,
+      "refer_rate": 0.5630708140304435,
+      "malignant_mismanagement": 0.005863192182410423,
+      "mean_reward": -0.034017206728458406
+    },
+    {
+      "theta": 0.953560875045076,
+      "refer_rate": 0.5793514228987425,
+      "malignant_mismanagement": 0.0026058631921824105,
+      "mean_reward": -0.059827926196157934
+    },
+    {
+      "theta": 0.9695902018410365,
+      "refer_rate": 0.5972203838517538,
+      "malignant_mismanagement": 0.0006514657980456026,
+      "mean_reward": -0.09053606975357979
+    },
+    {
+      "theta": 0.9792679513178679,
+      "refer_rate": 0.6162806088682992,
+      "malignant_mismanagement": 0.0006514657980456026,
+      "mean_reward": -0.12720053195953368
+    },
+    {
+      "theta": 0.9860157906718766,
+      "refer_rate": 0.6338848444738584,
+      "malignant_mismanagement": 0.0006514657980456026,
+      "mean_reward": -0.16148246452212334
+    },
+    {
+      "theta": 0.9906479635822881,
+      "refer_rate": 0.6485771012574454,
+      "malignant_mismanagement": 0.0006514657980456026,
+      "mean_reward": -0.18980807326734067
+    },
+    {
+      "theta": 0.9934054303913152,
+      "refer_rate": 0.6651224354731965,
+      "malignant_mismanagement": 0.0006514657980456026,
+      "mean_reward": -0.2239576391875744
+    },
+    {
+      "theta": 0.9948670744720062,
+      "refer_rate": 0.6754467240238253,
+      "malignant_mismanagement": 0.0006514657980456026,
+      "mean_reward": -0.2446062222123146
+    },
+    {
+      "theta": 0.9964304225189996,
+      "refer_rate": 0.6930509596293846,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.2790205106139183
+    },
+    {
+      "theta": 0.997616012543266,
+      "refer_rate": 0.7097286565188616,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.3123759090900421
+    },
+    {
+      "theta": 0.9984458013002759,
+      "refer_rate": 0.7272005294506949,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.3473196506500244
+    },
+    {
+      "theta": 0.9989888540659159,
+      "refer_rate": 0.7455989410986102,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.3841164767742157
+    },
+    {
+      "theta": 0.9993021843538845,
+      "refer_rate": 0.7584381204500332,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.40939774215221403
+    },
+    {
+      "theta": 0.999498984860106,
+      "refer_rate": 0.7702183984116479,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.43295830488204956
+    },
+    {
+      "theta": 0.9996422658391921,
+      "refer_rate": 0.7830575777630708,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.4586366593837738
+    },
+    {
+      "theta": 0.9997962889080527,
+      "refer_rate": 0.7989410986101919,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.49040370583534243
+    },
+    {
+      "theta": 0.9998679383109242,
+      "refer_rate": 0.8103242885506287,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.5131700813770295
+    },
+    {
+      "theta": 0.9999268749615354,
+      "refer_rate": 0.8277961614824619,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.5481138348579406
+    },
+    {
+      "theta": 0.9999705026884289,
+      "refer_rate": 0.843017868960953,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.5785572469234467
+    },
+    {
+      "theta": 0.9999886290380772,
+      "refer_rate": 0.8557246856386499,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.6039708733558655
+    },
+    {
+      "theta": 0.9999993603342747,
+      "refer_rate": 0.8694904037061549,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.6315023183822632
+    },
+    {
+      "theta": 1.2990646217318247,
+      "refer_rate": 0.887491727332892,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.6533421635627746
+    },
+    {
+      "theta": 1.6870238668777986,
+      "refer_rate": 0.9058901389808074,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.6866975426673889
+    },
+    {
+      "theta": 2.165222651408313,
+      "refer_rate": 0.9278623428193249,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.7322303175926208
+    },
+    {
+      "theta": 2.6947208409942816,
+      "refer_rate": 0.9503639973527467,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.7957643866539001
+    },
+    {
+      "theta": 2.974618706281388,
+      "refer_rate": 0.9678358702845798,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.859695565700531
+    },
+    {
+      "theta": 4.050605200266013,
+      "refer_rate": 0.9867637326273989,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.9277299761772155
+    },
+    {
+      "theta": 4.822065287032798,
+      "refer_rate": 0.9969556585043019,
+      "malignant_mismanagement": 0.0,
+      "mean_reward": -0.9827928423881531
+    }
+  ],
+  "matched_er_refer_theta": {
+    "rm1": {
+      "theta": -0.921811388608159,
+      "target_val_refer_rate": 0.03209756097560976,
+      "achieved_val_refer_rate": 0.03219512195121951,
+      "isic_per_fold": {
+        "balanced_accuracy": 0.6156485736258357,
+        "mel_sensitivity": 0.6619883040935671,
+        "bcc_sensitivity": 0.7548387096774194,
+        "mean_reward": 0.49344804883003235,
+        "malignant_mismanagement": 0.18371335504885994,
+        "benign_false_alarm": 0.14617940199335547,
+        "refer_rate": 0.03295830575777631
+      }
+    },
+    "rm0p5": {
+      "theta": -0.46653450668977414,
+      "target_val_refer_rate": 0.11590243902439024,
+      "achieved_val_refer_rate": 0.11609756097560976,
+      "isic_per_fold": {
+        "balanced_accuracy": 0.5666865049109526,
+        "mel_sensitivity": 0.6128654970760234,
+        "bcc_sensitivity": 0.7182795698924732,
+        "mean_reward": 0.5348775625228882,
+        "malignant_mismanagement": 0.13615635179153096,
+        "benign_false_alarm": 0.11594684385382062,
+        "refer_rate": 0.12759761747187295
+      }
+    },
+    "r0": {
+      "theta": 0.27873926594744125,
+      "target_val_refer_rate": 0.29775609756097565,
+      "achieved_val_refer_rate": 0.29804878048780487,
+      "isic_per_fold": {
+        "balanced_accuracy": 0.45699338693100733,
+        "mel_sensitivity": 0.49005847953216375,
+        "bcc_sensitivity": 0.6387096774193548,
+        "mean_reward": 0.6285903334617615,
+        "malignant_mismanagement": 0.06123778501628665,
+        "benign_false_alarm": 0.07259136212624584,
+        "refer_rate": 0.3229649238914626
+      }
+    }
+  },
+  "figure": "/Users/saad/Desktop/Imperial/Reinforcement Learning/RL Project/V1/results/figures/phase3e_mismanagement_vs_refer_rate.png",
+  "ensembling_bonus_note": "5-fold ensembling gives +0.135 R (0.491\u21920.626 primary\u2192secondary E[R]), larger than any RL effect."
+}

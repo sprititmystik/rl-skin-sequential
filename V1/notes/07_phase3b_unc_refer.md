@@ -249,4 +249,6 @@ Matched τ (HAM val quantile to DQN val refer rate): −1 → τ=1.42 (val refer
 
 ### Takeaway (3e)
 
-Per-fold ISIC removes most of the spurious DQN−E[R] gap from ensemble softening. Probs-only DQN is now within ~0.02 mean R of E[R] on the primary metric. Soft refer rewards still trade bacc for lower mismanagement / higher R; entropy-matched baselines remain competitive on mismanagement at matched refer rates. Phase 4 held.
+Per-fold ISIC removes most of the spurious DQN−E[R] gap from ensemble softening. Probs-only DQN is now within ~0.02 mean R of E[R] on the primary metric. Soft refer rewards still trade bacc for lower mismanagement / higher R; entropy-matched baselines remain competitive on mismanagement at matched refer rates.
+
+**Ensembling bonus:** 5-fold ensembling gives **+0.135 R** on E[R] (primary per-fold 0.491 → secondary ensemble 0.626) — larger than any RL effect on this state. Figure updated with E[R]+refer θ-sweep alongside entropy τ-sweep; θ matched to DQN val refer rates (`phase3_close_sweeps.json`). Phase 3 closed → Phase 4a.
