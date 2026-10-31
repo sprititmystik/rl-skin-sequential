@@ -1,7 +1,9 @@
-# Phase 3b / 3c — OOF unc/refer DQN (uncalibrated v1 → calibrated)
+# Phase 3b / 3c / 3d — OOF unc/refer DQN
 
-Date: 2026-10-24 (v1) / 2026-10-31 (calibrated).  
+Date: 2026-10-24 (v1) / 2026-10-31 (v2 calibrated+Huber; v3 prior+MSE — **gate FAIL**).  
 **Phase 1 reproduction trainer untouched** (`train_onestep_dqn.py` + Skin_RL TD quirk).
+
+Versions: **v1** uncalibrated OOF + Huber · **v2 (Huber + temperature)** = Phase 3c · **v3 (MSE + prior-only)** = Phase 3d (stopped at stronger sanity gate).
 
 ## TD target (important)
 
@@ -62,9 +64,10 @@ OOF CNN and weighted-probs remain strongest on reward/bacc. One-step DQN with co
 
 ---
 
-## Phase 3c — calibrated OOF (`features/oof_cal/`)
+## v2 (Huber + temperature) — Phase 3c (`features/oof_cal/`)
 
-Raw OOF kept at `features/oof/`. Script: `scripts/calibrate_oof.py`; report: `results/raw/phase3c_calibration/calibration_report.json`. Eval: `results/raw/phase3c_cal_eval/`.
+Raw OOF kept at `features/oof/`. Script: `scripts/calibrate_oof.py`; report: `results/raw/phase3c_calibration/calibration_report.json`. Eval: `results/raw/phase3c_cal_eval/`.  
+**Loss:** `F.huber_loss` δ=1 (historical default before Phase 3d).
 
 ### Calibration procedure (no CNN retraining)
 
@@ -145,6 +148,58 @@ Vs **matched-rate entropy baseline** (DQN − entropy):
 - Unc+refer (−1): ΔR ≈ −0.10 (p≈0.07), Δmism ≈ +0.17 (p≈0) — entropy safer at matched rate.  
 - Unc+refer (0): ΔR ≈ −0.005 (p≈0.75), Δmism ≈ +0.10 (p≈0).
 
-### Takeaway (calibrated)
+### Takeaway (v2 / Huber + temperature)
 
-Calibration fixes the broken expected-reward baseline (ISIC R 0.283 → **0.624**; mism 0.026 → 0.166 under the corrected prior — uncalibrated “low mism” was an artefact of over-calling rare classes). Probs-only DQN now clears the sanity gate and sits near CNN argmax on reward, but still trails expected-reward and weighted-probs. Softening refer reward trades bacc for lower mismanagement; at matched refer rates the entropy→E[R] rule remains safer on mismanagement. Phase 4 should make uncertainty/refer a **costed option**, not a free always-on feature.
+Calibration fixes the broken expected-reward baseline (ISIC R 0.283 → **0.624**). Probs-only DQN cleared the *weak* gate (val R ≥ E[R]−0.02) but **MEL 0.488 / FA 0.056 ≈ CNN argmax**, not E[R] (MEL 0.760) — consistent with Huber δ=1 learning a soft median of table rewards, not the mean. See Phase 3d.
+
+---
+
+## v3 (MSE + prior-only) — Phase 3d — **STOPPED at sanity gate**
+
+### Why MSE (decision)
+
+Reward span is −5…+5; Huber δ=1 puts almost all TD errors in the L1 regime → Q tracks a soft **median**, not E[r|s,a]. Unit test `tests/test_huber_vs_mse.py`: two-point r∈{+5,−3} with P(+5)=0.4 → MSE Q ≈ 0.2 (mean); Huber δ=1 Q < −1 (≈ soft median). Phase 3+ default is now `loss: mse`; Phase 1 trainer still uses Huber (Skin_RL fidelity).
+
+### Why drop temperature (decision)
+
+Prior alone: HAM-val ECE 0.071→0.025. Adding T barely helps HAM (0.0246→0.0239) and **hurts ISIC** (0.027→0.060) — ISIC probs are 5-fold averages with a different reliability curve, so a T fit on HAM train over-corrects. Features: `features/oof_prior/` (raw `oof/` and `oof_cal/` kept). Report: `results/raw/phase3d_prior/prior_report.json`.
+
+### Stronger sanity gate (HAM val)
+
+Require **both**: `|DQN mean R − E[R] mean R| ≤ 0.02` **and** action agreement ≥ 0.90; report MEL both sides. Config: `stop_on_gate_fail: true` on probs-only.
+
+| | DQN (MSE) | E[R] rule |
+|--|-----------|-----------|
+| Val mean R | **0.579** | 0.539 |
+| \|ΔR\| | **0.040** (> 0.02) | — |
+| Action agreement | **0.947** (≥ 0.90 ✓) | — |
+| Val MEL | 0.614 | 0.646 |
+
+**Gate FAIL** (reward band). Unc+refer DQNs (−1 / −0.5 / 0) **not trained**. Argument: agreement is fine and DQN actually *beats* E[R] on val reward (capacity / checkpoint noise), but the absolute band is the pre-specified stop rule — do not quietly loosen it.
+
+### ISIC after MSE (probs-only only; non-RL on `oof_prior`)
+
+Eval: `results/raw/phase3d_prior_mse_eval/`. Figure: `results/figures/phase3d_mismanagement_vs_refer_rate.png`.
+
+| Method | Bacc | MEL | BCC | Mean R | Malig. mism. | Benign FA | Refer |
+|--------|------|-----|-----|--------|--------------|-----------|-------|
+| CNN argmax | 0.636 | 0.485 | 0.763 | 0.570 | 0.349 | 0.045 | 0 |
+| Expected reward | 0.618 | **0.719** | 0.796 | **0.626** | 0.199 | 0.130 | 0 |
+| Weighted probs | 0.596 | 0.632 | 0.860 | 0.581 | 0.228 | 0.119 | 0 |
+| E[R]+refer (−1) | 0.594 | 0.713 | 0.785 | 0.623 | 0.192 | 0.120 | 0.027 |
+| E[R]+refer (−0.5) | 0.544 | 0.655 | 0.753 | 0.691 | 0.124 | 0.083 | 0.133 |
+| E[R]+refer (0) | 0.451 | 0.538 | 0.699 | 0.759 | 0.062 | 0.052 | 0.278 |
+| Probs-only DQN (MSE) | 0.583 ± 0.010 | **0.644 ± 0.042** | 0.761 ± 0.032 | 0.553 ± 0.013 | 0.240 ± 0.025 | **0.117 ± 0.012** | 0 |
+
+MSE moved DQN toward E[R] behaviour (v2 Huber MEL 0.488 / FA 0.056 → v3 MEL 0.644 / FA 0.117; E[R] MEL 0.719 / FA 0.130). Still trails E[R] on ISIC mean R (0.553 vs 0.626) despite higher val R — mild val/test mismatch.
+
+### Confusion (ISIC): E[R] vs probs-only majority vote
+
+Saved: `confusion_expected_reward.json`, `confusion_probs_only_dqn_majority.json`. Melanoma row (true mel → predicted classes): E[R] gets 123/171 mel correct (43→nv); DQN majority 112/171 (53→nv). Same error mode, DQN slightly more conservative on mel.
+
+### Takeaway (v3 / stopped)
+
+1. Huber-as-default was a real bug for this reward scale; MSE is the right Phase 3+ default.  
+2. Temperature on fold-averaged ISIC probs is harmful; prior-only is enough.  
+3. Stronger gate failed on \|ΔR\| while agreement passed — stop per protocol; do not train refer DQNs until the reward band is met (or the gate is explicitly revised with a written justification, e.g. allow DQN ≥ E[R] within a one-sided band).  
+4. Phase 4 still held.

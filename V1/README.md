@@ -13,7 +13,8 @@
 - [x] Phase 2 — threshold / expected-cost baseline  
 - [x] Phase 3a — OOF ResNet-34 + uncertainty gates  
 - [x] Phase 3 — OOF matched baselines + unc/refer DQN (correct TD; see `notes/07`)  
-- [x] Phase 3c — prior+temperature calibration of OOF probs; retrained DQNs on `oof_cal` (sanity gate pass; see `notes/07`)  
+- [x] Phase 3c — prior+temperature calibration; Huber DQNs on `oof_cal` (**v2**; weak gate pass; see `notes/07`)  
+- [x] Phase 3d — MSE TD loss + prior-only `oof_prior`; stronger gate **FAIL** on probs-only (\|ΔR\|=0.040); refer DQNs not trained (see `notes/07`)  
 - [ ] Phase 4 — sequential agent  
 - [ ] Phase 5 — evaluation, ablations, figures  
 

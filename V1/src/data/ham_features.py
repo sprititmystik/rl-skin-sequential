@@ -118,7 +118,7 @@ def load_oof_bundle(
     metadata_path: Path | None = None,
     source: str = "oof",
 ) -> OOFBundle:
-    """Load `features/{source}/{ham,isic_test}/bundle.npz` (source: oof | oof_cal)."""
+    """Load `features/{source}/{ham,isic_test}/bundle.npz` (source: oof | oof_cal | oof_prior)."""
     root = _project_root()
     features_dir = Path(features_dir or root / "features" / source)
     path = features_dir / ("ham" if split == "ham" else "isic_test") / "bundle.npz"

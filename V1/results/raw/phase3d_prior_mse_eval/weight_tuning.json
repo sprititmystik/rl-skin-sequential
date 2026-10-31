@@ -1,0 +1,35 @@
+{
+  "weights": [
+    0.5,
+    2.0,
+    0.5,
+    0.5,
+    1.0,
+    0.5,
+    0.5
+  ],
+  "weight_by_class": {
+    "akiec": 0.5,
+    "bcc": 2.0,
+    "bkl": 0.5,
+    "df": 0.5,
+    "mel": 1.0,
+    "nv": 0.5,
+    "vasc": 0.5
+  },
+  "val_mean_reward": 0.5526829361915588,
+  "n_configurations": 10125,
+  "malignant_grid": [
+    0.5,
+    1,
+    2,
+    4,
+    8
+  ],
+  "benign_grid": [
+    0.5,
+    1,
+    2
+  ],
+  "n_improvements_logged": 3
+}
