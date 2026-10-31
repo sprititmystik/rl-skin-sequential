@@ -1,0 +1,389 @@
+{
+  "split_seed": 111,
+  "n_train": 7965,
+  "n_val": 2050,
+  "metadata_encoder": {
+    "age_mean": 51.98269327943406,
+    "age_sd": 16.98822762015468,
+    "n_features": 18
+  },
+  "isic_metadata_coverage": {
+    "n": 1511,
+    "age_present_pct": 81.4030443414957,
+    "sex_present_pct": 80.54268696227663,
+    "localization_present_pct": 77.89543348775645,
+    "all_three_present_pct": 77.69688947716745,
+    "age_missing": 281,
+    "sex_missing": 294,
+    "localization_missing": 334
+  },
+  "val_metrics": {
+    "a_probs": {
+      "accuracy": 0.7985365853658537,
+      "balanced_accuracy": 0.6520227016366013,
+      "sensitivity": {
+        "akiec": 0.4375,
+        "bcc": 0.8095238095238095,
+        "bkl": 0.5454545454545454,
+        "df": 0.4,
+        "mel": 0.6125,
+        "nv": 0.8955441928414901,
+        "vasc": 0.8636363636363636
+      },
+      "mel_sensitivity": 0.6125,
+      "bcc_sensitivity": 0.8095238095238095,
+      "mean_reward": 0.5687804818153381,
+      "malignant_mismanagement": 0.24449877750611246,
+      "benign_false_alarm": 0.12309567336989641,
+      "refer_rate": 0.0,
+      "confusion_matrix": [
+        [
+          28,
+          19,
+          6,
+          0,
+          6,
+          4,
+          1
+        ],
+        [
+          6,
+          85,
+          1,
+          0,
+          8,
+          5,
+          0
+        ],
+        [
+          9,
+          12,
+          120,
+          1,
+          44,
+          34,
+          0
+        ],
+        [
+          0,
+          7,
+          2,
+          12,
+          4,
+          5,
+          0
+        ],
+        [
+          2,
+          8,
+          10,
+          2,
+          147,
+          71,
+          0
+        ],
+        [
+          8,
+          19,
+          15,
+          2,
+          99,
+          1226,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          19
+        ]
+      ],
+      "n": 2050,
+      "n_features": 7
+    },
+    "b_probs_metadata": {
+      "accuracy": 0.8136585365853658,
+      "balanced_accuracy": 0.6734548502646958,
+      "sensitivity": {
+        "akiec": 0.46875,
+        "bcc": 0.8095238095238095,
+        "bkl": 0.5227272727272727,
+        "df": 0.5333333333333333,
+        "mel": 0.5958333333333333,
+        "nv": 0.9203798392987582,
+        "vasc": 0.8636363636363636
+      },
+      "mel_sensitivity": 0.5958333333333333,
+      "bcc_sensitivity": 0.8095238095238095,
+      "mean_reward": 0.6156097650527954,
+      "malignant_mismanagement": 0.24449877750611246,
+      "benign_false_alarm": 0.10420475319926874,
+      "refer_rate": 0.0,
+      "confusion_matrix": [
+        [
+          30,
+          18,
+          5,
+          0,
+          7,
+          3,
+          1
+        ],
+        [
+          5,
+          85,
+          2,
+          0,
+          6,
+          7,
+          0
+        ],
+        [
+          11,
+          11,
+          115,
+          0,
+          45,
+          38,
+          0
+        ],
+        [
+          2,
+          4,
+          0,
+          16,
+          1,
+          7,
+          0
+        ],
+        [
+          4,
+          11,
+          10,
+          2,
+          143,
+          70,
+          0
+        ],
+        [
+          4,
+          17,
+          10,
+          1,
+          76,
+          1260,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          19
+        ]
+      ],
+      "n": 2050,
+      "n_features": 25
+    },
+    "c_probs_uncertainty": {
+      "accuracy": 0.7965853658536586,
+      "balanced_accuracy": 0.6674023557228191,
+      "sensitivity": {
+        "akiec": 0.4375,
+        "bcc": 0.8380952380952381,
+        "bkl": 0.5454545454545454,
+        "df": 0.43333333333333335,
+        "mel": 0.6208333333333333,
+        "nv": 0.887509130752374,
+        "vasc": 0.9090909090909091
+      },
+      "mel_sensitivity": 0.6208333333333333,
+      "bcc_sensitivity": 0.8380952380952381,
+      "mean_reward": 0.5726829171180725,
+      "malignant_mismanagement": 0.23471882640586797,
+      "benign_false_alarm": 0.125533211456429,
+      "refer_rate": 0.0,
+      "confusion_matrix": [
+        [
+          28,
+          18,
+          6,
+          0,
+          7,
+          4,
+          1
+        ],
+        [
+          6,
+          88,
+          0,
+          0,
+          6,
+          5,
+          0
+        ],
+        [
+          9,
+          11,
+          120,
+          1,
+          44,
+          35,
+          0
+        ],
+        [
+          1,
+          7,
+          1,
+          13,
+          5,
+          3,
+          0
+        ],
+        [
+          2,
+          9,
+          9,
+          2,
+          149,
+          69,
+          0
+        ],
+        [
+          8,
+          19,
+          19,
+          4,
+          102,
+          1215,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          20
+        ]
+      ],
+      "n": 2050,
+      "n_features": 9
+    }
+  },
+  "delta_mean_reward": {
+    "b_minus_a": 0.046829283237457275,
+    "c_minus_a": 0.003902435302734375
+  },
+  "paired_bootstrap": {
+    "b_minus_a": {
+      "balanced_accuracy": {
+        "diff_estimate": 0.021432148628094505,
+        "ci_low": -0.0006308624338134089,
+        "ci_high": 0.047132057408933066,
+        "p_value": 0.058,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "mel_sensitivity": {
+        "diff_estimate": -0.01666666666666672,
+        "ci_low": -0.0637539585248749,
+        "ci_high": 0.02992138364779871,
+        "p_value": 0.526,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "bcc_sensitivity": {
+        "diff_estimate": 0.0,
+        "ci_low": -0.05555555555555558,
+        "ci_high": 0.058838089691322,
+        "p_value": 1.0,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "mean_reward": {
+        "diff_estimate": 0.046829283237457275,
+        "ci_low": -0.022926807403564453,
+        "ci_high": 0.11708537340164178,
+        "p_value": 0.186,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "malignant_mismanagement": {
+        "diff_estimate": 0.0,
+        "ci_low": -0.030538255793522182,
+        "ci_high": 0.032004455445544554,
+        "p_value": 1.0,
+        "n_boot": 2000,
+        "seed": 0
+      },
+      "benign_false_alarm": {
+        "diff_estimate": -0.01889092017062767,
+        "ci_low": -0.03134519404645987,
+        "ci_high": -0.006111541055295944,
+        "p_value": 0.005,
+        "n_boot": 2000,
+        "seed": 0
+      }
+    },
+    "c_minus_a": {
+      "balanced_accuracy": {
+        "diff_estimate": 0.015379654086217887,
+        "ci_low": 0.0010016111851156278,
+        "ci_high": 0.03611459204621575,
+        "p_value": 0.03,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "mel_sensitivity": {
+        "diff_estimate": 0.008333333333333304,
+        "ci_low": -0.012049407306645868,
+        "ci_high": 0.02765296979006654,
+        "p_value": 0.59,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "bcc_sensitivity": {
+        "diff_estimate": 0.02857142857142858,
+        "ci_low": 0.0,
+        "ci_high": 0.06603773584905659,
+        "p_value": 0.108,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "mean_reward": {
+        "diff_estimate": 0.003902435302734375,
+        "ci_low": -0.02634143829345703,
+        "ci_high": 0.034646366536617214,
+        "p_value": 0.841,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "malignant_mismanagement": {
+        "diff_estimate": -0.009779951100244488,
+        "ci_low": -0.021952561273779016,
+        "ci_high": 0.0023311384876805474,
+        "p_value": 0.137,
+        "n_boot": 2000,
+        "seed": 1
+      },
+      "benign_false_alarm": {
+        "diff_estimate": 0.0024375380865326035,
+        "ci_low": -0.0036454224836202803,
+        "ci_high": 0.008547008547008544,
+        "p_value": 0.487,
+        "n_boot": 2000,
+        "seed": 1
+      }
+    }
+  },
+  "stop_sequential_rethink": false,
+  "stop_threshold": 0.01,
+  "note": "If b\u2212a < ~0.01 R, request_metadata adds little at zero cost \u2192 sequential design needs rethinking."
+}
