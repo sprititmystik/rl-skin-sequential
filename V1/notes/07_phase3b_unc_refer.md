@@ -1,6 +1,6 @@
-# Phase 3 — OOF matched baselines + one-step unc/refer DQN
+# Phase 3b / 3c — OOF unc/refer DQN (uncalibrated v1 → calibrated)
 
-Date: 2026-10-24. Features: `features/oof/`. Eval: `results/raw/phase3_oof_eval/`.  
+Date: 2026-10-24 (v1) / 2026-10-31 (calibrated).  
 **Phase 1 reproduction trainer untouched** (`train_onestep_dqn.py` + Skin_RL TD quirk).
 
 ## TD target (important)
@@ -12,7 +12,14 @@ Date: 2026-10-24. Features: `features/oof/`. Eval: `results/raw/phase3_oof_eval/
 
 Phase 3 episodes are **one lesion** (`n_patients=1`), so every transition is terminal — the Skin_RL quirk would wipe the table reward. Tests: `tests/test_td_target.py`.
 
-## Matched non-RL baselines (OOF probs)
+---
+
+## v1 (uncalibrated) — kept for comparison
+
+Features: `features/oof/`. Eval: `results/raw/phase3_oof_eval/`.  
+Trainer settings (v1): lr 0.025, ε 0.2→0.1 over 100k frames, update every 4, 15k episodes, val every 50.
+
+### Matched non-RL baselines (OOF probs, uncalibrated)
 
 Weight grid = **original pre-specified** only: malignant `{0.5,1,2,4,8}` × benign `{0.5,1,2}` → **10 125** configs (HAM OOF val).  
 Refer reward primary **−1** (upstream `unkn`). Referred malignant = **not** mismanagement. Always report refer rate.
@@ -29,14 +36,14 @@ Refer reward primary **−1** (upstream `unkn`). Referred malignant = **not** mi
 
 Best weighted weights (val R 0.537): `mel=0.5,…,nv=2` (see `weight_tuning.json`).
 
-## RL (per-seed mean ± SD; standard TD; checkpoint = val reward)
+### RL (per-seed mean ± SD; standard TD; checkpoint = val reward)
 
 | Method | Bacc | MEL | Mean R | Malig. mism. | Refer |
 |--------|------|-----|--------|--------------|-------|
 | Probs-only DQN | 0.583 ± 0.042 | 0.450 ± 0.085 | 0.468 ± 0.070 | 0.358 ± 0.037 | 0 |
 | Unc+refer DQN (r=−1) | 0.519 ± 0.040 | 0.436 ± 0.055 | 0.497 ± 0.041 | 0.302 ± 0.020 | 0.065 ± 0.030 |
 
-### Refer-reward sensitivity (same architecture)
+#### Refer-reward sensitivity (same architecture)
 
 | Refer R | Bacc | Mean R | Malig. mism. | Refer rate |
 |---------|------|--------|--------------|------------|
@@ -44,11 +51,100 @@ Best weighted weights (val R 0.537): `mel=0.5,…,nv=2` (see `weight_tuning.json
 | −0.5 | 0.461 ± 0.069 | 0.526 ± 0.040 | 0.269 ± 0.019 | 0.126 ± 0.030 |
 | 0 | 0.404 ± 0.029 | **0.612 ± 0.035** | **0.195 ± 0.024** | 0.223 ± 0.036 |
 
-## Paired tests (median p over matched seeds)
+### Paired tests (median p over matched seeds) — v1
 
 Vs **probs-only DQN**: unc+refer improves mismanagement (median p≈0) and mean reward (median p≈0.05).  
 Vs **(b) entropy→expected-reward**: unc+refer higher mean reward (median ΔR≈+0.31, p≈0) but **worse** mismanagement than the aggressive refer rule.
 
-## Takeaway
+### Takeaway (v1)
 
-OOF CNN and weighted-probs remain strongest on reward/bacc. One-step DQN with corrected TD still does not beat them on this OOF state; softer refer rewards increase refer rate and cut mismanagement at the cost of bacc. Phase 4 should make uncertainty/metadata **optional** (sequential cost) rather than always-on features.
+OOF CNN and weighted-probs remain strongest on reward/bacc. One-step DQN with corrected TD still does not beat them on this OOF state; softer refer rewards increase refer rate and cut mismanagement at the cost of bacc. Expected-reward rule under-performed on uncalibrated probs (mean R 0.283) — symptom of class-prior mismatch → motivates calibration below.
+
+---
+
+## Phase 3c — calibrated OOF (`features/oof_cal/`)
+
+Raw OOF kept at `features/oof/`. Script: `scripts/calibrate_oof.py`; report: `results/raw/phase3c_calibration/calibration_report.json`. Eval: `results/raw/phase3c_cal_eval/`.
+
+### Calibration procedure (no CNN retraining)
+
+1. **Prior correction** on RL-train split (lesion-level GroupShuffleSplit, `split_seed=111`): \(p_{\mathrm{adj}}(c) \propto p(c)·π(c)\), \(π\) = class frequencies on HAM RL-train, then renormalise.  
+   \(π\): akiec 0.033, bcc 0.051, bkl 0.110, df 0.011, mel 0.110, nv 0.670, vasc 0.015.
+2. **Temperature scaling** on \(p_{\mathrm{adj}}\): one \(T\) fit by NLL on RL-train only → **T = 1.208**. Applied to HAM val and ISIC.
+3. Entropy recomputed from calibrated probs; MI kept; both standardised with train-split mean/SD.
+
+### Before / after (ECE 15 bins; argmax bacc)
+
+| Stage | Split | ECE | NLL | Argmax bacc |
+|-------|-------|-----|-----|-------------|
+| Raw | HAM val | 0.0712 | 0.7317 | 0.738 |
+| Raw | ISIC | 0.0256 | 0.6337 | 0.770 |
+| Prior+T | HAM val | **0.0239** | **0.5337** | 0.641 |
+| Prior+T | ISIC | 0.0597 | 0.5441 | 0.636 |
+
+Per-class mean predicted prob vs observed frequency after calibration (HAM val): nv 0.667/0.668, mel 0.129/0.117, bcc 0.055/0.051 — marginals now match. Argmax bacc drops because the prior shifts mass toward nv (expected under proper scoring of a high-prevalence class).
+
+### Trainer hyperparameter change (Phase 3+ only)
+
+Logged change vs v1 (`train_onestep_dqn_v2` configs `phase3c_cal_*`):
+
+| Setting | v1 (uncalibrated) | Phase 3c |
+|---------|-------------------|----------|
+| Features | `oof` | `oof_cal` |
+| Learning rate | 0.025 | **1e−3** |
+| Episodes (1 lesion each) | 15 000 | **60 000** |
+| ε schedule | 0.2 → 0.1 over 100k frames | **1.0 → 0.05 over first 50%** (30k) |
+| Update every | 4 | **1** |
+| Val every | 50 | **1000** |
+
+**Sanity gate (HAM val):** probs-only DQN mean R ≥ expected-reward rule on calibrated probs − 0.02.  
+Gate: DQN val R **0.531** vs expected-reward val R **0.525** → **PASS**.
+
+### Non-RL + RL on calibrated probs (ISIC; 95% lesion bootstrap / per-seed ±SD)
+
+Weight grid = same original 10 125 configs; best val R 0.543 (`akiec=0.5, bcc=1, bkl=0.5, df=1, mel=1, nv=0.5, vasc=2`).
+
+| Method | Bacc | MEL | BCC | Mean R | Malig. mism. | Benign FA | Refer |
+|--------|------|-----|-----|--------|--------------|-----------|-------|
+| CNN argmax | 0.636 [0.592, 0.677] | 0.485 | 0.763 | 0.570 | 0.349 | 0.045 | 0 |
+| Expected reward | 0.605 [0.562, 0.647] | 0.760 | 0.806 | **0.624** | **0.166** | 0.152 | 0 |
+| Weighted probs | 0.652 [0.606, 0.695] | 0.690 | 0.796 | 0.622 | 0.218 | 0.119 | 0 |
+| E[R]+refer (−1) | 0.575 | 0.754 | 0.785 | 0.639 | 0.150 | 0.130 | 0.047 |
+| E[R]+refer (−0.5) | 0.490 | 0.667 | 0.742 | 0.652 | 0.085 | 0.086 | 0.191 |
+| E[R]+refer (0) | 0.386 | 0.538 | 0.634 | 0.733 | 0.029 | 0.047 | 0.360 |
+| Entropy matched (−1) | 0.560 | 0.708 | 0.731 | 0.587 | 0.166 | 0.127 | 0.045 |
+| Entropy matched (−0.5) | 0.508 | 0.667 | 0.591 | 0.587 | 0.160 | 0.109 | 0.091 |
+| Entropy matched (0) | 0.394 | 0.433 | 0.376 | 0.604 | 0.130 | 0.055 | 0.219 |
+| Probs-only DQN | 0.589 ± 0.015 | 0.488 ± 0.032 | 0.768 ± 0.010 | 0.527 ± 0.021 | 0.340 ± 0.017 | 0.056 ± 0.002 | 0 |
+| Unc+refer DQN (−1) | 0.574 ± 0.014 | 0.426 ± 0.085 | 0.746 ± 0.034 | 0.512 ± 0.040 | 0.321 ± 0.028 | 0.043 ± 0.008 | 0.032 ± 0.025 |
+| Unc+refer DQN (−0.5) | 0.522 ± 0.024 | 0.399 ± 0.038 | 0.669 ± 0.068 | 0.518 ± 0.014 | 0.300 ± 0.014 | 0.033 ± 0.007 | 0.080 ± 0.024 |
+| Unc+refer DQN (0) | 0.448 ± 0.040 | 0.345 ± 0.032 | 0.660 ± 0.077 | 0.600 ± 0.014 | 0.231 ± 0.016 | 0.025 ± 0.005 | 0.177 ± 0.037 |
+
+Full CIs: `results/raw/phase3c_cal_eval/table_primary.tsv`.
+
+### Matched refer-rate entropy baselines
+
+For each DQN refer setting, τ chosen on HAM val so \(P(H>τ)\) matches the DQN's **val** refer rate (quantile):
+
+| DQN refer R | Val refer (DQN) | τ | Achieved val refer | ISIC refer (entropy) | ISIC refer (DQN) |
+|-------------|-----------------|---|--------------------|----------------------|------------------|
+| −1 | 0.029 | 1.455 | 0.029 | 0.045 | 0.032 ± 0.025 |
+| −0.5 | 0.067 | 1.323 | 0.067 | 0.091 | 0.080 ± 0.024 |
+| 0 | 0.150 | 1.097 | 0.150 | 0.219 | 0.177 ± 0.037 |
+
+Plot (τ sweep + DQN seed points): `results/figures/phase3c_mismanagement_vs_refer_rate.png`.
+
+### Paired tests (median p over matched seeds) — calibrated
+
+Vs **probs-only DQN** (a − probs-only):  
+- Expected-reward: ΔR ≈ +0.09 (p≈0.07), Δmism ≈ −0.16 (p≈0).  
+- Unc+refer (−1): ΔR ≈ −0.03 (p≈0.14), Δmism ≈ −0.02 (p≈0.009).  
+- Unc+refer (0): ΔR ≈ +0.08 (p≈0.006), Δmism ≈ −0.10 (p≈0).
+
+Vs **matched-rate entropy baseline** (DQN − entropy):  
+- Unc+refer (−1): ΔR ≈ −0.10 (p≈0.07), Δmism ≈ +0.17 (p≈0) — entropy safer at matched rate.  
+- Unc+refer (0): ΔR ≈ −0.005 (p≈0.75), Δmism ≈ +0.10 (p≈0).
+
+### Takeaway (calibrated)
+
+Calibration fixes the broken expected-reward baseline (ISIC R 0.283 → **0.624**; mism 0.026 → 0.166 under the corrected prior — uncalibrated “low mism” was an artefact of over-calling rare classes). Probs-only DQN now clears the sanity gate and sits near CNN argmax on reward, but still trails expected-reward and weighted-probs. Softening refer reward trades bacc for lower mismanagement; at matched refer rates the entropy→E[R] rule remains safer on mismanagement. Phase 4 should make uncertainty/refer a **costed option**, not a free always-on feature.
