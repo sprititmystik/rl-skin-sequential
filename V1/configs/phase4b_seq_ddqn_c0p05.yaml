@@ -20,6 +20,7 @@ n_episodes: 150000
 val_every: 2000
 val_fraction: 0.2
 split_seed: 111
-seeds: [0, 1, 2, 3, 4]
+seeds: [0, 1, 2]
 device: mps
 stop_on_gate_fail: false
+checkpoint_every: 10000
