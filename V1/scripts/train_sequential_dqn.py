@@ -240,10 +240,16 @@ def main(config_path: str) -> None:
     (run_root / "config.yaml").write_text(Path(config_path).read_text())
 
     always_r = always_request_net_r(env_val, val_idx, info_cost)
-    # one-step probs-only reference for c=2 gate
+    # one-step probs-only DQN reference for c=2 gate (Phase 3d val mean R if available)
     from src.evaluation.metrics import mean_table_reward
 
-    onestep_r = float(mean_table_reward(ham.labels[val_idx], expected_reward_predict(ham.probs[val_idx], T7), table=T7))
+    po_summary = ROOT / "results/raw/phase3d_prior_mse_probs_only/summary.json"
+    if po_summary.exists():
+        onestep_r = float(json.loads(po_summary.read_text())["rl_val_summary"]["mean_reward"]["mean"])
+    else:
+        onestep_r = float(
+            mean_table_reward(ham.labels[val_idx], expected_reward_predict(ham.probs[val_idx], T7), table=T7)
+        )
 
     seed_rows = []
     for seed in cfg["seeds"]:
