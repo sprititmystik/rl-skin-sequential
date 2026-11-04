@@ -52,8 +52,28 @@ Split val lesions by whether fused models (a)/(b) change the E[R] decision (~10.
 
 Matches theory: high where metadata matters; ~arbitrary where indifferent (seed 2 nearly always requests even when same ≈0.80). Report: `results/raw/phase4b_c0_indifference/summary.json`.
 
-### Mid-cost training
+### Mid-cost training (HAM val)
 
-c ∈ {0.05, 0.1, 0.25}, 3 seeds each, one job at a time, resume per (cost, seed), checkpoint every 10k episodes. ISIC primary eval + figure follow.
+c ∈ {0.05, 0.1, 0.25}, 3 seeds each, one job at a time, resume per (cost, seed), checkpoint every 10k episodes.
 
-PPO deferred to 4c.
+| c | val netR | meta req | unc req |
+|---|----------|----------|---------|
+| 0.05 | 0.599 | 0.278 | ~0.15 |
+| 0.1 | 0.581 | 0.285 | ~0.05 |
+| 0.25 | 0.542 | 0.157 | ~0.03 |
+
+### ISIC per-fold primary (all costs)
+
+θ for gated matched to agent’s **HAM-val** metadata request rate. Mean ± SD over seeds; paired bootstrap vs matched gated (median p over seeds). Figure: `results/figures/phase4b_netR_vs_cost.png`. Full: `results/raw/phase4b_seq_eval/`.
+
+| c | DDQN netR | table R | MEL | BCC | mism. | bFA | meta req | **unc req** | refer | never | always | gated | Δ vs gated (med p) |
+|---|-----------|---------|-----|-----|-------|-----|----------|-------------|-------|-------|--------|-------|--------------------|
+| 0 | 0.477±0.031 | 0.477 | 0.607 | 0.670 | 0.249 | 0.111 | 0.488 | **0.305±0.195** | 0.015 | 0.505 | 0.458 | 0.547 | −0.070 (0.001) |
+| 0.05 | 0.455±0.008 | 0.478 | 0.609 | 0.657 | 0.256 | 0.110 | 0.299 | **0.158±0.107** | 0.010 | 0.505 | 0.408 | 0.540 | −0.085 (0) |
+| 0.1 | 0.453±0.028 | 0.490 | 0.608 | 0.671 | 0.240 | 0.109 | 0.306 | **0.062±0.013** | 0.019 | 0.505 | 0.358 | 0.523 | −0.070 (0) |
+| 0.25 | 0.445±0.044 | 0.496 | 0.632 | 0.692 | 0.225 | 0.126 | 0.170 | **0.033±0.021** | 0.012 | 0.505 | 0.208 | 0.506 | −0.061 (0) |
+| 2 | 0.472±0.009 | 0.472 | 0.627 | 0.702 | 0.209 | 0.136 | 0.000 | **0.000±0.000** | 0.024 | 0.505 | — | 0.505 | −0.033 (0.012) |
+
+**Uncertainty request rate:** VOI said unc alone adds ≈0 R, so expect ≈0 requests. Observed: high/variable at c=0 (free; indifference), then falls with cost → **0.00 at c=2**. Not identically zero at mid costs, but small by c≥0.1.
+
+**Takeaway:** On ISIC, matched-rate gated (and never) beat sequential DDQN on net R at all costs (paired tests significant). Agent request rates track cost; table R rises slightly as it requests less. Domain shift / policy transfer limits RL vs the logistic-gated oracle on ISIC. PPO deferred to 4c.

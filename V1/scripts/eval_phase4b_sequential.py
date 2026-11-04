@@ -130,7 +130,7 @@ def fold_avg_from_arrays(y, pred_folds, cost_folds, meta_folds, unc_folds, table
             rows.append(metrics_from_arrays(y, pf, cf, mf, uf, tf))
         else:
             rows.append(metrics_from_arrays(y[idx], pf[idx], cf[idx], mf[idx], uf[idx], tf[idx]))
-    keys = rows[0].keys()
+    keys = [k for k, v in rows[0].items() if isinstance(v, (int, float, np.floating, np.integer))]
     return {k: float(np.mean([r[k] for r in rows])) for k in keys}
 
 
@@ -226,7 +226,8 @@ def summarize_extra(seed_rows):
 
 def baseline_pack(y, pred_folds, req_rate, c):
     rows = [evaluate_predictions(y, p, reward_table=T7) for p in pred_folds]
-    m = {k: float(np.mean([r[k] for r in rows if isinstance(r[k], (int, float))])) for k in rows[0]}
+    keys = [k for k, v in rows[0].items() if isinstance(v, (int, float, np.floating, np.integer))]
+    m = {k: float(np.mean([r[k] for r in rows])) for k in keys}
     m["request_rate"] = float(req_rate)
     m["mean_info_cost"] = float(c * req_rate)
     m["mean_net_reward"] = float(m["mean_reward"] - m["mean_info_cost"])
