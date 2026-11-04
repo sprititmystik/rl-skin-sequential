@@ -44,6 +44,10 @@ Using step-3 models (a)/(b):
 
 At c∈{0, 0.05, 0.1, 0.25}, gated θ-sweep dominates always-request on net R. Figure: `results/figures/phase4a_gated_metadata_vs_cost.png`.
 
+## Update (lesion-CV VOI)
+
+See `notes/09`: 5-fold lesion CV gives ΔR (b)−(a)=**+0.066** (paired p≈0), NLL 0.533→0.494. Fused preds in `features/oof_prior/ham_fused/`.
+
 ## Takeaway
 
 Metadata has non-trivial VOI (~0.05 R at zero cost); uncertainty features alone do not. Sequential design is justified for **request_metadata**; `request_uncertainty` is optional / likely weak. Next: Phase 4b RL agent with costed requests.
