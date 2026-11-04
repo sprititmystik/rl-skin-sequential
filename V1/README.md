@@ -16,8 +16,9 @@
 - [x] Phase 3c — prior+temperature calibration; Huber DQNs on `oof_cal` (**v2**; weak gate pass; see `notes/07`)  
 - [x] Phase 3d — MSE + prior-only; one-sided gate **PASS** (absolute \|ΔR\| was a spec error; see `notes/07`)  
 - [x] Phase 3e — per-fold ISIC states (primary); unc+refer MSE DQNs; gap vs E[R] shrinks 0.073→0.019 (see `notes/07`)  
-- [x] Phase 4a — ISIC metadata OK; VOI metadata +0.047 R (continue); sequential env + non-RL gated baselines (see `notes/08`)  
-- [ ] Phase 4b — sequential RL agent  
+- [x] Phase 4a — ISIC metadata OK; VOI CV +0.066 R; gated ISIC baselines (see `notes/08`, `notes/09`)  
+- [~] Phase 4b — sequential Double DQN: c=0 gate **FAIL** (req 0.47<0.9); c=2 gate **PASS**; mid-costs held (see `notes/09`)  
+- [ ] Phase 4c — PPO  
 - [ ] Phase 5 — evaluation, ablations, figures  
 
 See `notes/01_phase0_report.md` for the Phase 0 report.
