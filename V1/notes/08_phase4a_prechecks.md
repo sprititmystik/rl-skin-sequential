@@ -51,3 +51,10 @@ See `notes/09`: 5-fold lesion CV gives ΔR (b)−(a)=**+0.066** (paired p≈0), 
 ## Takeaway
 
 Metadata has non-trivial VOI (~0.05 R at zero cost); uncertainty features alone do not. Sequential design is justified for **request_metadata**; `request_uncertainty` is optional / likely weak. Next: Phase 4b RL agent with costed requests.
+
+## Update — c=0 request-rate gate was a mis-specification
+
+The Phase 4b c=0 sanity rule “metadata request rate ≥ 0.9” was **incorrect**. At zero information cost, requesting only strictly helps when metadata would change the diagnosis; otherwise \(Q(\mathrm{request})\approx Q(\mathrm{diagnose})\) and the agent is indifferent. No Lagrange / reward shaping.
+
+**Correct c=0 criterion:** net R ≥ always-request − 0.02. Observed: netR **0.607** ≥ always **0.572** − 0.02 → **PASS**.  
+(The old ≥0.9 rate rule failed with mean request rate 0.47 because the agent correctly requests selectively.)

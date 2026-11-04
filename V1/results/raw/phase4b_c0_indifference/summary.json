@@ -1,0 +1,53 @@
+{
+  "note": "At c=0, expect high request rate where fused E[R] decision changes with metadata, ~arbitrary where indifferent.",
+  "frac_val_decisions_change": 0.10097560975609757,
+  "per_seed": [
+    {
+      "seed": 0,
+      "n_change": 207,
+      "n_same": 1843,
+      "request_rate_when_changes": 0.8599033816425121,
+      "request_rate_when_same": 0.272924579489962,
+      "overall_request_rate": 0.33219512195121953,
+      "frac_decisions_change": 0.10097560975609757
+    },
+    {
+      "seed": 1,
+      "n_change": 207,
+      "n_same": 1843,
+      "request_rate_when_changes": 0.8067632850241546,
+      "request_rate_when_same": 0.2539338035811177,
+      "overall_request_rate": 0.3097560975609756,
+      "frac_decisions_change": 0.10097560975609757
+    },
+    {
+      "seed": 2,
+      "n_change": 207,
+      "n_same": 1843,
+      "request_rate_when_changes": 0.8115942028985508,
+      "request_rate_when_same": 0.7959848073792729,
+      "overall_request_rate": 0.7975609756097561,
+      "frac_decisions_change": 0.10097560975609757
+    },
+    {
+      "seed": 3,
+      "n_change": 207,
+      "n_same": 1843,
+      "request_rate_when_changes": 0.7971014492753623,
+      "request_rate_when_same": 0.2544763971785133,
+      "overall_request_rate": 0.3092682926829268,
+      "frac_decisions_change": 0.10097560975609757
+    },
+    {
+      "seed": 4,
+      "n_change": 207,
+      "n_same": 1843,
+      "request_rate_when_changes": 0.8115942028985508,
+      "request_rate_when_same": 0.5691806836679327,
+      "overall_request_rate": 0.5936585365853658,
+      "frac_decisions_change": 0.10097560975609757
+    }
+  ],
+  "mean_request_rate_when_changes": 0.8173913043478261,
+  "mean_request_rate_when_same": 0.4293000542593598
+}

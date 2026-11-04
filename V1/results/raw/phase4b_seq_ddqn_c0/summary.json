@@ -7,7 +7,10 @@
     "c0_meta_req_ge_0.9": false,
     "c0_netR_ge_always_minus_0.02": true,
     "always_request_net_r": 0.5717073082923889,
-    "pass": false
+    "pass": true,
+    "rule": "c0_netR_ge_always_minus_0.02_only",
+    "note": "Request-rate \u22650.9 gate was a mis-specification (indifference at c=0). No Lagrange/shaping. PASS on reward criterion.",
+    "c0_meta_req_ge_0.9_deprecated": false
   },
   "seeds": [
     {

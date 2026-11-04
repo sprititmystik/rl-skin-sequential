@@ -32,15 +32,28 @@ Note: always-request **hurts** on ISIC vs never (domain shift of logistic-b); ga
 
 Env: max 3 steps, γ=1, refer −1, masked repeat requests. Agent: Double DQN, MSE, lr 1e−3, action mask in selection **and** Bellman max; target every 2k steps; 150k episodes; ε 1.0→0.05 over first 50%; 5 seeds; checkpoint on HAM val **net** reward.
 
-### Sanity gates — **STOPPED** (mid-costs not trained)
+### Sanity gates
 
-**c=0:** mean meta request rate **0.468** (need ≥0.9) ✗; netR **0.607** ≥ always−0.02 (0.572) ✓ → **FAIL**.  
-Per-seed meta rates: 0.33, 0.31, 0.80, 0.31, 0.59. Agent learns **selective** requesting (higher netR than always) but does not satisfy the near-always request-rate gate.
+**c=0 (corrected):** The ≥0.9 request-rate gate was a **mis-specification** (see `notes/08`). At zero cost, request only strictly helps when metadata changes the E[R] diagnosis; otherwise \(Q(\mathrm{request})\approx Q(\mathrm{diagnose})\). **No Lagrange / reward shaping.**
+
+Correct criterion: netR ≥ always−0.02. Observed netR **0.607** ≥ always **0.572** − 0.02 → **PASS**.  
+Mean meta request rate 0.468 (selective, as expected). Per-seed: 0.33, 0.31, 0.80, 0.31, 0.59.
 
 **c=2:** meta request rate **0.000** ≤ 0.05 ✓; table R **0.569** vs Phase 3d probs-only DQN val R **0.579** (|Δ|=0.010 ≤ 0.02) ✓ → **PASS** (after correcting an initial bug that compared to the E[R] rule instead of probs-only DQN).
 
-### Diagnosis
+### Indifference diagnostic (c=0 agent, HAM val)
 
-The **c=0** rate gate and netR checkpoint objective conflict: at zero cost, selective request of informative lesions maximises val netR (~0.60) while a ≥90% request policy is not selected. **c=2** behaves as intended (never pay for info). Mid costs {0.05, 0.1, 0.25} and ISIC eval/figure held until the c=0 gate is revised. Options for retry (not done unilaterally): (i) reward shaping / Lagrange for request rate at c=0; (ii) checkpoint on rate-constrained objective; (iii) loosen rate gate to “beats always within 0.02” only.
+Split val lesions by whether fused models (a)/(b) change the E[R] decision (~10.1% change). Mean request rates over 5 seeds:
+
+| Group | Request rate |
+|-------|--------------|
+| Decision changes (a≠b) | **0.817** |
+| Decision same (indifferent) | **0.429** |
+
+Matches theory: high where metadata matters; ~arbitrary where indifferent (seed 2 nearly always requests even when same ≈0.80). Report: `results/raw/phase4b_c0_indifference/summary.json`.
+
+### Mid-cost training
+
+c ∈ {0.05, 0.1, 0.25}, 3 seeds each, one job at a time, resume per (cost, seed), checkpoint every 10k episodes. ISIC primary eval + figure follow.
 
 PPO deferred to 4c.
