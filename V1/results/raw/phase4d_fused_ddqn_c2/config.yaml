@@ -1,0 +1,27 @@
+run_id: phase4d_fused_ddqn_c2
+description: Phase 4d fused-state sequential Double DQN, info_cost=2.0
+state_mode: fused
+info_cost: 2.0
+max_steps: 3
+refer_reward: -1.0
+dropout: 0.05
+gamma: 1.0
+loss: mse
+epsilon_start: 1.0
+epsilon_min: 0.05
+epsilon_decay_frames: 75000
+learning_rate: 0.001
+replay_capacity: 50000
+batch_size: 128
+update_every: 1
+target_update_every: 2000
+warmup_random_frames: 500
+min_replay_before_train: 500
+n_episodes: 150000
+val_every: 2000
+val_fraction: 0.2
+split_seed: 111
+seeds: [0, 1, 2]
+device: mps
+stop_on_gate_fail: false
+checkpoint_every: 10000

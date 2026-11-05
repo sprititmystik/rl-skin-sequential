@@ -1,0 +1,307 @@
+{
+  "run_id": "phase4d_fused_ddqn_c2",
+  "info_cost": 2.0,
+  "val_net_reward_mean": 0.5427642276422765,
+  "val_metadata_request_rate_mean": 0.0008130081300813008,
+  "sanity_gate": {
+    "c2_meta_req_le_0.05": true,
+    "c2_R_within_0.02_of_onestep": false,
+    "onestep_er_val_r": 0.5788292527198792,
+    "dqn_table_r_mean": 0.5447154471544716,
+    "pass": false
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "wall_clock_sec": 588.4434139728546,
+      "final_epsilon": 0.05,
+      "val": {
+        "accuracy": 0.7951219512195122,
+        "balanced_accuracy": 0.6310017121431214,
+        "sensitivity": {
+          "akiec": 0.484375,
+          "bcc": 0.7714285714285715,
+          "bkl": 0.4772727272727273,
+          "df": 0.3,
+          "mel": 0.5625,
+          "nv": 0.912344777209642,
+          "vasc": 0.9090909090909091
+        },
+        "mel_sensitivity": 0.5625,
+        "bcc_sensitivity": 0.7714285714285715,
+        "mean_reward": 0.5531707406044006,
+        "malignant_mismanagement": 0.2665036674816626,
+        "benign_false_alarm": 0.09993906154783669,
+        "refer_rate": 0.01024390243902439,
+        "confusion_matrix": [
+          [
+            31,
+            14,
+            6,
+            0,
+            7,
+            5,
+            1
+          ],
+          [
+            7,
+            81,
+            1,
+            0,
+            11,
+            5,
+            0
+          ],
+          [
+            11,
+            10,
+            105,
+            7,
+            39,
+            47,
+            1
+          ],
+          [
+            2,
+            6,
+            1,
+            9,
+            3,
+            9,
+            0
+          ],
+          [
+            1,
+            9,
+            8,
+            2,
+            135,
+            85,
+            0
+          ],
+          [
+            8,
+            26,
+            13,
+            3,
+            59,
+            1249,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            20
+          ]
+        ],
+        "n": 2050,
+        "mean_info_cost": 0.000975609756097561,
+        "mean_net_reward": 0.5521951219512196,
+        "metadata_request_rate": 0.0,
+        "uncertainty_request_rate": 0.0004878048780487805,
+        "mean_table_reward_raw": 0.5531707317073171
+      }
+    },
+    {
+      "seed": 1,
+      "wall_clock_sec": 636.5556349754333,
+      "final_epsilon": 0.05,
+      "val": {
+        "accuracy": 0.7824390243902439,
+        "balanced_accuracy": 0.6213931142381914,
+        "sensitivity": {
+          "akiec": 0.453125,
+          "bcc": 0.7619047619047619,
+          "bkl": 0.4636363636363636,
+          "df": 0.26666666666666666,
+          "mel": 0.6041666666666666,
+          "nv": 0.8911614317019723,
+          "vasc": 0.9090909090909091
+        },
+        "mel_sensitivity": 0.6041666666666666,
+        "bcc_sensitivity": 0.7619047619047619,
+        "mean_reward": 0.5385366082191467,
+        "malignant_mismanagement": 0.23471882640586797,
+        "benign_false_alarm": 0.12492382693479585,
+        "refer_rate": 0.016585365853658537,
+        "confusion_matrix": [
+          [
+            29,
+            15,
+            6,
+            0,
+            9,
+            4,
+            1
+          ],
+          [
+            7,
+            80,
+            5,
+            0,
+            11,
+            2,
+            0
+          ],
+          [
+            12,
+            10,
+            102,
+            8,
+            51,
+            36,
+            1
+          ],
+          [
+            4,
+            5,
+            1,
+            8,
+            4,
+            8,
+            0
+          ],
+          [
+            0,
+            8,
+            6,
+            2,
+            145,
+            79,
+            0
+          ],
+          [
+            9,
+            26,
+            11,
+            3,
+            84,
+            1220,
+            16
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            20
+          ]
+        ],
+        "n": 2050,
+        "mean_info_cost": 0.000975609756097561,
+        "mean_net_reward": 0.5375609756097561,
+        "metadata_request_rate": 0.0004878048780487805,
+        "uncertainty_request_rate": 0.0,
+        "mean_table_reward_raw": 0.5385365853658537
+      }
+    },
+    {
+      "seed": 2,
+      "wall_clock_sec": 617.5224330425262,
+      "final_epsilon": 0.05,
+      "val": {
+        "accuracy": 0.7975609756097561,
+        "balanced_accuracy": 0.6249583808222805,
+        "sensitivity": {
+          "akiec": 0.40625,
+          "bcc": 0.7428571428571429,
+          "bkl": 0.4772727272727273,
+          "df": 0.36666666666666664,
+          "mel": 0.55,
+          "nv": 0.9225712198685172,
+          "vasc": 0.9090909090909091
+        },
+        "mel_sensitivity": 0.55,
+        "bcc_sensitivity": 0.7428571428571429,
+        "mean_reward": 0.5424390435218811,
+        "malignant_mismanagement": 0.28361858190709044,
+        "benign_false_alarm": 0.08957952468007313,
+        "refer_rate": 0.00975609756097561,
+        "confusion_matrix": [
+          [
+            26,
+            15,
+            6,
+            0,
+            10,
+            6,
+            1
+          ],
+          [
+            6,
+            78,
+            5,
+            0,
+            11,
+            5,
+            0
+          ],
+          [
+            9,
+            6,
+            105,
+            10,
+            38,
+            51,
+            1
+          ],
+          [
+            0,
+            6,
+            2,
+            11,
+            3,
+            8,
+            0
+          ],
+          [
+            0,
+            8,
+            12,
+            2,
+            132,
+            86,
+            0
+          ],
+          [
+            7,
+            21,
+            13,
+            3,
+            57,
+            1263,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            20
+          ]
+        ],
+        "n": 2050,
+        "mean_info_cost": 0.003902439024390244,
+        "mean_net_reward": 0.5385365853658537,
+        "metadata_request_rate": 0.001951219512195122,
+        "uncertainty_request_rate": 0.0,
+        "mean_table_reward_raw": 0.5424390243902439
+      }
+    }
+  ],
+  "hardware": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "device": "mps"
+  },
+  "state_mode": "fused",
+  "encoder_n_features": 0,
+  "obs_dim": 12
+}
