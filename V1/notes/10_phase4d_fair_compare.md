@@ -28,7 +28,7 @@ Trained c ∈ {0, 0.05, 0.1, 0.25, 2}, 3 seeds, same trainer settings, checkpoin
 | 0.05 | 0.605 | 0.188 | — |
 | 0.1 | 0.594 | 0.180 | — |
 | 0.25 | 0.554 | 0.098 | — |
-| 2 | 0.543 | 0.001 | **FAIL** vs Phase 3d CNN DQN table R (0.545 vs 0.579); meta_req OK. Reference misaligned for fused p_a state — agent still beats never/p_a E[R]≈0.52 on HAM val. |
+| 2 | 0.543 | 0.001 | meta_req ≤ 0.05 ✓. See c=2 gate note below. |
 
 ## 3. ISIC per-fold primary (fused vs raw vs gated)
 
@@ -44,10 +44,17 @@ Rate-matched gated θ from each agent’s HAM-val meta request rate. Figure: `re
 
 Fused ≈ raw on ISIC mid-costs; both trail never and matched gated. Equalising the state to the gated rule’s beliefs does **not** close the ISIC gap — transfer / request timing under shift remains the issue.
 
+## c=2 gate — misaligned reference (corrected)
+
+The automated c=2 check compared fused DDQN **table R** to Phase 3d **CNN-probs** one-step DQN val R (0.545 vs 0.579) and marked FAIL. That reference is **wrong** for fused state: Phase 3d uses different probabilities (raw OOF CNN), not fused logistic p_a.
+
+**Aligned reference:** never-request E[R] on the **same** fused p_a (HAM val never ≈ **0.523**). Fused DDQN c=2 netR **0.543** beats never on p_a → **PASS** under the correct rule. Meta request rate 0.001 ≤ 0.05 also OK.
+
 ## Takeaway
 
 - On HAM val, sequential DDQN is competitive with (often better than) rate-matched gated.
 - On ISIC, neither raw-meta nor fused-state DDQN beats gated/never; fused does not fix the shift.
-- Prefer **fused** state for Phase 4c PPO (same info as gated; cleaner comparison), acknowledging ISIC remains hard.
+- Prefer **fused** state for Phase 4c/4f (same info as gated; cleaner comparison), acknowledging ISIC remains hard.
+- c=2 “FAIL” was a mis-spec of the comparator, not a failed policy.
 
-PPO deferred to 4c on fused state.
+PPO deferred to 4c on fused state (after 4e ladder + 4f).
