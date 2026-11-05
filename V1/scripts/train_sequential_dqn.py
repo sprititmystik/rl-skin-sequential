@@ -228,36 +228,39 @@ def main(config_path: str) -> None:
     cfg = yaml.safe_load(Path(config_path).read_text())
     device = resolve_device(cfg.get("device", "mps"))
     info_cost = float(cfg["info_cost"])
-    print(f"device={device} info_cost={info_cost}")
+    state_mode = str(cfg.get("state_mode", "raw_meta"))
+    print(f"device={device} info_cost={info_cost} state_mode={state_mode}")
 
     ham = load_oof_bundle("ham", source="oof_prior")
     train_idx, val_idx = lesion_level_split(ham.lesion_ids, ham.labels, cfg["val_fraction"], cfg["split_seed"])
-    enc = MetadataEncoder.fit(ham.meta.iloc[train_idx])
-    meta_all = enc.transform(ham.meta)
-
-    def make_env(indices, seed):
-        return SequentialDiagnosisEnv(
-            ham.probs[indices],
-            ham.labels[indices],
-            meta_all[indices],
-            ham.pred_entropy[indices],
-            ham.mutual_info[indices],
-            info_cost=info_cost,
-            max_steps=cfg.get("max_steps", 3),
-            refer_reward=cfg.get("refer_reward", -1.0),
-            seed=seed,
-        )
-
-    # env over full arrays; reset(options index) uses global index — so pass full arrays
-    env_train = SequentialDiagnosisEnv(
-        ham.probs, ham.labels, meta_all, ham.pred_entropy, ham.mutual_info,
-        info_cost=info_cost, max_steps=cfg.get("max_steps", 3),
-        refer_reward=cfg.get("refer_reward", -1.0), seed=0,
-    )
-    # restrict train sampling by wrapping reset — simpler: sample only from train_idx in training loop
-    # Override reset to sample from train_idx
     train_idx = np.asarray(train_idx)
     val_idx = np.asarray(val_idx)
+
+    probs_b = None
+    enc = None
+    if state_mode == "fused":
+        fused = np.load(ROOT / "features/oof_prior/ham_fused/bundle.npz")
+        assert np.array_equal(ham.image_ids.astype(str), fused["image_ids"].astype(str))
+        probs_a = fused["probs_a"].astype(np.float32)
+        probs_b = fused["probs_b"].astype(np.float32)
+        meta_all = np.zeros((len(ham.labels), 0), dtype=np.float32)
+        enc_n_features = 0
+    else:
+        enc = MetadataEncoder.fit(ham.meta.iloc[train_idx])
+        meta_all = enc.transform(ham.meta)
+        probs_a = ham.probs
+        enc_n_features = enc.n_features
+
+    env_kwargs = dict(
+        info_cost=info_cost,
+        max_steps=cfg.get("max_steps", 3),
+        refer_reward=cfg.get("refer_reward", -1.0),
+        state_mode=state_mode,
+        probs_b=probs_b,
+    )
+    env_train = SequentialDiagnosisEnv(
+        probs_a, ham.labels, meta_all, ham.pred_entropy, ham.mutual_info, seed=0, **env_kwargs
+    )
     _orig_reset = env_train.reset
 
     def reset_train(*, seed=None, options=None):
@@ -269,9 +272,7 @@ def main(config_path: str) -> None:
 
     env_train.reset = reset_train  # type: ignore
     env_val = SequentialDiagnosisEnv(
-        ham.probs, ham.labels, meta_all, ham.pred_entropy, ham.mutual_info,
-        info_cost=info_cost, max_steps=cfg.get("max_steps", 3),
-        refer_reward=cfg.get("refer_reward", -1.0), seed=1,
+        probs_a, ham.labels, meta_all, ham.pred_entropy, ham.mutual_info, seed=1, **env_kwargs
     )
 
     run_root = ROOT / "results" / "raw" / cfg["run_id"]
@@ -353,7 +354,9 @@ def main(config_path: str) -> None:
         "sanity_gate": gates,
         "seeds": seed_rows,
         "hardware": {"platform": platform.platform(), "device": str(device)},
-        "encoder_n_features": enc.n_features,
+        "state_mode": state_mode,
+        "encoder_n_features": enc_n_features,
+        "obs_dim": env_train.obs_dim,
     }
     (run_root / "summary.json").write_text(json.dumps(summary, indent=2))
     print("SANITY", gates)
