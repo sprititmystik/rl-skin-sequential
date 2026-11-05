@@ -94,3 +94,34 @@ def test_uncertainty_reveal():
     u0 = 7 + env.d_meta + 1
     assert obs[u0 + 2] == 1.0
     assert abs(obs[u0] - 0.3) < 1e-5
+
+
+def _fused_env(info_cost=0.1):
+    pa = np.array([[0.1, 0.1, 0.1, 0.1, 0.1, 0.4, 0.1]], dtype=np.float32)
+    pb = np.array([[0.05, 0.05, 0.05, 0.05, 0.05, 0.7, 0.05]], dtype=np.float32)
+    labels = np.array([5], dtype=np.int64)
+    meta = np.zeros((1, 0), dtype=np.float32)
+    ent = np.array([0.3], dtype=np.float32)
+    mi = np.array([0.01], dtype=np.float32)
+    return SequentialDiagnosisEnv(
+        pa, labels, meta, ent, mi, info_cost=info_cost, max_steps=3, seed=0, state_mode="fused", probs_b=pb
+    )
+
+
+def test_fused_obs_starts_as_pa():
+    env = _fused_env()
+    obs, _ = env.reset(options={"index": 0})
+    assert env.obs_dim == 12
+    assert env.d_meta == 0
+    assert np.allclose(obs[:7], env.probs[0])
+    assert obs[7] == 0.0  # meta flag
+
+
+def test_fused_meta_request_swaps_to_pb():
+    env = _fused_env(info_cost=0.2)
+    env.reset(options={"index": 0})
+    obs, r, term, _, info = env.step(ACT_REQUEST_META)
+    assert not term and r == -0.2 and info["reveal"] == "metadata"
+    assert obs[7] == 1.0
+    assert np.allclose(obs[:7], env.probs_b[0])
+    assert env.action_masks()[ACT_REQUEST_META] == False

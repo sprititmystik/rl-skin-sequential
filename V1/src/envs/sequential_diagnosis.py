@@ -23,7 +23,12 @@ N_ACTIONS = 10
 
 
 class SequentialDiagnosisEnv(gym.Env):
-    """State = probs(7) + meta_slots(d_meta) + meta_flag(1) + unc_slots(2) + unc_flag(1) + step(1)."""
+    """Sequential diagnosis with two state encodings.
+
+    raw_meta (Phase 4b): probs(7) + meta_slots(d_meta) + meta_flag + unc(2) + unc_flag + step.
+    fused (Phase 4d): current_belief(7) [=p_a before meta request, p_b after] + meta_flag
+        + unc(2) + unc_flag + step. No raw metadata one-hots — same info as the gated rule.
+    """
 
     metadata = {"render_modes": []}
 
@@ -39,23 +44,41 @@ class SequentialDiagnosisEnv(gym.Env):
         refer_reward: float = -1.0,
         reward_table: np.ndarray | None = None,
         seed: int | None = 0,
+        state_mode: str = "raw_meta",
+        probs_b: np.ndarray | None = None,
     ):
         super().__init__()
-        self.probs = np.asarray(probs, dtype=np.float32)
+        self.state_mode = str(state_mode)
+        if self.state_mode not in ("raw_meta", "fused"):
+            raise ValueError(f"Unknown state_mode={state_mode}")
+        self.probs = np.asarray(probs, dtype=np.float32)  # p_a / CNN probs
         self.labels = np.asarray(labels, dtype=np.int64)
-        self.meta_full = np.asarray(metadata_features, dtype=np.float32)
         self.entropy = np.asarray(entropy, dtype=np.float32).reshape(-1)
         self.mutual_info = np.asarray(mutual_info, dtype=np.float32).reshape(-1)
-        assert len(self.probs) == len(self.labels) == len(self.meta_full)
         self.n = len(self.labels)
-        self.d_meta = self.meta_full.shape[1]
+        assert len(self.probs) == self.n == len(self.entropy) == len(self.mutual_info)
+
+        if self.state_mode == "fused":
+            if probs_b is None:
+                raise ValueError("fused state_mode requires probs_b")
+            self.probs_b = np.asarray(probs_b, dtype=np.float32)
+            assert self.probs_b.shape == self.probs.shape
+            # no raw meta slots
+            self.meta_full = np.zeros((self.n, 0), dtype=np.float32)
+            self.d_meta = 0
+        else:
+            self.probs_b = None
+            self.meta_full = np.asarray(metadata_features, dtype=np.float32)
+            assert len(self.meta_full) == self.n
+            self.d_meta = int(self.meta_full.shape[1])
+
         self.info_cost = float(info_cost)
         self.max_steps = int(max_steps)
         self.refer_reward = float(refer_reward)
         self.reward_table = DIAGNOSIS_REWARD_TABLE if reward_table is None else reward_table
         self._reward_table_refer = reward_table_with_refer(self.refer_reward)
 
-        # obs dim
+        # obs dim: 7 + d_meta + meta_flag + unc(2) + unc_flag + step
         self.obs_dim = 7 + self.d_meta + 1 + 2 + 1 + 1
         self.observation_space = spaces.Box(low=-np.inf, high=np.inf, shape=(self.obs_dim,), dtype=np.float32)
         self.action_space = spaces.Discrete(N_ACTIONS)
@@ -69,13 +92,17 @@ class SequentialDiagnosisEnv(gym.Env):
 
     def _obs(self) -> np.ndarray:
         o = np.zeros(self.obs_dim, dtype=np.float32)
-        o[:7] = self.probs[self._idx]
-        base = 7
-        if self._meta_revealed:
-            o[base : base + self.d_meta] = self.meta_full[self._idx]
-            o[base + self.d_meta] = 1.0
-        # else zeros + flag 0
-        u0 = base + self.d_meta + 1
+        if self.state_mode == "fused":
+            o[:7] = self.probs_b[self._idx] if self._meta_revealed else self.probs[self._idx]
+            o[7] = 1.0 if self._meta_revealed else 0.0
+            u0 = 8
+        else:
+            o[:7] = self.probs[self._idx]
+            base = 7
+            if self._meta_revealed:
+                o[base : base + self.d_meta] = self.meta_full[self._idx]
+                o[base + self.d_meta] = 1.0
+            u0 = base + self.d_meta + 1
         if self._unc_revealed:
             o[u0] = self.entropy[self._idx]
             o[u0 + 1] = self.mutual_info[self._idx]
