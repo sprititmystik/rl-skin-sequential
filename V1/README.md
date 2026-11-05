@@ -18,7 +18,8 @@
 - [x] Phase 3e — per-fold ISIC states (primary); unc+refer MSE DQNs; gap vs E[R] shrinks 0.073→0.019 (see `notes/07`)  
 - [x] Phase 4a — ISIC metadata OK; VOI CV +0.066 R; gated ISIC baselines (see `notes/08`, `notes/09`)  
 - [x] Phase 4b — sequential DDQN all costs; c=0 PASS (reward-only); ISIC eval vs matched gated (see `notes/09`)  
-- [ ] Phase 4c — PPO  
+- [x] Phase 4d — HAM h2h (DDQN≥gated in-domain); fused-state DDQN; ISIC fused≈raw≪gated (see `notes/10`)  
+- [ ] Phase 4c — PPO (fused state)  
 - [ ] Phase 5 — evaluation, ablations, figures  
 
 See `notes/01_phase0_report.md` for the Phase 0 report.
