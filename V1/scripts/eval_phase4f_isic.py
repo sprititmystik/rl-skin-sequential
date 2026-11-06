@@ -178,10 +178,7 @@ def main() -> None:
                 if not (sd / "q_network.pt").exists():
                     continue
                 q = load_q(sd / "q_network.pt", residual=False, device=device)
-                ham_env.info_cost = c
-                d4_rows_ham.append(rollout(q, ham_env, c, device))
-                # restrict to val
-                d4_rows_ham[-1] = rollout_metrics_val(q, ham_env, val_idx, c, device)
+                d4_rows_ham.append(rollout_metrics_val(q, ham_env, val_idx, c, device))
                 d4_rows_isic.append(fold_avg_agent(q, pa_folds, pb_folds, y, ent, mi, c, device))
         results[str(c)]["fused_4d"] = {
             "isic": summarize_extra(d4_rows_isic) if d4_rows_isic else None,
