@@ -42,6 +42,32 @@ Lesion decisions matched within each rung’s design; cumulative rungs keep L0�
 
 Ladder isolates which inherited Barata/Skin_RL choices hurt ISIC reward and mismanagement under the Phase 1 feature setting. Not a claim about sequential agents (4b–4d).
 
-## Results
+## Results (filled after runs)
 
-*Filled after runs — see update section below / `results/raw/phase4e_ladder/`.*
+Figure: `results/figures/phase4e_ladder_primary.png`. Full: `results/raw/phase4e_ladder/summary.json`.
+
+### Primary (ISIC, mean ± SD over 5 seeds)
+
+| Rung | mean R | mism. | bacc | MEL | BCC | bFA | E[R] (same probs) |
+|------|--------|-------|------|-----|-----|-----|-------------------|
+| L0 | **0.703±0.023** | 0.123±0.025 | 0.755 | 0.808 | — | — | 0.638 |
+| L1 | 0.680±0.036 | 0.139±0.028 | 0.753 | 0.788 | — | — | 0.638 |
+| L2 | 0.687±0.043 | 0.126±0.016 | 0.752 | 0.807 | — | — | 0.638 |
+| L3 | 0.677±0.019 | 0.114±0.012 | 0.753 | 0.827 | — | — | 0.638 |
+| L4 | 0.662±0.030 | 0.121±0.027 | 0.715 | 0.839 | — | — | 0.749 |
+| L5 | 0.659±0.018 | **0.089±0.013** | 0.727 | 0.868 | — | — | 0.749 |
+
+### Paired (median p over seeds)
+
+| Contrast | ΔR (med p) | Δ mism (med p) |
+|----------|------------|----------------|
+| L1 vs L0 | −0.023 (0.35) | +0.016 (0.012) |
+| L2 vs L1 | +0.007 (0.22) | −0.014 (0.029) |
+| L3 vs L2 | −0.010 (0.23) | −0.012 (0.14) |
+| L4 vs L3 | −0.015 (0.23) | +0.007 (0.43) |
+| L5 vs L4 | −0.004 (0.79) | **−0.032 (0.022)** |
+| **L5 vs L0** | −0.045 (0.24) | **−0.035 (0.003)** |
+
+### Takeaway
+
+On the Phase 1 rescaled setting, **L0 already beats E[R] on mean R** (0.703 vs 0.638). Fixing the TD quirk / MSE / one-lesion / prior / our schedule does **not** raise mean R further; L5 **cuts malignant mismanagement** vs L0 (0.089 vs 0.123, paired p≈0.003) at a non-significant cost in R. Prior correction (L4) raises the E[R] reference but the DQN does not catch it on mean R.
