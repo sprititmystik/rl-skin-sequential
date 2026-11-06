@@ -41,6 +41,39 @@ class QNetwork(nn.Module):
         return self.head(x)
 
 
+class ResidualQNetwork(QNetwork):
+    """Phase 4f: Q_diag(s,a) = Σ_c p(c) R[c,a] + g_θ(s)_a; request/refer = g only."""
+
+    def __init__(
+        self,
+        n_features: int = 512,
+        n_classes: int = 7,
+        n_actions: int = 7,
+        dropout: float = 0.05,
+        reward_table: np.ndarray | None = None,
+        n_diag: int = 7,
+    ):
+        super().__init__(n_features, n_classes, n_actions, dropout)
+        self.n_diag = int(n_diag)
+        if reward_table is None:
+            from src.rewards import DIAGNOSIS_REWARD_TABLE
+
+            reward_table = DIAGNOSIS_REWARD_TABLE
+        r = np.asarray(reward_table, dtype=np.float32)[:n_diag, :n_diag]
+        self.register_buffer("R", torch.tensor(r, dtype=torch.float32))
+
+    def forward_g(self, state: torch.Tensor) -> torch.Tensor:
+        return super().forward(state)
+
+    def forward(self, state: torch.Tensor) -> torch.Tensor:
+        g = self.forward_g(state)
+        p = state[..., : self.n_diag]
+        er = p @ self.R
+        q = g.clone()
+        q[..., : self.n_diag] = er + g[..., : self.n_diag]
+        return q
+
+
 @dataclass
 class Transition:
     state: np.ndarray

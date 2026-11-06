@@ -105,8 +105,12 @@ def train_double_dqn_step(
     device: torch.device,
     d_meta: int,
     max_steps: int,
+    residual_lambda: float = 0.0,
 ) -> float:
-    """Double DQN: a* = argmax_{valid} Q_online(s'); y = r + γ Q_target(s', a*) (1−d)."""
+    """Double DQN: a* = argmax_{valid} Q_online(s'); y = r + γ Q_target(s', a*) (1−d).
+
+    If residual_lambda>0 and q_net has forward_g, add λ‖g_diag‖² on diagnose heads.
+    """
     states, actions, rewards, next_states, dones = sample_batch(buffer, batch_size, device)
     next_mask = masks_from_obs_batch(next_states, d_meta, max_steps)
 
@@ -119,6 +123,10 @@ def train_double_dqn_step(
 
     q_taken = q_net(states).gather(1, actions.unsqueeze(1)).squeeze(1)
     loss = F.mse_loss(q_taken, targets)
+    if residual_lambda > 0 and hasattr(q_net, "forward_g"):
+        g = q_net.forward_g(states)
+        n_diag = int(getattr(q_net, "n_diag", 7))
+        loss = loss + float(residual_lambda) * (g[:, :n_diag] ** 2).mean()
     optimizer.zero_grad()
     loss.backward()
     torch.nn.utils.clip_grad_norm_(q_net.parameters(), 1.0)

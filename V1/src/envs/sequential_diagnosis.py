@@ -89,11 +89,25 @@ class SequentialDiagnosisEnv(gym.Env):
         self._meta_revealed = False
         self._unc_revealed = False
         self._terminated = False
+        # Optional per-episode belief overrides (Phase 4f domain randomisation)
+        self._pa_override: np.ndarray | None = None
+        self._pb_override: np.ndarray | None = None
+
+    def set_belief_overrides(self, pa: np.ndarray | None, pb: np.ndarray | None) -> None:
+        self._pa_override = None if pa is None else np.asarray(pa, dtype=np.float32).reshape(7)
+        self._pb_override = None if pb is None else np.asarray(pb, dtype=np.float32).reshape(7)
+
+    def _current_pa(self) -> np.ndarray:
+        return self.probs[self._idx] if self._pa_override is None else self._pa_override
+
+    def _current_pb(self) -> np.ndarray:
+        assert self.probs_b is not None
+        return self.probs_b[self._idx] if self._pb_override is None else self._pb_override
 
     def _obs(self) -> np.ndarray:
         o = np.zeros(self.obs_dim, dtype=np.float32)
         if self.state_mode == "fused":
-            o[:7] = self.probs_b[self._idx] if self._meta_revealed else self.probs[self._idx]
+            o[:7] = self._current_pb() if self._meta_revealed else self._current_pa()
             o[7] = 1.0 if self._meta_revealed else 0.0
             u0 = 8
         else:
@@ -134,6 +148,10 @@ class SequentialDiagnosisEnv(gym.Env):
         self._meta_revealed = False
         self._unc_revealed = False
         self._terminated = False
+        self._pa_override = None
+        self._pb_override = None
+        if options and "pa_override" in options:
+            self.set_belief_overrides(options.get("pa_override"), options.get("pb_override"))
         return self._obs(), {"index": self._idx, "label": int(self.labels[self._idx])}
 
     def step(self, action: int):
