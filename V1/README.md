@@ -20,7 +20,7 @@
 - [x] Phase 4b — sequential DDQN all costs; c=0 PASS (reward-only); ISIC eval vs matched gated (see `notes/09`)  
 - [x] Phase 4d — HAM h2h (DDQN≥gated in-domain); fused-state DDQN; ISIC fused≈raw≪gated (see `notes/10`)  
 - [x] Phase 4e — Barata DQN ladder L0→L5 on Phase 1 setting (see `notes/11`)  
-- [ ] Phase 4f — shift-robust sequential (fused); prereg `notes/12`  
+- [x] Phase 4f — shift-robust A/B/C; ISIC↑ vs 4d but **FAIL** vs gated (see `notes/12`)  
 - [ ] Phase 4c — PPO (fused state)  
 - [ ] Phase 5 — evaluation, ablations, figures  
 
