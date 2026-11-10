@@ -1,0 +1,24 @@
+{
+  "split": "lesion_level_GroupShuffleSplit",
+  "split_seed": 111,
+  "n_train": 7965,
+  "n_val": 2050,
+  "n_test": 1511,
+  "n_lesion_decisions": 60000,
+  "isic_feature_rescale": 2.003,
+  "prior_correct_probs": true,
+  "state_mode": "probs_only",
+  "n_features": 7,
+  "n_classes": 0,
+  "rung": "L6",
+  "post_hoc": true,
+  "class_names": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ]
+}

@@ -1,0 +1,30 @@
+run_id: phase4e_L6
+rung: L6
+description: "POST-HOC: L5 + calibrated probs only (drop 512-d features)"
+n_features: 7
+n_classes: 0
+n_actions: 7
+dropout: 0.05
+gamma: 0.99
+epsilon_start: 1.0
+epsilon_min: 0.05
+epsilon_decay_frames: 30000
+learning_rate: 0.001
+replay_capacity: 10000
+batch_size: 100
+update_every: 4
+target_update_every: 8000
+warmup_random_frames: 20
+min_replay_before_train: 100
+n_patients_per_episode: 1
+n_episodes: 60000
+val_every: 1000
+val_fraction: 0.2
+split_seed: 111
+seeds: [0, 1, 2, 3, 4]
+device: mps
+td_mode: standard
+loss: mse
+prior_correct_probs: true
+state_mode: probs_only
+post_hoc: true

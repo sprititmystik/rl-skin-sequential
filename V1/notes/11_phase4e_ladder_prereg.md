@@ -84,4 +84,18 @@ Endpoints: same ISIC primary/secondary; paired L6 vs L5, L6 vs L0, and L6 vs E[R
 
 ### L6 results
 
-*Filled after run.*
+| Rung | mean R | mism. | bacc | MEL | BCC | bFA | E[R] |
+|------|--------|-------|------|-----|-----|-----|------|
+| L5 | 0.659±0.018 | 0.089±0.013 | 0.727 | 0.868 | 0.723 | 0.187 | 0.749 |
+| **L6** (post-hoc) | **0.594±0.058** | 0.097±0.019 | 0.715 | 0.851 | 0.744 | 0.201 | 0.749 |
+| L0 | 0.703±0.023 | 0.123±0.025 | 0.755 | 0.808 | 0.778 | 0.154 | 0.638 |
+
+Paired (mean Δ; median bootstrap *p*):
+
+| Contrast | ΔR (med *p*) | Δ mism (med *p*) |
+|----------|--------------|------------------|
+| L6 vs L5 | −0.064 (0.14) | +0.008 (0.45) |
+| L6 vs L0 | **−0.109 (0.018)** | −0.026 (0.026) |
+| L6 vs E[R] | **−0.154 (0.015)** | **−0.177 (0.000)** |
+
+**Takeaway (L6):** Dropping the 512-d features removes the Phase 1 domain cue and **cuts mean R** vs L5/L0 (and vs E[R] 0.749); the DQN does not recover the prior-corrected E[R] rule. Mismanagement stays near L5 and is far below E[R]’s mismanagement. Supports the feature-leak hypothesis for L0–L5’s high ISIC R, without a free lunch on reward once features are removed.
