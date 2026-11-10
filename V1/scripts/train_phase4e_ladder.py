@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Phase 4e ladder: improve Barata DQN on Phase 1 (rescaled features∥probs) setting.
 
-Rungs L0–L5 controlled by configs/phase4e_L*.yaml. Resume per seed.
+Rungs L0–L6 controlled by configs/phase4e_L*.yaml. Resume per seed.
+L6 is post-hoc: L5 trainer + prior-corrected probs only (drop 512-d features).
 """
 
 from __future__ import annotations
@@ -52,16 +53,19 @@ def predict_greedy(q_net: QNetwork, states: np.ndarray, device: torch.device, ba
     return np.concatenate(preds)
 
 
-def build_phase1_states(ham, test, train_idx, prior_correct_probs: bool):
-    """features∥probs; ISIC features ×(10015/5000); optional prior correction on probs."""
-    ham_f = ham.features.astype(np.float32)
+def build_phase1_states(ham, test, train_idx, prior_correct_probs: bool, state_mode: str = "features_probs"):
+    """Phase 1 states: features∥probs (default) or probs-only; optional prior correction."""
     ham_p = ham.probs.astype(np.float32)
-    test_f = (test.features * ISIC_RESCALE).astype(np.float32)
     test_p = test.probs.astype(np.float32)
     if prior_correct_probs:
         pri = class_prior(ham.labels[train_idx])
         ham_p = prior_correct(ham_p, pri).astype(np.float32)
         test_p = prior_correct(test_p, pri).astype(np.float32)
+    mode = str(state_mode).lower()
+    if mode in ("probs", "probs_only"):
+        return ham_p.copy(), test_p.copy(), ham_p, test_p
+    ham_f = ham.features.astype(np.float32)
+    test_f = (test.features * ISIC_RESCALE).astype(np.float32)
     ham_states = np.concatenate([ham_f, ham_p], axis=1)
     test_states = np.concatenate([test_f, test_p], axis=1)
     return ham_states, test_states, ham_p, test_p
@@ -154,10 +158,11 @@ def main(config_path: str) -> None:
     cfg = yaml.safe_load(Path(config_path).read_text())
     device = resolve_device(cfg.get("device", "mps"))
     rung = cfg["rung"]
+    state_mode = str(cfg.get("state_mode", "features_probs"))
     print(
         f"device={device} rung={rung} td={cfg.get('td_mode')} loss={cfg.get('loss')} "
         f"n_patients={cfg['n_patients_per_episode']} n_ep={cfg['n_episodes']} "
-        f"prior_correct={cfg.get('prior_correct_probs', False)}"
+        f"prior_correct={cfg.get('prior_correct_probs', False)} state_mode={state_mode}"
     )
 
     ham = load_ham_skin_rl_bundle()
@@ -166,7 +171,11 @@ def main(config_path: str) -> None:
         ham.lesion_ids, ham.labels, cfg["val_fraction"], cfg["split_seed"]
     )
     ham_states, test_states, ham_p, test_p = build_phase1_states(
-        ham, test, train_idx, bool(cfg.get("prior_correct_probs", False))
+        ham,
+        test,
+        train_idx,
+        bool(cfg.get("prior_correct_probs", False)),
+        state_mode=state_mode,
     )
     train_states, train_labels = ham_states[train_idx], ham.labels[train_idx]
     val_states, val_labels = ham_states[val_idx], ham.labels[val_idx]
@@ -186,7 +195,11 @@ def main(config_path: str) -> None:
                 "n_lesion_decisions": n_decisions,
                 "isic_feature_rescale": ISIC_RESCALE,
                 "prior_correct_probs": bool(cfg.get("prior_correct_probs", False)),
+                "state_mode": state_mode,
+                "n_features": int(cfg["n_features"]),
+                "n_classes": int(cfg["n_classes"]),
                 "rung": rung,
+                "post_hoc": bool(cfg.get("post_hoc", False)),
                 "class_names": CLASS_NAMES,
             },
             indent=2,
@@ -246,6 +259,10 @@ def main(config_path: str) -> None:
         "td_mode": cfg.get("td_mode"),
         "loss": cfg.get("loss"),
         "prior_correct_probs": bool(cfg.get("prior_correct_probs", False)),
+        "state_mode": state_mode,
+        "n_features": int(cfg["n_features"]),
+        "n_classes": int(cfg["n_classes"]),
+        "post_hoc": bool(cfg.get("post_hoc", False)),
         "hardware": {"platform": platform.platform(), "device": str(device)},
         "cnn_test": cnn_test,
         "expected_reward_test": er_test,

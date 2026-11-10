@@ -71,3 +71,17 @@ Figure: `results/figures/phase4e_ladder_primary.png`. Full: `results/raw/phase4e
 ### Takeaway
 
 On the Phase 1 rescaled setting, **L0 already beats E[R] on mean R** (0.703 vs 0.638). Fixing the TD quirk / MSE / one-lesion / prior / our schedule does **not** raise mean R further; L5 **cuts malignant mismanagement** vs L0 (0.089 vs 0.123, paired p≈0.003) at a non-significant cost in R. Prior correction (L4) raises the E[R] reference but the DQN does not catch it on mean R.
+
+## Post-hoc rung L6 (added after seeing L0→L5)
+
+**Not pre-registered.** Added after the ladder results, motivated by Phase 1 domain AUROC ≈1.0 on the 512-d ResNet features vs ≈0.6 on probs (features carry a domain cue that can inflate ISIC reward under the Barata recipe).
+
+| Rung | Change |
+|------|--------|
+| **L6** | L5 settings + **state = prior-corrected probs only** (drop 512-d features). Same 5 seeds, 60k one-lesion decisions. |
+
+Endpoints: same ISIC primary/secondary; paired L6 vs L5, L6 vs L0, and L6 vs E[R] on the same prior-corrected probs (reference 0.749). Figure updated with L6 marked post-hoc.
+
+### L6 results
+
+*Filled after run.*
