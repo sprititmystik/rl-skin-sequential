@@ -62,12 +62,18 @@ class ResidualQNetwork(QNetwork):
         r = np.asarray(reward_table, dtype=np.float32)[:n_diag, :n_diag]
         self.register_buffer("R", torch.tensor(r, dtype=torch.float32))
 
+    def belief_probs(self, state: torch.Tensor) -> torch.Tensor:
+        """Class probs: trailing n_classes if Barata features∥probs; else leading n_diag (fused/seq)."""
+        if self.n_classes > 0:
+            return state[..., self.n_features : self.n_features + self.n_classes]
+        return state[..., : self.n_diag]
+
     def forward_g(self, state: torch.Tensor) -> torch.Tensor:
         return super().forward(state)
 
     def forward(self, state: torch.Tensor) -> torch.Tensor:
         g = self.forward_g(state)
-        p = state[..., : self.n_diag]
+        p = self.belief_probs(state)
         er = p @ self.R
         q = g.clone()
         q[..., : self.n_diag] = er + g[..., : self.n_diag]
@@ -176,6 +182,7 @@ def train_dqn_step_standard(
     device: torch.device,
     loss: str = "mse",
     huber_delta: float = 1.0,
+    residual_lambda: float = 0.0,
 ) -> float:
     """Standard DQN TD target: y = r + γ maxQ'(s',a') (1−done); on terminal, y = r.
 
@@ -184,6 +191,8 @@ def train_dqn_step_standard(
     Loss: ``mse`` (default for Phase 3+) learns E[r|s,a]; ``huber`` with small δ (e.g. 1)
     relative to reward span (−5…+5) spends most mass in the L1 regime and tracks a
     soft median instead — see tests/test_huber_vs_mse.py.
+
+    If residual_lambda>0 and q_net has forward_g, add λ‖g‖² on diagnose heads.
     """
     states, actions, rewards, next_states, dones = sample_batch(buffer, batch_size, device)
     with torch.no_grad():
@@ -199,6 +208,11 @@ def train_dqn_step_standard(
         loss_t = F.huber_loss(q_taken, targets, delta=float(huber_delta))
     else:
         raise ValueError(f"Unknown loss={loss!r}; expected 'mse' or 'huber'")
+
+    if residual_lambda > 0 and hasattr(q_net, "forward_g"):
+        g = q_net.forward_g(states)
+        n_diag = int(getattr(q_net, "n_diag", 7))
+        loss_t = loss_t + float(residual_lambda) * (g[:, :n_diag] ** 2).mean()
 
     optimizer.zero_grad()
     loss_t.backward()

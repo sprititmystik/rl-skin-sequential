@@ -23,7 +23,7 @@ Screening: 3 seeds; promote ≤2 to 5 seeds. If A and C both pass HAM val, may s
 - **Rationale:** Phase 3e ensembling moved E[R] a lot; mean-Q / majority over frozen seeds is free variance reduction.
 - **Protocol:** On HAM val pick (i) mean-Q argmax vs (ii) majority vote. Freeze winner. ISIC once for L5 (5 seeds) and 4f-C c=0.05 (3 seeds).
 - **Success (ISIC):** L5: R ≥ L5+0.01 **or** mism ≤ L5−0.01. 4f-C: net R ≥ 4f-C+0.01 **or** net R ≥ gated−0.005.
-- **Status:** running.
+- **Status:** **PASS** (both arms).
 
 ### Idea A — Residual Q on L5 one-step
 - **Rationale:** Anchor Q to E[R] via residual; may recover reward without undoing L5 mismanagement.
@@ -55,5 +55,12 @@ Only if **both** A and C pass HAM-val gates. One combined screen; counts toward 
 
 ## Run log
 
-### 2026-11-21 — Idea B start
-Eval-only ensemble of existing `phase4e_L5` and `phase4f_c_c0p05` checkpoints. HAM val chooses mean-Q vs majority; then single ISIC pass.
+### 2026-11-21 — Idea B
+Eval-only ensemble of `phase4e_L5` (5) and `phase4f_c_c0p05` (3). Full: `results/raw/phase6_idea_b_ensemble/summary.json`.
+
+| Arm | HAM freeze | ISIC | vs threshold | Result |
+|-----|------------|------|--------------|--------|
+| L5 | majority (val R 1.087 > mean-Q 1.080) | R **0.670**, mism 0.088 | ≥ L5+0.01 (0.669) | **PASS** |
+| 4f-C c=0.05 | mean-Q (val netR 0.618 > maj 0.607) | net R **0.544** | ≥ gated−0.005 (0.540); also ≥ 4fC+0.01 | **PASS** |
+
+Note: 4f-C ensemble reaches ~gated (0.545) within 0.001. L5 ensemble +0.011 R vs single-seed mean; still ≪ E[R] 0.749.
