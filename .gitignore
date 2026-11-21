@@ -17,6 +17,16 @@ V1/features/
 *.npz
 *.keras
 
+# Keep paper-ready aggregates and vector figures (summaries under results/raw OK)
+!V1/results/final/
+!V1/results/figures/
+
+# Training histories are large; keep only ladder L0/L5 for F6 learning curves
+**/history_partial.json
+**/history.json
+!V1/results/raw/phase4e_L0/**/history.json
+!V1/results/raw/phase4e_L5/**/history.json
+
 # Upstream clones (keep attribution file only)
 **/third_party/*/
 !**/third_party/SOURCES.md

@@ -1,33 +1,61 @@
 # Phase 5 — freeze & paper-ready
 
-Date opened: 2026-11-21. **No new methods.**
+Date: 2026-11-21. **No new methods.**
 
-## 0. Budget check (before gap fills)
+## 0. Budget check
 
 | Run | Seeds complete | Episodes/decisions | Wall-clock / seed | Status |
 |-----|----------------|--------------------|-------------------|--------|
 | Phase 1 `phase1_onestep_dqn` (=L0 recipe) | **5**/5 | 150×100 = 15 000 | ~0.3 min | OK |
 | 4e L0–L4 | **5**/5 each | 15 000 decisions | ~0.3–0.5 min | OK |
 | 4e L5–L6 | **5**/5 each | 60 000 | ~1.0–1.3 min | OK |
-| 3d probs-only / 3e unc+refer | **5**/5 | 60 000 | ~2.2–3.1 min | OK |
+| 3d / 3e | **5**/5 | 60 000 | ~2.2–3.1 min | OK |
 | 4b c=0, c=2 | **5**/5 | 150 000 ep | ~11–16 min | OK |
-| 4b c∈{0.05,0.1,0.25} | **3**/3 (by design) | 150 000 | ~14–16 min | OK (screen) |
-| 4d fused all c | **3**/3 (by design) | 150 000 | ~10–15 min | OK screen; **headline c=0.05 → extend to 5** |
-| 4f A/B/C all c | **3**/3 (by design) | 150 000 (+ λ probes) | ~13–41 min | OK screen; **headline C c=0.05 → extend to 5** |
-| Phase 6 A/C/A+C/E | **3**/3 (screen) | 60 000 (L0-E: 15 000) | ~1–1.6 min | OK |
-| Phase 6 B | eval-only | — | — | OK |
+| 4b c∈{0.05,0.1,0.25} | **3**/3 (by design) | 150 000 | ~14–16 min | OK screen |
+| 4d fused mid-c | **3**/3 (by design) | 150 000 | ~10–15 min | OK screen |
+| 4d fused **c=0.05** | **5**/5 after gap fill | 150 000 | ~12–16 min | OK headline |
+| 4f A/B/C screens | **3**/3 | 150 000 | ~13–41 min | OK screen |
+| 4f-C **c=0.05** | **5**/5 after gap fill | 150 000 | ~20–41 min | OK headline |
+| Phase 6 A/C/A+C/E | **3**/3 | 60 000 (L0-E: 15 000) | ~1–1.6 min | OK |
+| Phase 6 B | eval-only (5-seed ckpts) | — | — | OK |
 
-**Nothing ended early** (no truncated episode counts).  
-**Intentional short seed counts:** mid-cost 4b/4d/4f and Phase 6 screens used 3 seeds as pre-registered.  
-**Gap fills required for paper headlines:** `phase4d_fused_ddqn_c0p05` seeds 3–4; `phase4f_c_c0p05` seeds 3–4 (λ stays frozen at 0.1 from HAM val). L0/L5 already 5 seeds — no retrain.
+**Nothing ended early.** Intentional 3-seed screens at mid costs / Phase 6. Gap fills: seeds 3–4 for `phase4d_fused_ddqn_c0p05` and `phase4f_c_c0p05` (λ frozen 0.1). L0/L5 already 5 seeds — no retrain.
 
 ## Gap-fill log
 
-*Filled as runs complete.*
+- Trained 4d fused c=0.05 seeds 3–4; re-eval ISIC → net R **0.465±0.022** (n=5).
+- Trained 4f-C c=0.05 seeds 3–4 (λ=0.1); re-eval ISIC → net R **0.524±0.015** (n=5); still &lt; gated **0.545**.
+- Re-ran Phase 6 Idea B with 5-seed 4f-C ensemble → majority net R **0.545** (PASS vs pre-reg).
 
-## Deliverables
+## Deliverables (done)
 
-- `results/final/numbers.json`
-- `results/final/tables/T1–T4` (CSV + TeX)
-- `results/figures/F1–F6` via `scripts/make_figures.py`
-- README / licences / `notes/15` summary
+| Item | Path |
+|------|------|
+| Numbers | `results/final/numbers.json` |
+| Tables | `results/final/tables/T1–T4` (`.csv` + `.tex`) |
+| Figures | `results/figures/F1–F6` (`.pdf` + `.png`) via `scripts/make_figures.py` |
+| Request bins (F4) | `results/raw/phase5_request_bins.json` |
+| Repro | README, `LICENSE`, `NOTICE`, `requirements.txt`, `.gitignore` |
+
+### Final T2 (ISIC mean R / mism, n=5 unless noted)
+
+| Rung | mean R | mism |
+|------|--------|------|
+| L0 | 0.703±0.023 | 0.123±0.025 |
+| L5 | 0.659±0.018 | 0.089±0.013 |
+| L6 (post-hoc) | 0.594±0.058 | 0.097±0.019 |
+| L5 ens. majority | 0.670 | 0.088 |
+| E[R] prior-corr | 0.749 | (high mism) |
+
+### Final T3 (c=0.05, ISIC net R; gated = 4f-C rate-matched)
+
+| Method | net R | mism |
+|--------|-------|------|
+| Never | 0.505 | 0.221 |
+| Gated | 0.545 | — |
+| Raw DDQN (4b, n=3) | 0.455±0.008 | 0.256±0.006 |
+| Fused DDQN (4d, n=5) | 0.465±0.022 | 0.230±0.009 |
+| 4f-C (n=5) | 0.524±0.015 | 0.239±0.006 |
+| 4f-C ensemble | 0.545 | 0.238 |
+
+Regenerate: `python -u scripts/build_final_numbers.py && python -u scripts/make_figures.py`.

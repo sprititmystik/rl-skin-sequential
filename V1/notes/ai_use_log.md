@@ -15,3 +15,8 @@ For paper Acknowledgements and README. Update after each substantial session.
 ## 2026-11-21 — Phase 6 exploration runs
 - Tool: Cursor agent (Composer).
 - Purpose: implement/run Ideas B, A, C, A+C, E; log in notes/14; no invented numbers.
+
+## 2026-11-21 — Phase 5 freeze / paper-ready
+- Tool: Cursor agent (Composer).
+- Purpose: budget check; 5-seed gap fills (4d/4f-C c=0.05); `numbers.json` + T1–T4; `make_figures.py` F1–F6; README/LICENCE/NOTICE; no new methods.
+- Human: owns all quoted numbers and interpretation; regenerates from `results/raw` summaries.

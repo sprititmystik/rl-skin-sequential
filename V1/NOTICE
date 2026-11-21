@@ -1,0 +1,19 @@
+Sequential RL for skin-lesion diagnosis (BIOE70077 coursework)
+
+This repository includes original code and code derived from:
+
+  Skin_RL — https://github.com/catarina-barata/Skin_RL
+  Copyright contributors to Skin_RL
+  Licensed under the Apache License, Version 2.0
+
+CNN weights / training code reference:
+
+  dermatoscopy_resnet34_nmed_2020 — MIT License
+  https://github.com/ptschandl/dermatoscopy_resnet34_nmed_2020
+
+DATA (not redistributed in this git repository):
+
+  HAM10000 and ISIC 2018 Task 3 images / metadata are distributed under
+  Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
+  Download from the Harvard Dataverse links listed in README.md. Do not use
+  for commercial purposes without appropriate rights.
