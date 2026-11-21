@@ -249,7 +249,7 @@ def main() -> None:
     fused = np.load(ROOT / "features/oof_prior/ham_fused/bundle.npz")
     probs_a, probs_b = fused["probs_a"], fused["probs_b"]
     nets_c = load_4fc_nets(device)
-    assert len(nets_c) == 3, len(nets_c)
+    assert len(nets_c) >= 3, len(nets_c)  # Phase 5: headline 5-seed fill
     ham_env = SequentialDiagnosisEnv(
         probs_a,
         ham_oof.labels,
