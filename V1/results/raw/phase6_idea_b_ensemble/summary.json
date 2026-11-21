@@ -37,27 +37,27 @@
     }
   },
   "phase4f_c_c0p05": {
-    "n_seeds": 3,
+    "n_seeds": 5,
     "ham_val": {
-      "mean_q_net_reward": 0.6180975609756097,
-      "majority_net_reward": 0.6072926829268293,
-      "chosen_method": "mean_q"
+      "mean_q_net_reward": 0.6064634146341463,
+      "majority_net_reward": 0.6075853658536585,
+      "chosen_method": "majority"
     },
     "isic": {
-      "accuracy": 0.7812045003309066,
-      "balanced_accuracy": 0.6022847601283227,
-      "mel_sensitivity": 0.6222222222222221,
-      "bcc_sensitivity": 0.7419354838709677,
-      "mean_reward": 0.5542024970054626,
-      "malignant_mismanagement": 0.23257328990228016,
-      "benign_false_alarm": 0.10348837209302326,
-      "refer_rate": 0.010191925876902713,
+      "accuracy": 0.7825281270681669,
+      "balanced_accuracy": 0.6001069025649046,
+      "mel_sensitivity": 0.6187134502923977,
+      "bcc_sensitivity": 0.7397849462365592,
+      "mean_reward": 0.5545996010303498,
+      "malignant_mismanagement": 0.23778501628664497,
+      "benign_false_alarm": 0.09916943521594683,
+      "refer_rate": 0.007941760423560557,
       "n": 1511.0,
-      "mean_net_reward": 0.5438914626075446,
-      "mean_info_cost": 0.010311052283256123,
-      "metadata_request_rate": 0.1743216412971542,
-      "uncertainty_request_rate": 0.03189940436796823,
-      "mean_table_reward_raw": 0.5542025148908007
+      "mean_net_reward": 0.5445334215751159,
+      "mean_info_cost": 0.010066181336863007,
+      "metadata_request_rate": 0.18067504963600264,
+      "uncertainty_request_rate": 0.020648577101257448,
+      "mean_table_reward_raw": 0.5545996029119789
     },
     "success_prereg": true,
     "thresholds": {

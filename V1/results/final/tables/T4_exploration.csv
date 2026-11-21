@@ -1,0 +1,6 @@
+idea,description,result,run_id
+B,Seed ensemble L5 + 4f-C,PASS,phase6_idea_b_ensemble
+A,Residual Q on L5,FAIL,phase6_idea_a_residual_l5
+C,Domain rand on released-model L5,FAIL,phase6_idea_c_domainrand_l5
+A+C,Residual + domain rand,FAIL,phase6_idea_ac_residual_domainrand
+E,L0 vs L5 under soft-MEL table,robustness_ok,phase6_idea_e_reward_sensitivity
