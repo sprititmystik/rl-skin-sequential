@@ -11,3 +11,7 @@ For paper Acknowledgements and README. Update after each substantial session.
 ## 2026-11-21 — Phase 6 shortlist
 - Tool: Cursor agent (Composer).
 - Purpose: draft `notes/14_exploration_log.md` shortlist and pre-registered success criteria from notes/00–12; no training runs.
+
+## 2026-11-21 — Phase 6 exploration runs
+- Tool: Cursor agent (Composer).
+- Purpose: implement/run Ideas B, A, C, A+C, E; log in notes/14; no invented numbers.
