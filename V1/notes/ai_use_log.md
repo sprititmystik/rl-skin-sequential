@@ -7,3 +7,7 @@ For paper Acknowledgements and README. Update after each substantial session.
 | 2026-10-22 | Cursor (Composer agent) | Extracted and summarised BIOE70077 brief + Barata et al. 2023 into `notes/00_brief_and_paper_summary.md`; checked Skin_RL README/requirements and Data_Download redirect (no large downloads). | Read/approved summary; will own all experimental design choices and every logged result. |
 | 2026-10-22 | Cursor (Composer agent) | Phase 0: moved Skin_RL SharePoint data into `data/skin_rl/`; inspected npy/csv; cloned third_party at recorded commits; created `rl-skin` conda env; tested MPS; attempted Skin_RL TF demo (failed on Keras 3 / read-only labels); downloaded small Dataverse metadata tabs; wrote `01_phase0_report.md`. | Confirmed move; will download large image zips; will approve Phase 1 PyTorch port before coding agents. |
 | 2026-10-22 | Cursor (Composer agent) | Phase 1: PyTorch DQN port, ISIC feature extract, 5-seed training, metrics vs paper; fixed eval-mode dropout bug and re-ran. | Reviewed numbers; owns interpretation vs Barata; approved continuing to Phase 2. |
+
+## 2026-11-21 — Phase 6 shortlist
+- Tool: Cursor agent (Composer).
+- Purpose: draft `notes/14_exploration_log.md` shortlist and pre-registered success criteria from notes/00–12; no training runs.
