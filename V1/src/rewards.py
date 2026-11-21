@@ -25,6 +25,22 @@ DIAGNOSIS_REWARD_TABLE = np.array(
     dtype=np.float32,
 )
 
+# Phase 6 Idea E: softer-MEL sensitivity table derived from Fig. 1a by halving
+# off-diagonal magnitudes on the MEL row/column (diagonals unchanged). Paper Methods:
+# "modifications to the reward table resulted in only minor changes or degradation".
+DIAGNOSIS_REWARD_TABLE_SOFT_MEL = np.array(
+    [
+        [2, -2, -3, -3, -1, -3, -3],  # akiec (MEL col -2→-1)
+        [-2, 3, -4, -4, -1, -4, -4],  # bcc
+        [-2, -2, 1, -2, -1.5, -2, -2],  # bkl
+        [-2, -2, -2, 1, -1.5, -2, -2],  # df
+        [-2, -1.5, -2.5, -2.5, 5, -2.5, -2.5],  # mel (off-diag halved)
+        [-2, -2, -2, -2, -1.5, 1, -2],  # nv
+        [-2, -2, -2, -2, -1.5, -2, 1],  # vasc
+    ],
+    dtype=np.float32,
+)
+
 
 def reward_table_with_refer(refer_reward: float = -1.0) -> np.ndarray:
     """7×8 table: diagnosis cols as Skin_RL; refer col = constant `refer_reward`."""

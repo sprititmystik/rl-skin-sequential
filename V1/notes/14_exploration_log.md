@@ -89,4 +89,16 @@ Domain rand on released-model L5 states. Full: `results/raw/phase6_idea_c_domain
 | **Success** | **FAIL** (no lift vs L5 toward E[R]) |
 
 ### 2026-11-21 — Idea A+C (conditional screen)
-Both A and C passed HAM val → combined residual+domainrand; λ re-chosen on HAM under combined training.
+Both A and C passed HAM val → combined residual+domainrand; λ re-chosen on HAM under combined training. Full: `results/raw/phase6_idea_ac_residual_domainrand/summary.json`.
+
+| Item | Value |
+|------|-------|
+| λ | **0.1** (only eligible under mism ceiling) |
+| HAM val | R 1.079, mism **0.134** > ceiling 0.128 → gate **FAIL** |
+| ISIC R | **0.707±0.015** (highest of A/C/A+C; still < E[R] 0.749) |
+| ISIC mism | **0.130±0.009** (worse than L5) |
+| E[R] agreement | 0.880; \|g\| 0.327; not collapsed |
+| **Success** | **FAIL** |
+
+### Promotion
+Only **Idea B** met pre-registered ISIC success (L5 majority ensemble; 4f-C mean-Q ensemble). A/C/A+C all failed ISIC (mostly mism↑ or no R lift to E[R]). No further 5-seed promotion beyond B’s existing seeds.
