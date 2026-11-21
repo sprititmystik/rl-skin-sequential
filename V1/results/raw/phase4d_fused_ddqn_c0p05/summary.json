@@ -1,8 +1,8 @@
 {
   "run_id": "phase4d_fused_ddqn_c0p05",
   "info_cost": 0.05,
-  "val_net_reward_mean": 0.6054065040650406,
-  "val_metadata_request_rate_mean": 0.18829268292682924,
+  "val_net_reward_mean": 0.5990097560975609,
+  "val_metadata_request_rate_mean": 0.2053658536585366,
   "sanity_gate": {
     "pass": true,
     "note": "no hard gate for mid costs"
@@ -291,6 +291,196 @@
         "metadata_request_rate": 0.20390243902439023,
         "uncertainty_request_rate": 0.02926829268292683,
         "mean_table_reward_raw": 0.6141463414634146
+      }
+    },
+    {
+      "seed": 3,
+      "wall_clock_sec": 990.6434149742126,
+      "final_epsilon": 0.05,
+      "val": {
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.6480492009208225,
+        "sensitivity": {
+          "akiec": 0.46875,
+          "bcc": 0.8,
+          "bkl": 0.509090909090909,
+          "df": 0.3333333333333333,
+          "mel": 0.6125,
+          "nv": 0.9035792549306063,
+          "vasc": 0.9090909090909091
+        },
+        "mel_sensitivity": 0.6125,
+        "bcc_sensitivity": 0.8,
+        "mean_reward": 0.6019512414932251,
+        "malignant_mismanagement": 0.22493887530562348,
+        "benign_false_alarm": 0.1157830591102986,
+        "refer_rate": 0.01121951219512195,
+        "confusion_matrix": [
+          [
+            30,
+            15,
+            5,
+            0,
+            9,
+            4,
+            1
+          ],
+          [
+            5,
+            84,
+            1,
+            0,
+            12,
+            3,
+            0
+          ],
+          [
+            13,
+            9,
+            112,
+            4,
+            52,
+            29,
+            1
+          ],
+          [
+            2,
+            5,
+            1,
+            10,
+            5,
+            7,
+            0
+          ],
+          [
+            2,
+            9,
+            9,
+            2,
+            147,
+            71,
+            0
+          ],
+          [
+            11,
+            21,
+            12,
+            1,
+            72,
+            1237,
+            15
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            20
+          ]
+        ],
+        "n": 2050,
+        "mean_info_cost": 0.00975609756097561,
+        "mean_net_reward": 0.5921951219512195,
+        "metadata_request_rate": 0.1702439024390244,
+        "uncertainty_request_rate": 0.024878048780487806,
+        "mean_table_reward_raw": 0.6019512195121951
+      }
+    },
+    {
+      "seed": 4,
+      "wall_clock_sec": 905.9264011383057,
+      "final_epsilon": 0.05,
+      "val": {
+        "accuracy": 0.7941463414634147,
+        "balanced_accuracy": 0.6424564428666745,
+        "sensitivity": {
+          "akiec": 0.40625,
+          "bcc": 0.7523809523809524,
+          "bkl": 0.5227272727272727,
+          "df": 0.4,
+          "mel": 0.6625,
+          "nv": 0.8897005113221329,
+          "vasc": 0.8636363636363636
+        },
+        "mel_sensitivity": 0.6625,
+        "bcc_sensitivity": 0.7523809523809524,
+        "mean_reward": 0.6048780679702759,
+        "malignant_mismanagement": 0.21271393643031786,
+        "benign_false_alarm": 0.1218769043266301,
+        "refer_rate": 0.013170731707317073,
+        "confusion_matrix": [
+          [
+            26,
+            17,
+            6,
+            0,
+            10,
+            4,
+            1
+          ],
+          [
+            6,
+            79,
+            2,
+            0,
+            14,
+            4,
+            0
+          ],
+          [
+            9,
+            7,
+            115,
+            7,
+            54,
+            28,
+            0
+          ],
+          [
+            2,
+            3,
+            2,
+            12,
+            4,
+            7,
+            0
+          ],
+          [
+            0,
+            8,
+            9,
+            1,
+            159,
+            63,
+            0
+          ],
+          [
+            8,
+            23,
+            14,
+            2,
+            90,
+            1218,
+            14
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            19
+          ]
+        ],
+        "n": 2050,
+        "mean_info_cost": 0.01824390243902439,
+        "mean_net_reward": 0.5866341463414634,
+        "metadata_request_rate": 0.2917073170731707,
+        "uncertainty_request_rate": 0.07317073170731707,
+        "mean_table_reward_raw": 0.6048780487804878
       }
     }
   ],
