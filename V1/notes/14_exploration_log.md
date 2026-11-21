@@ -44,8 +44,8 @@ Screening: 3 seeds; promote ≤2 to 5 seeds. If A and C both pass HAM val, may s
 Only if **both** A and C pass HAM-val gates. One combined screen; counts toward ≤2 promoted.
 
 ### Idea E — Reward-table sensitivity (if time after A–C)
-- L0 vs L5 under **one** alternative table from the paper, 3 seeds. Robustness, not SOTA.
-- **Status:** queued (time-permitting).
+- L0 vs L5 under **one** alternative table derived from Fig. 1a (softer MEL off-diagonals; Methods note that reward modifications caused only minor changes). 3 seeds each.
+- **Status:** **DONE** (pattern holds).
 
 ### Cut
 - **D** (CQL on 4f-C): 0.016 gated gap within seed noise; overlaps residual already tested in 4f.
@@ -102,3 +102,27 @@ Both A and C passed HAM val → combined residual+domainrand; λ re-chosen on HA
 
 ### Promotion
 Only **Idea B** met pre-registered ISIC success (L5 majority ensemble; 4f-C mean-Q ensemble). A/C/A+C all failed ISIC (mostly mism↑ or no R lift to E[R]). No further 5-seed promotion beyond B’s existing seeds.
+
+### 2026-11-21 — Idea E
+Soft-MEL table (`DIAGNOSIS_REWARD_TABLE_SOFT_MEL`). Full: `results/raw/phase6_idea_e_reward_sensitivity/summary.json`.
+
+| Recipe | ISIC R | mism | E[R] (same probs) |
+|--------|--------|------|-------------------|
+| L0 | 0.899±0.023 | 0.104±… | 0.856 |
+| L5 | 0.885±0.014 | **0.076** | 0.932 |
+
+Δ(L5−L0): R **−0.014**, mism **−0.028**. L5 ≤ E[R] on R; L5 mism ≤ L0. Same qualitative pattern as the main ladder under Fig. 1a.
+
+---
+
+## Session summary (2026-11-21)
+
+| Idea | HAM | ISIC success | Headline |
+|------|-----|--------------|----------|
+| **B** | freeze majority / mean-Q | **PASS** | L5 ens R 0.670; 4f-C ens netR 0.544 ≈ gated |
+| **A** | λ=0.1 gate PASS | **FAIL** | R 0.683 but mism 0.127; agree 0.87 (not collapsed) |
+| **C** | gate PASS | **FAIL** | R 0.664 ≪ E[R]; mism 0.104 |
+| **A+C** | gate FAIL | **FAIL** | R 0.707 best of RL screens; mism 0.130 |
+| **E** | — | robustness OK | L5 still cuts mism vs L0 under soft-MEL table |
+
+**Honest takeaway:** Free seed ensembling (B) is the only pre-registered win — 4f-C ensemble essentially ties gated. Residual / domain-rand (A/C/A+C) raise or trade reward for worse mismanagement and do not reach E[R]=0.749 without collapsing to it. Train/test mismatch remains the binding constraint for one-step released-model DQN.
