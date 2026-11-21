@@ -1,9 +1,11 @@
 # Phase 6 — RL exploration log (selection on HAM val only)
 
 Date opened: 2026-11-21.  
-**Hard rule:** every hyperparameter / λ / checkpoint choice is frozen on **HAM validation**. ISIC is evaluated **once per idea** after freeze. Failures stay in this log.
+**Hard rule:** every hyperparameter / λ / checkpoint choice is frozen on **HAM validation**. ISIC is evaluated **once per idea** after freeze. Failures stay in this log.  
+**Hard stop:** 5 Dec 2026 — report whatever is done.  
+**Approved order:** B → A → C → E. **D and F cut.** Stop and report after each idea.
 
-Baselines to beat (already frozen from Phases 4e/4f; do not re-touch those runs):
+Baselines (frozen; do not re-touch Phase 1–5 runs):
 
 | Agent | Setting | HAM val | ISIC primary |
 |-------|---------|---------|--------------|
@@ -11,65 +13,47 @@ Baselines to beat (already frozen from Phases 4e/4f; do not re-touch those runs)
 | E[R] (same probs as L4/L5) | analytic | — | R **0.749** |
 | **4f-C** sequential | fused, c=0.05, λ=0.1 | net R ≈ 0.617 | net R **0.529±0.009** (gated **0.545**) |
 
-Screening budget: ≤6 ideas × 3 seeds; promote best 1–2 to 5 seeds. Stop after 2 working sessions and report.
+Screening: 3 seeds; promote ≤2 to 5 seeds. If A and C both pass HAM val, may screen **A+C** as one extra (counts toward ≤2 promoted).
 
 ---
 
-## Shortlist (awaiting approval — no training yet)
-
-### Idea A — Residual Q on L5 one-step
-- **Rationale:** Perfect one-step Q equals E[R]; L5 trails E[R] on ISIC (0.659 vs 0.749) while keeping low mism. Residual Q (Q = ΣpR + g, λ‖g‖²) already lifted sequential ISIC in 4f; same anchor may recover reward without undoing L5 safety.
-- **Protocol:** L5 trainer/state; ResidualQNetwork; λ ∈ {0.1, 1.0} chosen on HAM val mean R (seed 0 probes); then seeds 1–2 at chosen λ. Features kept (not L6).
-- **HAM selection:** pick λ with highest val mean R; require val mism ≤ L5 val mism + 0.02.
-- **Success (ISIC, after freeze):** mean R ≥ L5 + 0.02 **or** mean R ≥ E[R] − 0.02, **and** mism ≤ L5 mism + 0.01.
-- **Status:** proposed.
+## Approved shortlist
 
 ### Idea B — Seed ensemble (no new training)
-- **Rationale:** Phase 3e showed ensembling moves E[R] by +0.135 R; averaging 5 L5 (and separately 3× 4f-C) Q-heads is a free, RL-side variance reduction without new optimisation.
-- **Protocol:** freeze on HAM val: (i) mean-Q argmax vs (ii) majority vote over seed greedy actions. Pick the better of (i)/(ii) on val mean R (one-step) / val net R (sequential). Apply once to ISIC.
-- **Success (ISIC):** one-step ensemble R ≥ L5 + 0.01 **or** mism ≤ L5 − 0.01; sequential (c=0.05) net R ≥ 4f-C + 0.01 **or** net R ≥ gated − 0.005.
-- **Status:** proposed.
+- **Rationale:** Phase 3e ensembling moved E[R] a lot; mean-Q / majority over frozen seeds is free variance reduction.
+- **Protocol:** On HAM val pick (i) mean-Q argmax vs (ii) majority vote. Freeze winner. ISIC once for L5 (5 seeds) and 4f-C c=0.05 (3 seeds).
+- **Success (ISIC):** L5: R ≥ L5+0.01 **or** mism ≤ L5−0.01. 4f-C: net R ≥ 4f-C+0.01 **or** net R ≥ gated−0.005.
+- **Status:** running.
 
-### Idea C — Train-state fix on Barata one-step (match test-like states)
-- **Rationale:** L5 cannot reach E[R]=0.749 because released-model train probs are in-sample/overconfident vs ISIC; OOF matching previously shrank DQN−E[R] to 0.019. Domain rand (4f) helped sequential transfer. Fix the training distribution on Barata’s feature setting.
-- **Protocol (two sub-arms, pick one on HAM val before ISIC):**  
-  - **C1:** train on **OOF** prior-corrected probs (+ rescaled features if used) with L5 recipe.  
-  - **C2:** keep released-model features∥probs but apply 4f-style prior/temp Dirichlet randomisation at train time only.  
-  Screen each with 3 seeds; promote the better val arm only.
-- **HAM selection:** higher val mean R; val mism ≤ L5 val + 0.02.
-- **Success (ISIC):** mean R ≥ L5 + 0.02 **and** mean R ≥ E[R] − 0.03 (same probs used at eval); mism ≤ L5 + 0.01.
-- **Status:** proposed.
+### Idea A — Residual Q on L5 one-step
+- **Rationale:** Anchor Q to E[R] via residual; may recover reward without undoing L5 mismanagement.
+- **Protocol:** L5 trainer/state (features kept); ResidualQ; λ ∈ {0.1, 1.0} on HAM val (seed 0); seeds 1–2 at chosen λ.
+- **Guard:** Also report action agreement with E[R] and mean |g_θ| on ISIC. If agreement ≥ 0.98 → record as **"collapsed to the analytic rule"**, not a success (large λ ≈ formula, not RL).
+- **HAM selection:** max val mean R; val mism ≤ L5 val mism + 0.02.
+- **Success (ISIC):** mean R ≥ L5+0.02 **or** ≥ E[R]−0.02, **and** mism ≤ L5+0.01, **and** agreement with E[R] < 0.98.
+- **Status:** queued.
 
-### Idea D — Conservative / regularised Q for 4f-C (c=0.05)
-- **Rationale:** 4f-C is 0.016 below rate-matched gated on ISIC; residual already helps. A CQL-style penalty on Q for unused/illegal actions (or soft push of diagnose heads toward ΣpR) may cut OOD overestimation under shift.
-- **Protocol:** start from 4f-C config (domain rand + residual); add α ∈ {0.1, 1.0} CQL-like term chosen on HAM val net R; 3 seeds at chosen α.
-- **HAM selection:** val net R ≥ 4f-C val − 0.005; meta request rate within ±0.05 of 4f-C.
-- **Success (ISIC):** net R ≥ gated (0.545) **or** net R ≥ 4f-C + 0.015; HAM net R ≥ 4f-C − 0.01.
-- **Status:** proposed.
+### Idea C — Prior/temp randomisation on released-model L5 states
+- **Rationale:** Train/test state mismatch (overconfident in-sample released probs vs ISIC). Keep **same CNN/probs as L5 and the 0.749 rule** (like-for-like). OOF variant **skipped** (Phase 3 already).
+- **Protocol:** L5 recipe; train-only 4f-style reweight: \(w\sim\mathrm{Dirichlet}(20\pi)\), \(T\sim U(0.7,1.4)\), \(p'\propto(p\cdot w/\pi)^{1/T}\); features unperturbed. Eval without rand. 3 seeds.
+- **HAM selection:** val mean R ≥ L5−ε with mism ≤ L5 val+0.02; freeze before ISIC.
+- **Success (ISIC):** R ≥ L5+0.02 **and** R ≥ E[R]−0.03; mism ≤ L5+0.01.
+- **Status:** queued.
 
-### Idea E — Reward-table sensitivity (robustness, not a new champion)
-- **Rationale:** Paper reports alternative reward tables; coursework needs evidence that L5 / 4f gains are not an artefact of one table. Negative or mixed result is still reportable.
-- **Protocol:** re-eval frozen L5 + E[R] (and 4f-C if cheap) under Skin_RL alternate tables; if tables require re-train, 3 seeds L5-recipe only, selection on HAM val under that table.
-- **Success:** qualitative — L5 still ≤ E[R] on R and ≤ L0 on mism under ≥1 alternate table; log deltas. No claim of beating E[R] required.
-- **Status:** proposed (lower priority; run if A–D leave budget).
+### Idea A+C (conditional)
+Only if **both** A and C pass HAM-val gates. One combined screen; counts toward ≤2 promoted.
 
-### Idea F — deferred
-Distributional / Dueling / extra Double variants **only if** A–C show a clear value-estimation gap on HAM val (e.g. residual g large and unstable, or ensemble helps a lot but residual fails). Not in the first screening wave.
+### Idea E — Reward-table sensitivity (if time after A–C)
+- L0 vs L5 under **one** alternative table from the paper, 3 seeds. Robustness, not SOTA.
+- **Status:** queued (time-permitting).
 
----
-
-## Screening order (if approved)
-
-1. **B** (eval-only, hours → minutes)  
-2. **A** (one-step residual)  
-3. **C** (train-state; C1 vs C2 on val)  
-4. **D** (sequential conservative)  
-5. **E** if time  
-
-Promote: at most two ideas with best HAM-val margin vs their baseline, then 5-seed confirm + single ISIC eval each.
+### Cut
+- **D** (CQL on 4f-C): 0.016 gated gap within seed noise; overlaps residual already tested in 4f.
+- **F** (dist/dueling): deferred permanently for this phase.
 
 ---
 
 ## Run log
 
-*(empty until training starts)*
+### 2026-11-21 — Idea B start
+Eval-only ensemble of existing `phase4e_L5` and `phase4f_c_c0p05` checkpoints. HAM val chooses mean-Q vs majority; then single ISIC pass.
