@@ -31,7 +31,7 @@ Screening: 3 seeds; promote ≤2 to 5 seeds. If A and C both pass HAM val, may s
 - **Guard:** Also report action agreement with E[R] and mean |g_θ| on ISIC. If agreement ≥ 0.98 → record as **"collapsed to the analytic rule"**, not a success (large λ ≈ formula, not RL).
 - **HAM selection:** max val mean R; val mism ≤ L5 val mism + 0.02.
 - **Success (ISIC):** mean R ≥ L5+0.02 **or** ≥ E[R]−0.02, **and** mism ≤ L5+0.01, **and** agreement with E[R] < 0.98.
-- **Status:** queued.
+- **Status:** **FAIL** (ISIC mism ↑); HAM val gate passed; not collapsed.
 
 ### Idea C — Prior/temp randomisation on released-model L5 states
 - **Rationale:** Train/test state mismatch (overconfident in-sample released probs vs ISIC). Keep **same CNN/probs as L5 and the 0.749 rule** (like-for-like). OOF variant **skipped** (Phase 3 already).
@@ -64,3 +64,16 @@ Eval-only ensemble of `phase4e_L5` (5) and `phase4f_c_c0p05` (3). Full: `results
 | 4f-C c=0.05 | mean-Q (val netR 0.618 > maj 0.607) | net R **0.544** | ≥ gated−0.005 (0.540); also ≥ 4fC+0.01 | **PASS** |
 
 Note: 4f-C ensemble reaches ~gated (0.545) within 0.001. L5 ensemble +0.011 R vs single-seed mean; still ≪ E[R] 0.749.
+
+### 2026-11-21 — Idea A
+Residual Q on L5; λ chosen on HAM val only; ISIC once. Full: `results/raw/phase6_idea_a_residual_l5/summary.json`.
+
+| Item | Value |
+|------|-------|
+| λ (HAM) | **0.1** (scores 0.1→1.099, 1.0→1.084; both mism-eligible) |
+| HAM val | R 1.082, mism 0.126 ≤ ceiling 0.128 → gate **PASS** |
+| ISIC R | **0.683±0.026** (≥ L5+0.02 ✓; still < E[R]−0.02) |
+| ISIC mism | **0.127±0.012** (need ≤ 0.099) ✗ |
+| E[R] agreement | 0.870 (< 0.98 → not collapsed) |
+| mean \|g\| | 0.355 |
+| **Success** | **FAIL** (reward up, mismanagement worse than L5) |
