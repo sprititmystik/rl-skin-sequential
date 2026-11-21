@@ -38,7 +38,7 @@ Screening: 3 seeds; promote ≤2 to 5 seeds. If A and C both pass HAM val, may s
 - **Protocol:** L5 recipe; train-only 4f-style reweight: \(w\sim\mathrm{Dirichlet}(20\pi)\), \(T\sim U(0.7,1.4)\), \(p'\propto(p\cdot w/\pi)^{1/T}\); features unperturbed. Eval without rand. 3 seeds.
 - **HAM selection:** val mean R ≥ L5−ε with mism ≤ L5 val+0.02; freeze before ISIC.
 - **Success (ISIC):** R ≥ L5+0.02 **and** R ≥ E[R]−0.03; mism ≤ L5+0.01.
-- **Status:** queued.
+- **Status:** **FAIL** (ISIC); HAM val gate passed → triggers A+C screen.
 
 ### Idea A+C (conditional)
 Only if **both** A and C pass HAM-val gates. One combined screen; counts toward ≤2 promoted.
@@ -77,3 +77,16 @@ Residual Q on L5; λ chosen on HAM val only; ISIC once. Full: `results/raw/phase
 | E[R] agreement | 0.870 (< 0.98 → not collapsed) |
 | mean \|g\| | 0.355 |
 | **Success** | **FAIL** (reward up, mismanagement worse than L5) |
+
+### 2026-11-21 — Idea C
+Domain rand on released-model L5 states. Full: `results/raw/phase6_idea_c_domainrand_l5/summary.json`.
+
+| Item | Value |
+|------|-------|
+| HAM val | R 1.087, mism 0.121 → gate **PASS** |
+| ISIC R | **0.664±0.012** (need ≥0.679 and ≥0.719) ✗ |
+| ISIC mism | **0.104±0.012** (need ≤0.099) ✗ |
+| **Success** | **FAIL** (no lift vs L5 toward E[R]) |
+
+### 2026-11-21 — Idea A+C (conditional screen)
+Both A and C passed HAM val → combined residual+domainrand; λ re-chosen on HAM under combined training.
