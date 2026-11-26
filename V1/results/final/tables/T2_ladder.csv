@@ -7,3 +7,5 @@ L4,0.662±0.030,0.121±0.027,0.839±0.032,0.169±0.024,0.715±0.014,0.749,False
 L5,0.659±0.018,0.089±0.013,0.868±0.015,0.187±0.012,0.727±0.005,0.749,False
 L6,0.594±0.058,0.097±0.019,0.851±0.018,0.201±0.023,0.715±0.007,0.749,True
 L5_ens_majority,0.670,0.088,0.871,0.184,0.730,0.749,True
+
+footnote,T2 uses the released Barata ResNet-34 (ISIC ensemble state). Absolute numbers are not comparable to T3.

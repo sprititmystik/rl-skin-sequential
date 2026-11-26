@@ -59,3 +59,12 @@ Date: 2026-11-21. **No new methods.**
 | 4f-C ensemble | 0.545 | 0.238 |
 
 Regenerate: `python -u scripts/build_final_numbers.py && python -u scripts/make_figures.py`.
+
+## Follow-up (2026-11-26)
+
+- Rebuilt `numbers.json` / figures after fixed 5-seed Idea B ensemble (numbers timestamp after ensemble).
+- T3 paired bootstrap (`scripts/compute_t3_paired.py` → `results/raw/phase5_t3_paired.json`):
+  - (a) 4f-C ens − gated: ΔnetR −0.0004 [−0.027, +0.026] p=1; Δmism +0.002 [−0.010, +0.014] p=0.78
+  - (b) gated − never mism: Δ +0.015 [−0.002, +0.034] p=0.10
+  - (c) 4f-C − fused (n=5): ΔnetR +0.059 [+0.031, +0.086] p=0; Δmism +0.009 [+0.001, +0.017] p=0.023
+- Footnotes on T2/T3 (Barata released vs OOF ResNet; not comparable). Raw DDQN marked n=3.

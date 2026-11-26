@@ -18,3 +18,13 @@ c,method,ISIC_net_R,ISIC_mism,meta_rate,HAM_net_R,n_seeds
 0.25,raw_ddqn_4b,0.445±0.044,0.225±0.016,0.170±0.047,,3
 0.25,fused_ddqn_4d,0.440±0.031,0.242±0.031,0.114±0.023,,3
 0.25,phase4f_C,0.480±0.010,0.250±0.008,0.103±0.028,0.592±0.005,3
+
+footnote,T3 uses our out-of-fold ResNet-34s evaluated per fold. Absolute numbers are not comparable to T2 (released Barata ResNet-34 / ISIC ensemble state).
+
+paired_contrast,metric,diff,ci_low,ci_high,p
+ensemble_minus_gated,mean_net_reward,-0.000377,-0.026475,0.025945,1
+ensemble_minus_gated,malignant_mismanagement,0.001954,-0.009774,0.013746,0.777
+gated_minus_never,malignant_mismanagement,0.014984,-0.002062,0.033554,0.101
+gated_minus_never,mean_net_reward,0.040212,0.001111,0.079120,0.037
+4fc_minus_fused_seed,mean_net_reward,0.059325,0.030527,0.085568,0
+4fc_minus_fused_seed,malignant_mismanagement,0.008990,0.001173,0.016808,0.023

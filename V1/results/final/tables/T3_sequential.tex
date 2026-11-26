@@ -3,8 +3,18 @@ Method (c=0.05) & ISIC net R & mism & meta rate & HAM net R \\\hline
 Never & 0.505 & 0.221 & 0 & — \\
 Always & 0.408 & 0.326 & 1 & — \\
 Gated & 0.545 & 0.236 & 0.204 & — \\
-Raw DDQN (4b) & 0.455±0.008 & 0.256±0.006 & 0.299±0.067 & — \\
-Fused DDQN (4d) & 0.465±0.022 & 0.230±0.009 & 0.229±0.043 & 0.599±0.011 \\
-4f-C & 0.524±0.015 & 0.239±0.006 & 0.188±0.028 & 0.618±0.004 \\
-4f-C ensemble & 0.545 & 0.238 & 0.181 & — \\
+Raw DDQN (4b, $n$=3) & 0.455±0.008 & 0.256±0.006 & 0.299±0.067 & — \\
+Fused DDQN (4d, $n$=5) & 0.465±0.022 & 0.230±0.009 & 0.229±0.043 & 0.599±0.011 \\
+4f-C ($n$=5) & 0.524±0.015 & 0.239±0.006 & 0.188±0.028 & 0.618±0.004 \\
+4f-C ensemble ($n$=5) & 0.545 & 0.238 & 0.181 & — \\
 \hline\end{tabular}
+
+\begin{tabular}{llccc}\hline
+Contrast & Metric & $\Delta$ & 95\% CI & $p$ \\\hline
+4f-C ens.−gated & net R & -0.000 & [-0.026, +0.026] & 1 \\
+4f-C ens.−gated & mism & +0.002 & [-0.010, +0.014] & 0.777 \\
+gated−never & mism & +0.015 & [-0.002, +0.034] & 0.101 \\
+4f-C−fused (n=5) & net R & +0.059 & [+0.031, +0.086] & 0 \\
+4f-C−fused (n=5) & mism & +0.009 & [+0.001, +0.017] & 0.023 \\
+\hline\end{tabular}
+\footnotesize{T3 uses our out-of-fold ResNet-34s evaluated per fold. Absolute numbers are not comparable to T2 (released Barata ResNet-34 / ISIC ensemble state).}
